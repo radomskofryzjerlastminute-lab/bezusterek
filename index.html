@@ -3,245 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BezUsterek – odbierz mieszkanie od dewelopera sam</title>
-<meta name="description" content="Aplikacja, która prowadzi przez odbiór mieszkania od dewelopera: checklisty pokój po pokoju, usterki ze zdjęciami, pilnowanie terminów 14 i 30 dni i gotowe pisma.">
+<title>BezUsterek – aplikacja do odbioru mieszkania od dewelopera</title>
+<meta name="description" content="Bezpłatna aplikacja do samodzielnego odbioru mieszkania od dewelopera: listy kontrolne pokój po pokoju, usterki ze zdjęciami, protokół PDF, pilnowanie terminów 14 i 30 dni i gotowe pisma.">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="BezUsterek – odbierz mieszkanie od dewelopera sam">
+<meta property="og:description" content="Listy kontrolne, usterki ze zdjęciami, protokół PDF, terminy dewelopera i gotowe pisma. Bezpłatnie, w telefonie.">
+<meta property="og:image" content="ekran-usterki.jpg">
 <style>
-:root{--ink:#16201C;--muted:#5B6560;--line:#E3E8E5;--bg:#F6F7F5;--teal:#0F766E;--teal-d:#0B5A54;--teal-l:#E6F2F0;--org:#B45309;--org-d:#8A3E06;--org-l:#FDF1E6}
+:root{--ink:#16201C;--muted:#5B6560;--line:#E3E8E5;--bg:#F6F7F5;--teal:#0F766E;--teal-d:#0B5A54;--teal-l:#E6F2F0;--org:#B45309}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 a{color:var(--teal)}a:hover{color:var(--teal-d)}
-button,input,textarea,select{font:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{padding:18px 0}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+header.top{padding:16px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;color:var(--ink);text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:9px}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:24px 0 64px}
-.hero-text{flex:1 1 420px;min-width:0}
+.hero-text{flex:1 1 440px;min-width:0}
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px}
 .lead{font-size:18px;color:#3E4843;margin:0 0 24px;max-width:560px}
 .pill{display:inline-block;font-size:13px;font-weight:600;background:var(--teal-l);color:var(--teal-d);padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-.cta:hover{background:var(--teal-d);color:#fff}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.cta:hover{background:var(--teal-d)}
+.cta,.cta:hover,.cta:visited{color:#fff!important}
+.cta.small{min-height:44px;padding:0 16px;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .small{font-size:13px;color:var(--muted)}
-.phone-col{flex:0 0 auto;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
-.phone{width:min(390px,calc(100vw - 40px));height:760px;border-radius:36px;border:10px solid #1D2522;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(22,32,28,.18)}
+.shots{flex:0 1 auto;margin:0 auto;display:flex;gap:16px;align-items:flex-start}
+.shot{width:min(260px,42vw);border-radius:28px;border:8px solid #1D2522;box-shadow:0 20px 50px rgba(22,32,28,.18);display:block;background:#fff}
+.shot.second{margin-top:48px}
 section{padding:56px 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.5px;margin:0 0 24px;line-height:1.15}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;color:#3E4843;font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;width:32px;height:32px;border-radius:9px;background:var(--teal-l);color:var(--teal-d);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .price{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:4px 0 8px}
-form.signup{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:560px}
-form.signup label{font-size:14px;font-weight:600}
-form.signup input[type=email],form.signup select{min-height:48px;border:1px solid #C9D1CC;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400 !important;font-size:13px !important;color:#3E4843}
-.consent input{margin-top:3px;width:18px;height:18px;flex:none}
-form.signup button{min-height:52px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-.msg{padding:12px 14px;border-radius:10px;font-size:14px}
-.msg.ok{background:var(--teal-l);color:var(--teal-d)}
-.msg.err{background:var(--org-l);color:var(--org-d)}
+.coffee{background:#FFF8EE;border-color:#F3DDBF}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #D5DBD7;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;margin-top:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:#3E4843}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-/* prototyp */
-.p-head{padding:16px 18px 10px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.p-head b{font-size:17px}
-.p-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.p-chip{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);white-space:nowrap}
-.p-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.p-nav{display:flex;gap:4px;padding:6px 8px 10px;background:#fff;border-top:1px solid var(--line)}
-.p-nav button{flex:1;min-height:46px;border:0;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted)}
-.p-nav button.on{background:var(--teal-l);color:var(--teal-d)}
-.p-h{margin:0;font-size:20px;letter-spacing:-.3px}
-.p-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
-.p-empty{background:#fff;border:1px dashed #C9D1CC;border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
-.p-muted{font-size:13px;color:var(--muted)}
-.p-bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.p-bar i{display:block;height:100%;background:var(--teal)}
-.p-bar i.late{background:var(--org)}
-.p-btn{min-height:44px;border-radius:10px;border:1px solid #D5DBD7;background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;flex:1}
-.p-btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
-.p-btn.def{background:var(--org);border-color:var(--org);color:#fff}
-.p-main{min-height:50px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.p-main.org{background:var(--org)}
-.p-ghost{min-height:46px;border:1px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal);font-size:15px;font-weight:700;cursor:pointer}
-.p-back{align-self:flex-start;min-height:40px;border:0;background:none;color:var(--teal);font-weight:600;font-size:14px;padding:0;cursor:pointer}
-.p-room{text-align:left;cursor:pointer;color:var(--ink)}
-.p-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.p-badge{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:#EEF1EF;color:#3E4843;white-space:nowrap}
-.p-badge.def{background:var(--org-l);color:var(--org-d)}.p-badge.ok{background:var(--teal-l);color:var(--teal-d)}
-.p-note{font-size:13px;color:var(--org-d);background:var(--org-l);border-radius:8px;padding:7px 10px}
-.p-in{min-height:44px;border:1px solid #C9D1CC;border-radius:10px;padding:0 12px;font-size:15px;width:100%;color:var(--ink);background:#fff}
-textarea.p-in{min-height:88px;padding:10px 12px;resize:none}
-.p-lbl{font-size:13px;font-weight:600}
-.p-photo{min-height:120px;border:1.5px dashed #C9D1CC;border-radius:14px;background:#fff;cursor:pointer;font-weight:600;color:#3E4843;font-size:14px}
-.p-photo.on{border:1px solid var(--teal);background:var(--teal-l);color:var(--teal-d)}
-.p-chips{display:flex;flex-wrap:wrap;gap:6px}
-.p-chips button{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid #D5DBD7;background:#fff;font-size:13px;color:#3E4843;cursor:pointer}
-.p-num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--org-l);color:var(--org-d);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.p-x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
-.p-pre{white-space:pre-line;font-size:13px;line-height:1.5}
-.p-alert{background:var(--org-l);border:1px solid #F1C9A5;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.p-alert b{color:var(--org-d)}
-.late-t{color:var(--org)}.ok-t{color:var(--teal-d)}
+@media (max-width:560px){.shot.second{display:none}.shot{width:min(300px,80vw)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="logo">BezUsterek</span></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./"><img src="icon-192.png" alt="">BezUsterek</a><a class="cta small" href="app.html">Otwórz aplikację</a></div></header>
 
 <main>
 <div class="wrap hero">
 <div class="hero-text">
-<span class="pill">Wkrótce · zapisy na listę</span>
+<span class="pill">Wersja beta · bezpłatnie</span>
 <h1>Odbierz mieszkanie od dewelopera sam i nie daj się zbyć</h1>
-<p class="lead">Aplikacja prowadzi Cię przez odbiór pokój po pokoju, zbiera usterki ze zdjęciami, pilnuje terminów dewelopera i przygotowuje gotowe pisma, gdy coś pójdzie nie tak.</p>
-<a class="cta" href="#zapisy">Zapisz się na listę</a>
-<p class="small" style="margin-top:12px">Wypróbuj prototyp aplikacji: kliknij „Zaczynamy odbiór”.</p>
+<p class="lead">Aplikacja w telefonie prowadzi Cię przez odbiór pokój po pokoju, zbiera usterki ze zdjęciami, robi protokół PDF, pilnuje terminów dewelopera i przygotowuje gotowe pisma, gdy coś pójdzie nie tak.</p>
+<div class="ctas"><a class="cta" href="app.html">Otwórz aplikację</a><span class="small">Działa w przeglądarce. Bez zakładania konta.</span></div>
 </div>
-<div class="phone-col">
-<div class="phone" id="phone" aria-label="Prototyp aplikacji"></div>
-<span class="small">Prototyp: dane nie są nigdzie zapisywane</span>
+<div class="shots">
+<img class="shot" src="ekran-odbior.jpg" alt="Ekran aplikacji: lista pomieszczeń z postępem sprawdzania" width="440" height="878">
+<img class="shot second" src="ekran-usterki.jpg" alt="Ekran aplikacji: lista usterek ze zdjęciami i tekst do protokołu" width="440" height="878">
 </div>
 </div>
 
 <section><div class="wrap">
 <h2>Co robi aplikacja</h2>
 <div class="grid3">
-<div class="card"><h3>Lista kontrolna na każde pomieszczenie</h3><p>Co sprawdzić i jak: od pionu ścian po ciąg w wentylacji. Nic nie umknie w stresie odbioru.</p></div>
-<div class="card"><h3>Usterki ze zdjęciami</h3><p>Robisz zdjęcie, dopisujesz krótki opis, a aplikacja układa gotową listę do wpisania w protokół.</p></div>
-<div class="card"><h3>Terminy 14 i 30 dni</h3><p>Po podpisaniu protokołu deweloper ma 14 dni na odpowiedź i 30 dni na naprawę. Przypomnimy Ci o nich.</p></div>
-<div class="card"><h3>Gotowe pisma</h3><p>Gdy deweloper się spóźnia, dostajesz gotowy wzór pisma z Twoją listą usterek i datami.</p></div>
+<div class="card"><h3>Lista kontrolna na każde pomieszczenie</h3><p>Co sprawdzić i jak: od pionu ścian po ciąg w wentylacji. Osobne listy dla mieszkania w stanie deweloperskim, pod klucz i domu. Możesz dodać własne pomieszczenia i punkty.</p></div>
+<div class="card"><h3>Usterki ze zdjęciami</h3><p>Robisz zdjęcie telefonem, dopisujesz krótki opis albo wybierasz gotowy, a aplikacja układa listę do wpisania w protokół.</p></div>
+<div class="card"><h3>Protokół PDF</h3><p>Wykaz usterek ze zdjęciami do wydruku albo zapisania jako PDF, gotowy do dołączenia do protokołu odbioru.</p></div>
+<div class="card"><h3>Terminy 14 i 30 dni</h3><p>Po podpisaniu protokołu deweloper ma 14 dni na odpowiedź i 30 dni na naprawę. Aplikacja liczy terminy i dodaje je do kalendarza w telefonie.</p></div>
+<div class="card"><h3>Gotowe pisma</h3><p>Zawiadomienie o uznaniu wad, wezwanie do usunięcia wad i zgłoszenie usterek po odbiorze, z Twoimi danymi i listą usterek.</p></div>
+<div class="card"><h3>Twoje dane zostają u Ciebie</h3><p>Wszystko zapisuje się tylko na Twoim telefonie, nic nie wysyłamy na serwer. Działa też bez internetu, a kopię zapasową zrobisz jednym przyciskiem.</p></div>
 </div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Jak to działa</h2>
+<ol class="steps">
+<li><b>Przed odbiorem</b>Otwórz aplikację, wpisz adres i dane dewelopera. Sprawdź, co zabrać ze sobą.</li>
+<li><b>W trakcie odbioru</b>Idź pokój po pokoju. Przy każdym punkcie: „W porządku” albo „Usterka” ze zdjęciem.</li>
+<li><b>Przy podpisaniu</b>Skopiuj listę usterek do protokołu albo wydrukuj wykaz ze zdjęciami.</li>
+<li><b>Po odbiorze</b>Wpisz datę podpisania protokołu. Aplikacja przypomni o terminach i przygotuje pismo, jeśli deweloper się spóźni.</li>
+</ol>
+<p style="margin-top:24px"><a class="cta" href="app.html">Zaczynam odbiór</a></p>
 </div></section>
 
 <section><div class="wrap">
 <h2>Inspektor czy aplikacja?</h2>
 <div class="cmp">
 <div class="card"><h3>Odbiór z inspektorem</h3><div class="price">300–600 zł</div><p>Fachowiec ze sprzętem przez 1,5–3 godziny. Dobry wybór przy dużych i drogich mieszkaniach.</p></div>
-<div class="card" style="border-color:var(--teal)"><h3>BezUsterek</h3><div class="price">69 zł</div><p>Jednorazowo za jedno mieszkanie. Dla osób, które chcą odebrać mieszkanie same, a potem dopilnować deweloperskich terminów.</p></div>
+<div class="card" style="border-color:var(--teal)"><h3>BezUsterek</h3><div class="price">0 zł</div><p>Bezpłatnie w wersji beta. Dla osób, które chcą odebrać mieszkanie same, a potem dopilnować terminów dewelopera.</p></div>
+<div class="card coffee"><h3>Aplikacja pomogła?</h3><p>Jeśli BezUsterek oszczędził Ci czasu albo pieniędzy, możesz wesprzeć jego rozwój dowolną kwotą.</p><a class="btn" href="https://buycoffee.to/radomskolastminute" target="_blank" rel="noopener">Wesprzyj na buycoffee.to</a></div>
 </div>
 <p class="small" style="margin-top:12px">Ceny odbioru z inspektorem to orientacyjne stawki rynkowe w 2026 r. Aplikacja nie zastępuje specjalistycznego sprzętu, np. kamery termowizyjnej.</p>
 </div></section>
 
-<section id="zapisy"><div class="wrap">
-<h2>Zapisz się na listę</h2>
-<p style="margin:0 0 20px;color:#3E4843;max-width:560px">Damy znać, gdy aplikacja będzie gotowa. Pierwsze osoby z listy dostaną ją w niższej cenie.</p>
-<form class="signup" id="signup">
-<label for="kiedy">Kiedy odbierasz mieszkanie?</label>
-<select id="kiedy" name="kiedy">
-<option value="">Wybierz</option>
-<option>W ciągu miesiąca</option>
-<option>Za 1–3 miesiące</option>
-<option>Za 3–12 miesięcy</option>
-<option>Buduję dom</option>
-<option>Tylko się rozglądam</option>
-</select>
-<button type="submit">Zapisz mnie e-mailem</button>
-<p class="small" style="margin:0">Otworzy się gotowa wiadomość w Twojej poczcie. Wystarczy ją wysłać. Twój adres e-mail wykorzystamy tylko do informacji o premierze i usuniemy go na Twoją prośbę.</p>
-</form>
+<section><div class="wrap">
+<h2>Pytania</h2>
+<details><summary>Czy muszę coś instalować?</summary><p>Nie. Aplikacja działa w przeglądarce telefonu. Możesz ją dodać do ekranu głównego jak zwykłą aplikację: na Androidzie w Chrome menu ⋮ → „Dodaj do ekranu głównego”, na iPhonie w Safari przycisk Udostępnij → „Do ekranu początkowego”.</p></details>
+<details><summary>Gdzie są moje zdjęcia i dane?</summary><p>Tylko na Twoim telefonie, w pamięci przeglądarki. Nie wysyłamy ich nigdzie i nie zakładasz konta. Dlatego warto zrobić kopię zapasową w ustawieniach aplikacji, zanim zmienisz telefon albo wyczyścisz przeglądarkę.</p></details>
+<details><summary>Czy działa bez internetu?</summary><p>Tak. Po pierwszym otwarciu aplikacja działa również bez zasięgu, co przydaje się w nowych budynkach.</p></details>
+<details><summary>Czy pisma są poradą prawną?</summary><p>Nie. To wzory poglądowe oparte na ustawie deweloperskiej. W poważnym sporze z deweloperem skonsultuj się z prawnikiem.</p></details>
+<details><summary>Ile to kosztuje?</summary><p>W wersji beta aplikacja jest bezpłatna. Jeśli chcesz, możesz wesprzeć jej rozwój na buycoffee.to.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-<p style="margin:0 0 6px">BezUsterek to projekt w przygotowaniu. Wzory pism w aplikacji mają charakter poglądowy i nie są poradą prawną.</p>
-<p style="margin:0">Kontakt i prośby o usunięcie adresu e-mail: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></p>
+<p style="margin:0 0 6px">BezUsterek · wersja beta. Wzory pism mają charakter poglądowy i nie są poradą prawną. Strona nie używa ciasteczek ani narzędzi analitycznych.</p>
+<p style="margin:0">Kontakt: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></p>
 </div></footer>
-
-<script>
-(function(){
-var ROOMS=[
-{id:'przedpokoj',name:'Przedpokój',items:[['drzwi','Drzwi wejściowe','Domykanie, zamki, rysy, uszczelki, wizjer'],['sciany','Ściany i sufit','Pion i równość (łata 2 m), pęknięcia, rysy'],['posadzka','Posadzka','Równość, pęknięcia, odspojenia wylewki'],['elektryka','Gniazdka, włączniki, dzwonek','Każde gniazdko sprawdź ładowarką']]},
-{id:'salon',name:'Salon z aneksem',items:[['okna','Okna i drzwi balkonowe','Otwieranie, uchylanie, rysy na szybach i ramach'],['parapety','Parapety','Mocowanie, rysy, spadek parapetów zewnętrznych'],['grzejnik','Grzejnik','Rysy, zawory, odpowietrznik'],['sciany','Ściany i narożniki','Kąty proste, równość tynku'],['aneks','Przyłącza w aneksie','Woda, kanalizacja, gniazdo pod płytę']]},
-{id:'sypialnia',name:'Sypialnia',items:[['okno','Okno','Regulacja, uszczelki, szyba bez rys'],['sciany','Ściany i sufit','Pęknięcia, zawilgocenia, równość'],['elektryka','Gniazdka i oświetlenie','Działanie, mocowanie puszek']]},
-{id:'lazienka',name:'Łazienka',items:[['wentylacja','Wentylacja','Ciąg w kratce (test kartką papieru)'],['woda','Przyłącza wody','Ciepła i zimna woda, szczelność zaworów'],['odplyw','Odpływy','Drożność, zapach z kanalizacji'],['plytki','Płytki i fugi (jeśli są)','Odspojenia (opukaj), pęknięcia, spadki']]},
-{id:'balkon',name:'Balkon',items:[['balustrada','Balustrada','Mocowanie, wysokość, ostre krawędzie'],['posadzka','Posadzka i spadek','Woda ma spływać od budynku'],['obrobki','Obróbki blacharskie','Szczelność, mocowanie']]}
-];
-var QUICK=['Rysa','Pęknięcie','Nierówność powyżej normy','Nie działa','Brak elementu','Zabrudzenie'];
-var today=new Date();function iso(d){var z=function(x){return(x<10?'0':'')+x};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
-var S={screen:'start',apt:'ul. Słoneczna 12/5, Radomsko',dev:'',date:iso(today),roomId:'przedpokoj',checks:{},defects:[],pending:null,note:'',photo:false,copied:false,copiedLetter:false,signed:false,day:0,responded:false};
-var el=document.getElementById('phone');
-function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function pl(n,a,b,c){if(n===1)return a;var d=n%10,t=n%100;return(d>=2&&d<=4&&(t<12||t>14))?b:c}
-function fmt(s,add){var p=String(s||'').split('-');if(p.length!==3)return'[DATA]';var d=new Date(+p[0],+p[1]-1,+p[2]+add);var z=function(x){return(x<10?'0':'')+x};return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()}
-function room(){for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===S.roomId)return ROOMS[i];return ROOMS[0]}
-function findDef(r,i){for(var k=0;k<S.defects.length;k++){var d=S.defects[k];if(d.roomId===r&&d.itemId===i)return d}return null}
-function setCheck(r,i,v){S.checks[r]=S.checks[r]||{};if(v===null)delete S.checks[r][i];else S.checks[r][i]=v}
-function list(){return S.defects.map(function(d,i){return(i+1)+'. '+d.roomName+', '+d.label.toLowerCase()+': '+d.note}).join('\n')}
-function set(o){for(var k in o)S[k]=o[k];render()}
-
-function vStart(){return'<h2 class="p-h" style="font-size:23px;line-height:1.15">Odbierz mieszkanie sam, bez stresu</h2>'+
-'<div class="p-muted" style="font-size:14px">Poprowadzimy Cię pokój po pokoju, zbierzemy usterki i przypilnujemy terminów dewelopera.</div>'+
-'<div class="p-card"><label class="p-lbl" for="p-apt">Adres mieszkania</label><input class="p-in" id="p-apt" data-f="apt" value="'+esc(S.apt)+'">'+
-'<label class="p-lbl" for="p-dev">Deweloper</label><input class="p-in" id="p-dev" data-f="dev" placeholder="np. Nazwa Dewelopera Sp. z o.o." value="'+esc(S.dev)+'">'+
-'<label class="p-lbl" for="p-date">Data odbioru</label><input class="p-in" id="p-date" type="date" data-f="date" value="'+esc(S.date)+'"></div>'+
-'<div class="p-card"><b style="font-size:13px">Zabierz na odbiór</b><div class="p-pre" style="color:#3E4843">• łata 2 m lub długa poziomica\n• miarka i latarka\n• ładowarka do telefonu (test gniazdek)\n• kartka papieru (test wentylacji)\n• taśma malarska do oznaczania usterek\n• umowa i rzut mieszkania</div></div>'+
-'<button class="p-main" data-a="go" data-v="rooms">Zaczynamy odbiór</button>'}
-
-function vRooms(){var tot=0,done=0,h='';ROOMS.forEach(function(r){var c=S.checks[r.id]||{},n=r.items.length,dn=0,df=0;r.items.forEach(function(i){if(c[i[0]])dn++;if(c[i[0]]==='defect')df++});tot+=n;done+=dn;
-var b='<span class="p-badge">Do sprawdzenia</span>';if(df)b='<span class="p-badge def">'+df+' '+pl(df,'usterka','usterki','usterek')+'</span>';else if(dn===n)b='<span class="p-badge ok">Bez uwag</span>';
-h+='<button class="p-card p-room" data-a="room" data-v="'+r.id+'"><span class="p-row" style="width:100%"><b style="font-size:15px">'+r.name+'</b>'+b+'</span><span class="p-muted">'+dn+' z '+n+' sprawdzone</span><span class="p-bar" style="width:100%"><i style="width:'+Math.round(dn/n*100)+'%"></i></span></button>'});
-return'<h2 class="p-h">Pomieszczenia</h2><div class="p-muted">'+done+' z '+tot+' punktów sprawdzonych · '+S.defects.length+' '+pl(S.defects.length,'usterka','usterki','usterek')+'</div><div class="p-bar"><i style="width:'+Math.round(done/tot*100)+'%"></i></div>'+h}
-
-function vRoom(){var r=room(),c=S.checks[r.id]||{},h='<button class="p-back" data-a="go" data-v="rooms">← Wszystkie pomieszczenia</button><h2 class="p-h">'+r.name+'</h2>';
-r.items.forEach(function(i){var v=c[i[0]],d=findDef(r.id,i[0]);h+='<div class="p-card"><div><b style="font-size:15px">'+i[1]+'</b><div class="p-muted">'+i[2]+'</div></div>'+(d?'<div class="p-note">'+esc(d.note)+'</div>':'')+
-'<div style="display:flex;gap:8px"><button class="p-btn'+(v==='ok'?' ok':'')+'" data-a="ok" data-v="'+i[0]+'">W porządku</button><button class="p-btn'+(v==='defect'?' def':'')+'" data-a="def" data-v="'+i[0]+'">Usterka</button></div></div>'});return h}
-
-function vAdd(){var p=S.pending||{roomName:'',label:''},ch='';QUICK.forEach(function(q,k){ch+='<button data-a="quick" data-v="'+k+'">'+q+'</button>'});
-return'<button class="p-back" data-a="go" data-v="room">← Anuluj</button><div><div class="p-muted">'+esc(p.roomName+' · '+p.label)+'</div><h2 class="p-h">Nowa usterka</h2></div>'+
-'<button class="p-photo'+(S.photo?' on':'')+'" data-a="photo">'+(S.photo?'Zdjęcie dodane ✓ (kliknij, by usunąć)':'Zrób zdjęcie usterki')+'</button>'+
-'<label class="p-lbl" for="p-note">Opis usterki</label><textarea class="p-in" id="p-note" data-f="note" placeholder="np. rysa na szybie, ok. 5 cm, prawe skrzydło">'+esc(S.note)+'</textarea>'+
-'<div class="p-chips">'+ch+'</div><button class="p-main org" data-a="save">Zapisz usterkę</button>'}
-
-function vDefects(){var h='<h2 class="p-h">Usterki ('+S.defects.length+')</h2>';if(!S.defects.length)return h+'<div class="p-empty">Na razie brak usterek. Oznacz je w pomieszczeniach przyciskiem „Usterka”.</div>';
-S.defects.forEach(function(d,i){h+='<div class="p-card" style="flex-direction:row;align-items:flex-start;gap:10px"><span class="p-num">'+(i+1)+'</span><div style="flex:1;min-width:0"><div class="p-muted">'+esc(d.roomName+' · '+d.label)+'</div><div style="font-size:15px">'+esc(d.note)+'</div><div style="font-size:12px;color:var(--teal-d)">'+(d.photo?'Zdjęcie dołączone':'Bez zdjęcia')+'</div></div><button class="p-x" aria-label="Usuń usterkę" data-a="del" data-v="'+i+'">×</button></div>'});
-h+='<div class="p-card"><b style="font-size:13px">Tekst do wpisania w protokół</b><div class="p-pre" style="color:#3E4843">'+esc(list())+'</div></div><button class="p-ghost" data-a="copy">'+(S.copied?'Skopiowano ✓':'Kopiuj listę do protokołu')+'</button>';
-if(!S.signed)h+='<button class="p-main" data-a="sign">Podpisałem protokół – pilnuj terminów</button>';return h}
-
-function state(){var respOver=S.signed&&!S.responded&&S.day>14,fixOver=S.signed&&S.day>30&&S.defects.length>0;return{respOver:respOver,fixOver:fixOver}}
-function left(n){return n>0?'zostało '+n+' '+pl(n,'dzień','dni','dni'):'termin minął'}
-function vDeadlines(){var h='<h2 class="p-h">Terminy dewelopera</h2>';if(!S.signed)return h+'<div class="p-empty">Terminy zaczną biec od podpisania protokołu odbioru. Zbierz usterki i potwierdź podpisanie w zakładce Usterki.</div>';
-var st=state(),d=S.day;function bar(x,m,late){return'<div class="p-bar"><i class="'+(late?'late':'')+'" style="width:'+Math.min(100,Math.round(x/m*100))+'%"></i></div>'}
-h+='<div class="p-card"><div class="p-row"><b style="font-size:15px">Odpowiedź na usterki</b><b style="font-size:13px" class="'+(st.respOver?'late-t':'ok-t')+'">'+(S.responded?'odpowiedział':left(14-d))+'</b></div><div class="p-muted">14 dni na uznanie lub odmowę · do '+fmt(S.date,14)+'</div>'+(S.responded?bar(1,1,false):bar(d,14,st.respOver))+
-'<button class="p-btn'+(S.responded?' ok':'')+'" data-a="resp">'+(S.responded?'Deweloper odpowiedział ✓':'Zaznacz: deweloper odpowiedział')+'</button></div>'+
-'<div class="p-card"><div class="p-row"><b style="font-size:15px">Usunięcie usterek</b><b style="font-size:13px" class="'+(st.fixOver?'late-t':'ok-t')+'">'+left(30-d)+'</b></div><div class="p-muted">30 dni od podpisania protokołu · do '+fmt(S.date,30)+'</div>'+bar(d,30,st.fixOver)+'</div>';
-if(st.fixOver||st.respOver)h+='<div class="p-alert"><b>'+(st.fixOver?'Minął termin na usunięcie usterek':'Deweloper nie odpowiedział w 14 dni')+'</b><div style="font-size:13px;color:#5A3A1E">'+(st.fixOver?'Deweloper miał 30 dni od podpisania protokołu (do '+fmt(S.date,30)+'). Przygotowaliśmy wezwanie do usunięcia wad.':'Brak oświadczenia w terminie oznacza, że wady uznaje się za uznane. Warto mu to oficjalnie zakomunikować.')+'</div><button class="p-main org" data-a="go" data-v="letter">Przygotuj pismo</button></div>';
-h+='<div style="border-top:1px solid #DDE3DF;padding-top:10px;display:flex;flex-direction:column;gap:8px"><div class="p-muted" style="font-size:12px">Tylko w prototypie: przewiń czas, żeby zobaczyć przypomnienia</div><div style="display:flex;gap:6px"><button class="p-btn" data-a="day" data-v="1">+1 dzień</button><button class="p-btn" data-a="day" data-v="7">+7 dni</button><button class="p-btn" data-a="reset">Od nowa</button></div></div>';return h}
-
-function vLetter(){var st=state(),dev=S.dev||'[NAZWA DEWELOPERA]',law='ustawy z dnia 20 maja 2021 r. o ochronie praw nabywcy lokalu mieszkalnego lub domu jednorodzinnego oraz Deweloperskim Funduszu Gwarancyjnym';
-var head='[Imię i nazwisko]\n[Adres do korespondencji]\n\n'+dev+'\n\n[Miejscowość], '+fmt(S.date,S.day)+'\n\nDotyczy: lokal '+S.apt+'\n\n',t,b;
-if(st.fixOver){t='Wezwanie do usunięcia wad';b=head+'W protokole odbioru z dnia '+fmt(S.date,0)+' wskazałem/am wady lokalu. Zgodnie z art. 41 '+law+' deweloper był obowiązany usunąć uznane wady w terminie 30 dni od podpisania protokołu, tj. do '+fmt(S.date,30)+'. Do dnia dzisiejszego wady nie zostały usunięte:\n\n'+list()+'\n\nWzywam do ich usunięcia w terminie 7 dni od otrzymania niniejszego pisma. W przypadku bezskutecznego upływu terminu zastrzegam sobie skorzystanie z przysługujących mi uprawnień.\n\n[Podpis]'}
-else if(st.respOver){t='Zawiadomienie o uznaniu wad';b=head+'W protokole odbioru z dnia '+fmt(S.date,0)+' wskazałem/am wady lokalu. W terminie 14 dni od podpisania protokołu, tj. do '+fmt(S.date,14)+', nie otrzymałem/am oświadczenia o uznaniu wad ani o odmowie ich uznania. Zgodnie z art. 41 '+law+' oznacza to uznanie wad:\n\n'+list()+'\n\nOczekuję ich usunięcia do '+fmt(S.date,30)+'.\n\n[Podpis]'}
-if(!b)return'<h2 class="p-h">Pismo do dewelopera</h2><div class="p-empty">'+(S.signed?'Na razie wszystko idzie zgodnie z terminami. Gdy deweloper spóźni się z odpowiedzią lub naprawą, przygotujemy tu gotowe pismo.':'Pismo przygotujemy, gdy po podpisaniu protokołu deweloper przekroczy termin. Najpierw zbierz usterki i potwierdź podpisanie protokołu.')+'</div>';
-return'<h2 class="p-h">'+t+'</h2><div class="p-card p-pre" style="padding:16px">'+esc(b)+'</div><button class="p-main" data-a="copyl">'+(S.copiedLetter?'Skopiowano ✓':'Kopiuj pismo')+'</button><div class="p-muted" style="font-size:12px">Wzór poglądowy, nie porada prawna. Przed wysłaniem uzupełnij dane w nawiasach. Pismo wyślij listem poleconym za potwierdzeniem odbioru albo złóż w biurze dewelopera.</div>'}
-
-function render(){var sc=S.screen,v={start:vStart,rooms:vRooms,room:vRoom,add:vAdd,defects:vDefects,deadlines:vDeadlines,letter:vLetter}[sc]();
-var tab={rooms:'rooms',room:'rooms',add:'rooms',defects:'defects',deadlines:'deadlines',letter:'letter'}[sc];
-var nav='';if(sc!=='start'){nav='<nav class="p-nav">'+[['rooms','Odbiór'],['defects','Usterki'+(S.defects.length?' ('+S.defects.length+')':'')],['deadlines','Terminy'],['letter','Pismo']].map(function(t){return'<button class="'+(tab===t[0]?'on':'')+'" data-a="go" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'}
-var top=el.querySelector('.p-body');var scroll=top&&el.dataset.screen===sc?top.scrollTop:0;el.dataset.screen=sc;
-el.innerHTML='<div class="p-head"><div style="min-width:0"><b>BezUsterek</b><div class="p-sub">'+esc(S.apt||'Twoje mieszkanie')+'</div></div>'+(S.signed?'<span class="p-chip">Dzień '+S.day+' po odbiorze</span>':'')+'</div><div class="p-body">'+v+'</div>'+nav;
-el.querySelector('.p-body').scrollTop=scroll}
-
-el.addEventListener('input',function(e){var f=e.target.getAttribute('data-f');if(f){S[f]=e.target.value;if(f==='apt'){var s=el.querySelector('.p-sub');if(s)s.textContent=S.apt||'Twoje mieszkanie'}}});
-el.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),v=b.getAttribute('data-v'),r=room();
-if(a==='go')set({screen:v,copied:false,copiedLetter:false});
-else if(a==='room')set({screen:'room',roomId:v});
-else if(a==='ok'){setCheck(r.id,v,'ok');S.defects=S.defects.filter(function(d){return!(d.roomId===r.id&&d.itemId===v)});render()}
-else if(a==='def'){var it=r.items.filter(function(i){return i[0]===v})[0],d=findDef(r.id,v);set({screen:'add',pending:{roomId:r.id,roomName:r.name,itemId:v,label:it[1]},note:d?d.note:'',photo:d?d.photo:false})}
-else if(a==='quick'){var q=QUICK[+v];set({note:S.note?S.note+', '+q.toLowerCase():q})}
-else if(a==='photo')set({photo:!S.photo});
-else if(a==='save'){var p=S.pending;if(!p)return;S.defects=S.defects.filter(function(d){return!(d.roomId===p.roomId&&d.itemId===p.itemId)});S.defects.push({roomId:p.roomId,roomName:p.roomName,itemId:p.itemId,label:p.label,note:(S.note||'').trim()||'Usterka (bez opisu)',photo:S.photo});setCheck(p.roomId,p.itemId,'defect');set({screen:'room',pending:null,note:'',photo:false})}
-else if(a==='del'){var dd=S.defects[+v];setCheck(dd.roomId,dd.itemId,null);S.defects.splice(+v,1);render()}
-else if(a==='copy'){try{navigator.clipboard.writeText(list())}catch(x){}set({copied:true})}
-else if(a==='copyl'){try{navigator.clipboard.writeText(el.querySelector('.p-pre').textContent)}catch(x){}set({copiedLetter:true})}
-else if(a==='sign')set({signed:true,day:0,responded:false,screen:'deadlines'});
-else if(a==='resp')set({responded:!S.responded});
-else if(a==='day')set({day:S.day+(+v)});
-else if(a==='reset')set({day:0,responded:false});
-});
-render();
-
-var f=document.getElementById('signup');
-f.addEventListener('submit',function(e){e.preventDefault();var k=document.getElementById('kiedy').value||'nie podano';
-window.location.href='mailto:kontakt@radomskolastminute.pl?subject='+encodeURIComponent('Zapisuję się na listę BezUsterek')+'&body='+encodeURIComponent('Dzień dobry,\n\nproszę o informację, gdy aplikacja BezUsterek będzie gotowa.\n\nKiedy odbieram mieszkanie: '+k+'\n\nPozdrawiam')});
-})();
-</script>
 </body>
 </html>

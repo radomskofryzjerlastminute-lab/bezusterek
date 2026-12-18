@@ -1,0 +1,15 @@
+{
+  "name": "BezUsterek – odbiór mieszkania",
+  "short_name": "BezUsterek",
+  "description": "Odbiór mieszkania od dewelopera: listy kontrolne, usterki ze zdjęciami, terminy i gotowe pisma.",
+  "lang": "pl",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F7F5",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
