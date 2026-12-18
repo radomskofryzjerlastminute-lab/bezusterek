@@ -129,6 +129,7 @@ cam:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="current
 check:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>',
 list:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
 clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>',
 doc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>'
 };
 
@@ -185,11 +186,11 @@ var sign='\n\nZ poważaniem\n\n'+(p.name||'[Podpis]');
 var prot=o.defects.filter(function(d){return!d.after&&d.status!=='naprawiona'&&d.status!=='odrzucona'});
 var after=o.defects.filter(function(d){return d.after&&d.status!=='naprawiona'});
 if(kind==='uznanie')return{title:'Zawiadomienie o uznaniu wad',body:head+'ZAWIADOMIENIE\n\nW protokole odbioru z dnia '+fmt(o.signDate)+' wskazałem/am wady lokalu. W terminie 14 dni od podpisania protokołu, tj. do dnia '+fmt(dl.r14)+', nie otrzymałem/am oświadczenia o uznaniu wad ani o odmowie ich uznania. Zgodnie z art. 41 '+LAW+' niezłożenie oświadczenia w tym terminie oznacza uznanie wad. Dotyczy to następujących wad:\n\n'+defList(prot)+'\n\nOczekuję ich usunięcia w terminie 30 dni od podpisania protokołu, tj. do dnia '+fmt(dl.r30)+'.'+sign,ready:!!o.signDate};
-if(kind==='wezwanie')return{title:'Wezwanie do usunięcia wad',body:head+'WEZWANIE DO USUNIĘCIA WAD\n\nW protokole odbioru z dnia '+fmt(o.signDate)+' wskazałem/am wady lokalu. Zgodnie z art. 41 '+LAW+' deweloper był obowiązany usunąć uznane wady w terminie 30 dni od podpisania protokołu, tj. do dnia '+fmt(dl.r30)+'. Do dnia dzisiejszego następujące wady nie zostały usunięte:\n\n'+defList(prot)+'\n\nWzywam do ich usunięcia w terminie 7 dni od otrzymania niniejszego pisma. W przypadku bezskutecznego upływu tego terminu zastrzegam sobie prawo do skorzystania z przysługujących mi uprawnień.'+sign,ready:!!o.signDate};
-return{title:'Zgłoszenie wad (po odbiorze)',body:head+'ZGŁOSZENIE WAD\n\nNiniejszym zgłaszam wady lokalu ujawnione po jego odbiorze:\n\n'+defList(after.length?after:o.defects.filter(function(d){return d.status!=='naprawiona'}))+'\n\nNa podstawie przepisów Kodeksu cywilnego o rękojmi za wady żądam ich usunięcia w terminie 14 dni od otrzymania niniejszego zgłoszenia oraz proszę o kontakt w celu ustalenia terminu naprawy. Dokumentację zdjęciową mogę przekazać na życzenie.'+sign,ready:true}}
+if(kind==='wezwanie')return{title:'Wezwanie do usunięcia wad',body:head+'WEZWANIE DO USUNIĘCIA WAD\n\nW protokole odbioru z dnia '+fmt(o.signDate)+' wskazałem/am wady lokalu. Zgodnie z art. 41 '+LAW+' deweloper był obowiązany usunąć uznane wady w terminie 30 dni od podpisania protokołu, tj. do dnia '+fmt(dl.r30)+'. Do dnia dzisiejszego następujące wady nie zostały usunięte:\n\n'+defList(prot)+'\n\nNa podstawie art. 41 ust. 8 ustawy wyznaczam nowy termin na usunięcie tych wad: 14 dni od otrzymania niniejszego pisma. Po bezskutecznym upływie tego terminu usunę wady na koszt dewelopera, na co pozwala ten sam przepis.'+sign,ready:!!o.signDate};
+var lst=defList(after.length?after:o.defects.filter(function(d){return d.status!=='naprawiona'}));if(!V.afterDeed)return{title:'Zgłoszenie wad (przed aktem notarialnym)',body:head+'ZGŁOSZENIE WAD\n\nNa podstawie art. 41 ust. 19 '+LAW+' zgłaszam wady lokalu ujawnione po podpisaniu protokołu odbioru, a przed zawarciem umowy przenoszącej własność:\n\n'+lst+'\n\nZgodnie z art. 41 ust. 4–6 w związku z ust. 19 tej ustawy proszę o informację o uznaniu wad w terminie 14 dni od dnia zgłoszenia oraz o usunięcie uznanych wad w terminie 30 dni od dnia zgłoszenia. Dokumentację zdjęciową mogę przekazać na życzenie.'+sign,ready:true};return{title:'Zgłoszenie wad (rękojmia)',body:head+'ZGŁOSZENIE WAD W RAMACH RĘKOJMI\n\nNiniejszym zgłaszam wady fizyczne lokalu ujawnione po jego odbiorze:\n\n'+lst+'\n\nNa podstawie przepisów Kodeksu cywilnego o rękojmi za wady żądam ich usunięcia w terminie 14 dni od otrzymania niniejszego zgłoszenia oraz proszę o kontakt w celu ustalenia terminu naprawy. Dokumentację zdjęciową mogę przekazać na życzenie.'+sign,ready:true}}
 
 /* ---------- widoki ---------- */
-function header(title,sub,back){return'<header class="head">'+(back?'<button class="iconbtn" data-a="back" aria-label="Wstecz">'+ICON.back+'</button>':'')+'<div class="t"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+(back?'':'<button class="iconbtn" data-a="go" data-v="settings" aria-label="Ustawienia i Twoje dane">'+ICON.gear+'</button>')+'</header>'}
+function header(title,sub,back){return'<header class="head">'+(back?'<button class="iconbtn" data-a="back" aria-label="Wstecz">'+ICON.back+'</button>':'')+'<div class="t"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+(V.view==='guide'?'':'<button class="iconbtn" data-a="guide" aria-label="Poradnik: jak zrobić odbiór">'+ICON.book+'</button>')+(back?'':'<button class="iconbtn" data-a="go" data-v="settings" aria-label="Ustawienia i Twoje dane">'+ICON.gear+'</button>')+'</header>'}
 function tabs(active){var o=od(),n=o?o.defects.length:0;return'<nav class="tabs">'+[['rooms','Odbiór',ICON.check],['defects','Usterki'+(n?' ('+n+')':''),ICON.list],['deadlines','Terminy',ICON.clock],['letters','Pisma',ICON.doc]].map(function(t){return'<button class="'+(active===t[0]?'on':'')+'" data-a="go" data-v="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>'}
 
 function vHome(){var h=header('BezUsterek','Twoje odbiory');h+='<main>';
@@ -197,7 +198,7 @@ if(!S.odbiory.length){h+='<h1>Odbierz mieszkanie sam, bez stresu</h1><p class="m
 '<div class="card"><h3>Zabierz na odbiór</h3><p class="pre" style="font-size:13px;color:#3E4843">• łata 2 m lub długa poziomica\n• miarka (najlepiej laserowa) i latarka\n• ładowarka do telefonu (test gniazdek)\n• kartka papieru (test wentylacji)\n• taśma malarska do oznaczania usterek\n• umowa deweloperska i rzut mieszkania</p></div>'}
 S.odbiory.forEach(function(o){var tot=0,done=0;o.rooms.forEach(function(r){r.items.forEach(function(i){tot++;if(i.status)done++})});var dl=deadlines(o);
 h+='<button class="card tap" data-a="open" data-v="'+o.id+'"><div class="row between" style="width:100%"><h3 class="grow">'+esc(o.apt||'Odbiór bez adresu')+(o.unit?' / '+esc(o.unit):'')+'</h3><span class="badge'+(o.defects.length?' def':'')+'">'+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</span></div><span class="muted">'+esc(TYPES[o.type]||'')+' · odbiór '+fmt(o.dateOdbior)+'</span><div class="bar" style="width:100%"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+(dl&&(dl.respOver||dl.fixOver)?'<span class="badge def">Deweloper przekroczył termin</span>':'')+'</button>'});
-h+='<button class="btn main" data-a="newod">+ Nowy odbiór</button>';
+h+='<button class="btn main" data-a="newod">+ Nowy odbiór</button>';h+='<button class="card tap" data-a="guide"><div class="row" style="width:100%">'+ICON.book+'<h3 class="grow">Jak zrobić odbiór krok po kroku</h3><span class="badge ok">Poradnik</span></div><span class="muted">Przygotowanie, sam odbiór, protokół i co robić, gdy deweloper zwleka. Plus sprawdzone artykuły i tekst ustawy.</span></button>';
 h+='<p class="muted">Dane i zdjęcia są zapisywane tylko na tym urządzeniu. Nie wysyłamy ich na żaden serwer. Zrób kopię zapasową w ustawieniach.</p></main>';return h}
 
 function vEditOd(){var o=V.editOd,isNew=!o.id;var h=header(isNew?'Nowy odbiór':'Dane odbioru','',true)+'<main>';
@@ -215,7 +216,7 @@ var rows='';o.rooms.forEach(function(r){var n=r.items.length,dn=0,df=0;r.items.f
 var extra=o.defects.filter(function(d){return d.roomId===r.id&&!d.itemId}).length;df+=extra;
 var b='<span class="badge">Do sprawdzenia</span>';if(df)b='<span class="badge def">'+df+' '+pl(df,'usterka','usterki','usterek')+'</span>';else if(n&&dn===n)b='<span class="badge ok">Bez uwag</span>';
 rows+='<button class="card tap" data-a="room" data-v="'+r.id+'"><div class="row between" style="width:100%"><h3 class="grow">'+esc(r.name)+'</h3>'+b+'</div><span class="muted">'+dn+' z '+n+' sprawdzone</span><div class="bar" style="width:100%"><i style="width:'+(n?Math.round(dn/n*100):0)+'%"></i></div></button>'});
-h+='<div class="row between"><h2>Pomieszczenia</h2><button class="link" data-a="editod">Edytuj dane</button></div><p class="muted">'+done+' z '+tot+' punktów sprawdzonych · '+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</p><div class="bar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+rows;
+h+='<button class="link" data-a="guide" style="min-height:32px">Poradnik: jak zrobić odbiór krok po kroku →</button>';h+='<div class="row between"><h2>Pomieszczenia</h2><button class="link" data-a="editod">Edytuj dane</button></div><p class="muted">'+done+' z '+tot+' punktów sprawdzonych · '+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</p><div class="bar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+rows;
 h+='<div class="card"><label class="l" for="f-newroom">Dodaj pomieszczenie</label><div class="row"><input class="in grow" id="f-newroom" placeholder="np. Druga sypialnia, Garderoba"><button class="btn" data-a="addroom">Dodaj</button></div></div>';
 return h+'</main>'+tabs('rooms')}
 
@@ -270,13 +271,60 @@ function vLetters(){var o=od(),h=header('Pisma do dewelopera',o.apt,true)+'<main
 var kinds=[['uznanie','Zawiadomienie o uznaniu wad'],['wezwanie','Wezwanie do usunięcia wad'],['zgloszenie','Zgłoszenie wad po odbiorze']];
 h+='<div class="seg">'+kinds.map(function(k){return'<button class="'+(V.letter===k[0]?'on':'')+'" data-a="letterkind" data-v="'+k[0]+'">'+k[1]+'</button>'}).join('')+'</div>';
 var help={uznanie:'Gdy deweloper nie odpowiedział w 14 dni od podpisania protokołu.',wezwanie:'Gdy minęło 30 dni, a uznane usterki nie są usunięte.',zgloszenie:'Gdy usterka wyszła po odbiorze, np. po przeprowadzce. Dodaj ją w zakładce Usterki (trafi do grupy „Zgłoszone po odbiorze”).'};
-h+='<p class="muted">'+help[V.letter]+'</p>';
+h+='<p class="muted">'+help[V.letter]+'</p>';if(V.letter==='zgloszenie')h+='<div class="seg"><button class="'+(!V.afterDeed?'on':'')+'" data-a="deed" data-v="0">Przed aktem notarialnym</button><button class="'+(V.afterDeed?'on':'')+'" data-a="deed" data-v="1">Po akcie notarialnym</button></div><p class="muted">'+(V.afterDeed?'Po przeniesieniu własności usterki zgłaszasz w ramach rękojmi z Kodeksu cywilnego.':'Przed aktem notarialnym obowiązują te same terminy co przy protokole (14 i 30 dni), liczone od dnia zgłoszenia.')+'</p>';
 var L=letter(V.letter,o);
 if(!L.ready){h+='<div class="empty">To pismo wymaga daty podpisania protokołu. Uzupełnij ją w zakładce Terminy.</div>';return h+'</main>'+tabs('letters')}
 if(!S.profile.name||!S.profile.address)h+='<div class="alert"><b>Uzupełnij swoje dane</b><p style="font-size:13px">Imię, nazwisko i adres trafią do nagłówka pisma.</p><button class="btn" data-a="go" data-v="settings">Uzupełnij dane</button></div>';
 if(!o.dev)h+='<div class="alert"><b>Brak danych dewelopera</b><button class="btn" data-a="editod">Uzupełnij dane odbioru</button></div>';
 h+='<div class="card"><h3>'+esc(L.title)+'</h3><p class="pre">'+esc(L.body)+'</p></div><div class="row"><button class="btn flex" data-a="copyletter">Kopiuj tekst</button><button class="btn flex main" data-a="printletter">PDF / drukuj</button></div><p class="muted">Wzór poglądowy, nie porada prawna. Pismo wyślij listem poleconym za potwierdzeniem odbioru albo złóż osobiście w biurze dewelopera i poproś o potwierdzenie na kopii.</p>';
 return h+'</main>'+tabs('letters')}
+
+
+var GUIDE=[
+['Przed odbiorem',[
+['Sprawdź umowę deweloperską','Znajdź w niej standard wykończenia, metraż, termin i sposób zawiadomienia o odbiorze. Wydrukuj albo zapisz w telefonie rzut mieszkania i opis standardu: to z nimi porównujesz to, co zastaniesz.'],
+['Upewnij się, że budynek jest gotowy do odbioru','Odbiór odbywa się po wydaniu ostatecznej decyzji o pozwoleniu na użytkowanie (art. 41 ust. 1 ustawy deweloperskiej). Zapytaj dewelopera, czy ją ma.'],
+['Umów termin w dzień','Najlepiej przy świetle dziennym, bo wtedy widać rysy i nierówności. Zarezerwuj 2–3 godziny i nie umawiaj niczego zaraz po.'],
+['Zdecyduj: sam czy z fachowcem','Odbiór musi odbyć się w Twojej obecności (art. 41 ust. 2), ale możesz zabrać kogoś do pomocy, np. znajomego budowlańca albo inspektora. Przy dużym lub drogim mieszkaniu inspektor z kamerą termowizyjną może się opłacić.'],
+['Spakuj sprzęt','Łata 2 m lub długa poziomica, miarka (najlepiej laserowa), latarka, ładowarka do telefonu (test gniazdek), kartka papieru (test wentylacji), taśma malarska do oznaczania usterek, długopis, umowa i rzut. Naładuj telefon.']]],
+['W trakcie odbioru',[
+['Zacznij od tego, co poza mieszkaniem','Klatka i drzwi wejściowe, komórka lokatorska, miejsce postojowe. Te pomieszczenia też odbierasz.'],
+['Idź pokój po pokoju według listy','W aplikacji przy każdym punkcie zaznacz „W porządku” albo „Usterka”. Otwórz i uchyl każde okno, sprawdź każde gniazdko, odkręć wodę, spuść ją do odpływu, przyłóż kartkę do kratki wentylacyjnej.'],
+['Sprawdź równość i kąty','Przyłóż łatę do ścian i posadzki w kilku miejscach i kierunkach. Zmierz przekątne pomieszczeń: duża różnica oznacza krzywe kąty.'],
+['Zmierz pomieszczenia','Porównaj wymiary i wysokość z rzutem z umowy. Różnica w metrażu może mieć wpływ na cenę, więc zanotuj wyniki.'],
+['Spisz liczniki','Zrób zdjęcia liczników wody, prądu i ciepła. Od tej chwili zużycie może iść na Twój rachunek.'],
+['Dokumentuj każdą usterkę','Zdjęcie z bliska i z daleka, krótki opis z miejscem (np. „prawe skrzydło okna, rysa ok. 5 cm na wysokości klamki”). Usterkę oznacz taśmą, żeby ekipa ją znalazła.']]],
+['Protokół odbioru',[
+['Wpisz wszystkie usterki do protokołu','Z odbioru sporządza się protokół, w którym zgłaszasz wady (art. 41 ust. 3). Wpisz każdą, nawet drobną. Skopiuj listę z zakładki Usterki albo dołącz wydrukowany wykaz ze zdjęciami.'],
+['Nie podpisuj „bez uwag”, jeśli są wady','Protokół bez uwag utrudnia późniejsze dochodzenie napraw. Poproś o egzemplarz dla siebie albo zrób zdjęcie każdej podpisanej strony.'],
+['Wada istotna: możesz odmówić odbioru','Jeśli wada jest poważna (np. przecieki, brak instalacji, układ niezgodny z projektem), a deweloper odmówi jej uznania w protokole, możesz odmówić odbioru (art. 41 ust. 9). Przy ponownym odbiorze odmowa wymaga opinii rzeczoznawcy budowlanego, o którą trzeba wystąpić w ciągu miesiąca (art. 41 ust. 13). W takiej sytuacji warto skonsultować się z prawnikiem.'],
+['Wpisz datę podpisania protokołu w aplikacji','Zakładka Terminy policzy od niej terminy dewelopera i doda je do kalendarza w telefonie.']]],
+['Po odbiorze',[
+['14 dni na odpowiedź dewelopera','Deweloper w ciągu 14 dni od podpisania protokołu przekazuje Ci na piśmie lub innym trwałym nośniku, które wady uznaje, a których nie (z uzasadnieniem). Jeśli nie odpowie, wady uważa się za uznane (art. 41 ust. 4–5). Aplikacja przygotuje wtedy zawiadomienie.'],
+['30 dni na usunięcie wad','Uznane wady deweloper usuwa w ciągu 30 dni od podpisania protokołu (art. 41 ust. 6). Może wskazać późniejszy termin z uzasadnieniem, ale nie może on narażać Cię na nadmierne niedogodności (art. 41 ust. 7).'],
+['Gdy deweloper nie zdąży','Wyznacz mu na piśmie nowy termin. Jeśli i ten minie, możesz usunąć wady sam na jego koszt (art. 41 ust. 8). Gotowe wezwanie znajdziesz w zakładce Pisma.'],
+['Usterki wykryte później','Jeśli wada wyjdzie po podpisaniu protokołu, ale przed aktem notarialnym, zgłoś ją deweloperowi: terminy 14 i 30 dni liczą się wtedy od dnia zgłoszenia (art. 41 ust. 19). Po akcie usterki zgłaszasz w ramach rękojmi z Kodeksu cywilnego. Dodaj je w aplikacji, a pismo przygotujesz w zakładce Pisma.'],
+['Sprawdź naprawy','Gdy deweloper zgłosi usunięcie usterek, obejrzyj je i oznacz w aplikacji jako naprawione. Nienaprawione zgłoś ponownie na piśmie.'],
+['Wysyłaj pisma tak, by mieć dowód','List polecony za potwierdzeniem odbioru albo osobiście w biurze dewelopera z potwierdzeniem na Twojej kopii.']]]
+];
+var LINKS=[
+['Ustawa deweloperska – tekst jednolity (Dz.U. 2026 poz. 880)','eli.gov.pl, oficjalny Dziennik Ustaw','https://eli.gov.pl/eli/DU/2026/880/ogl'],
+['Art. 41 – odbiór lokalu, omówienie ustęp po ustępie','standardyprawa.pl','https://standardyprawa.pl/akt/610/art/68318'],
+['Usuwanie usterek w mieszkaniu – zasady z nowej ustawy','prawo.pl','https://www.prawo.pl/biznes/usuwanie-usterek-w-mieszkaniu-zasady-z-nowej-ustawy,516285.html'],
+['Odbiór techniczny mieszkania – poradnik i checklista','rynekpierwotny.pl','https://rynekpierwotny.pl/articles/odbior-mieszkania-z-usterka-co-robic/prawne-i-podatki/308/'],
+['Odbiór mieszkania od dewelopera – wszystko, co musisz wiedzieć','otodom.pl','https://www.otodom.pl/wiadomosci/kupuje/krok-po-kroku/z-ekspertami-przy-kawie-wszystko-co-musisz-wiedziec-o-odbiorze-mieszkania-od-dewelopera'],
+['Odbiór techniczny mieszkania – jak przebiega i na co zwrócić uwagę','mubi.pl','https://mubi.pl/poradniki/odbior-techniczny-mieszkania/'],
+['Odbiór techniczny mieszkania: checklista','kb.pl','https://kb.pl/porady/odbior-techniczny-mieszkania-checklista-2025-_wp25/'],
+['Dopuszczalne odchyłki: ściany, posadzki, kąty','pewnylokal.pl (firma wykonująca odbiory)','https://pewnylokal.pl/porady/odbior-mieszkania-dopuszczalne-odchylki']
+];
+function vGuide(){var h=header('Jak zrobić odbiór','Poradnik krok po kroku',true)+'<main>';
+h+='<h1 style="font-size:22px">Odbiór mieszkania krok po kroku</h1><p class="muted" style="font-size:14px">Opracowano na podstawie art. 41 ustawy deweloperskiej (tekst jednolity Dz.U. 2026 poz. 880). To poradnik, nie porada prawna.</p>';
+var n=0;GUIDE.forEach(function(sec,si){h+='<details class="card"'+(si===0?' open':'')+'><summary style="font-weight:700;font-size:16px;cursor:pointer;min-height:28px">'+esc(sec[0])+' <span class="muted">('+sec[1].length+')</span></summary>';
+sec[1].forEach(function(st){n++;h+='<div class="row" style="align-items:flex-start;gap:10px;margin-top:6px"><span class="num" style="background:var(--teal-l);color:var(--teal-d)">'+n+'</span><div class="grow"><h3>'+esc(st[0])+'</h3><p class="muted" style="font-size:14px;color:#3E4843">'+esc(st[1])+'</p></div></div>'});h+='</details>'});
+h+='<h2 style="margin-top:8px">Artykuły i przepisy</h2><p class="muted">Otwierają się w nowej karcie. Wymagają internetu.</p>';
+LINKS.forEach(function(l){h+='<a class="card tap" href="'+l[2]+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3 style="color:var(--teal-d)">'+esc(l[0])+' ↗</h3><span class="muted">'+esc(l[1])+'</span></a>'});
+if(od())h+='<button class="btn main" data-a="back">Wróć do odbioru</button>';else h+='<button class="btn main" data-a="newod">+ Zacznij nowy odbiór</button>';
+return h+'</main>'}
 
 function vSettings(){var p=S.profile,h=header('Ustawienia','',true)+'<main>';
 h+='<div class="card"><h3>Twoje dane do pism</h3><div class="field"><label class="l" for="p-name">Imię i nazwisko</label><input class="in" id="p-name" data-p="name" value="'+esc(p.name)+'" autocomplete="name"></div><div class="field"><label class="l" for="p-addr">Adres do korespondencji</label><textarea class="in" id="p-addr" data-p="address" style="min-height:70px" autocomplete="street-address">'+esc(p.address)+'</textarea></div><div class="field"><label class="l" for="p-city">Miejscowość (do daty w piśmie)</label><input class="in" id="p-city" data-p="city" value="'+esc(p.city)+'" autocomplete="address-level2"></div><div class="field"><label class="l" for="p-tel">Telefon (opcjonalnie)</label><input class="in" id="p-tel" data-p="phone" value="'+esc(p.phone)+'" type="tel" autocomplete="tel"></div><div class="field"><label class="l" for="p-mail">E-mail (opcjonalnie)</label><input class="in" id="p-mail" data-p="email" value="'+esc(p.email)+'" type="email" autocomplete="email"></div><p class="muted">Zapisuje się automatycznie, tylko na tym urządzeniu.</p></div>';
@@ -287,11 +335,11 @@ h+='<div class="card"><h3>O aplikacji</h3><p class="muted">BezUsterek – wersja
 h+='<button class="btn danger" data-a="wipe">Usuń wszystkie dane z tego urządzenia</button>';
 return h+'</main>'}
 
-function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&!od())v=V.view='home';
-var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings}[v]();
+function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&v!=='guide'&&!od())v=V.view='home';
+var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings,guide:vGuide}[v]();
 var app=document.getElementById('app');app.innerHTML=html;fillPhotos();window.scrollTo(0,V.keepScroll||0);V.keepScroll=0}
 function go(view,extra){for(var k in extra)V[k]=extra[k];V.view=view;render()}
-function back(){var v=V.view;if(v==='room'||v==='editod'&&V.editOd&&V.editOd.id)go(V.view==='room'?'rooms':'rooms');else if(v==='defect')go(V.from||'room');else if(v==='editod'||v==='settings'||v==='rooms')go('home');else go('rooms')}
+function back(){var v=V.view;if(v==='guide'){go(V.guideFrom||'home');return}if(v==='room'||v==='editod'&&V.editOd&&V.editOd.id)go(V.view==='room'?'rooms':'rooms');else if(v==='defect')go(V.from||'room');else if(v==='editod'||v==='settings'||v==='rooms')go('home');else go('rooms')}
 
 /* ---------- akcje ---------- */
 function newDraft(o,roomId,item){var r=findRoom(o,roomId);var ex=item?o.defects.filter(function(d){return d.itemId===item.id})[0]:null;
@@ -302,6 +350,7 @@ function setItem(o,itemId,val){o.rooms.forEach(function(r){r.items.forEach(funct
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;var a=b.getAttribute('data-a'),v=b.getAttribute('data-v'),o=od();
 switch(a){
 case'back':back();break;
+case'guide':V.guideFrom=V.view;go('guide');break;
 case'go':if(v==='defects'||v==='deadlines'||v==='letters'||v==='rooms')V.from=v;go(v);break;
 case'newod':V.editOd={apt:'',unit:'',dev:'',dateOdbior:iso(today()),type:'mieszkanie'};go('editod');break;
 case'editod':V.editOd=JSON.parse(JSON.stringify({id:o.id,apt:o.apt,unit:o.unit,dev:o.dev,dateOdbior:o.dateOdbior,type:o.type}));go('editod');break;
@@ -332,6 +381,7 @@ case'ics14':var dl=deadlines(o);ics('Deweloper: termin odpowiedzi na usterki ('+
 case'ics30':var dl2=deadlines(o);ics('Deweloper: termin usunięcia usterek ('+(o.apt||'odbiór')+')',dl2.r30,'Mija 30 dni od podpisania protokołu odbioru. Sprawdź, czy usterki są usunięte. Wezwanie przygotujesz w aplikacji BezUsterek.');break;
 case'goletter':V.letter=v;go('letters');break;
 case'letterkind':V.letter=v;render();break;
+case'deed':V.afterDeed=v==='1';render();break;
 case'copyletter':copy(letter(V.letter,o).body);break;
 case'printletter':var L=letter(V.letter,o);printHtml('<div class="letter">'+esc(L.body)+'</div><p class="foot">Przygotowano w aplikacji BezUsterek. Wzór poglądowy.</p>');break;
 case'export':exportData();break;
