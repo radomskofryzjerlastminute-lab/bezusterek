@@ -79,6 +79,66 @@ textarea.in{min-height:90px;padding:10px 12px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:90vw}
 .sep{border:0;border-top:1px solid var(--line);margin:4px 0}
 #print{display:none}
+.ill{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+.ill .k{stroke:#16201C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ill .k:not([fill]){fill:none}
+.ill .g{fill:#EEF1EF}.ill .t{fill:#0F766E}.ill .tl{fill:#E6F2F0;stroke:#0F766E;stroke-width:2}
+.ill .tlk{fill:none;stroke:#0F766E;stroke-width:2.5;stroke-linecap:round}
+.ill .o{fill:none;stroke:#B45309;stroke-width:3;stroke-linecap:round}.ill .od{stroke-dasharray:5 5;stroke-width:2}
+.ill .beam{fill:#FDE68A;opacity:.45}
+.ill text{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:#3E4843}.ill .ot{fill:#B45309}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.badbox{background:var(--org-l);color:var(--org-d);border-radius:10px;padding:10px 12px;font-size:14px}
+.badbox b{color:var(--org-d)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tool{font-size:12px;font-weight:600;border:1px solid #D5DBD7;border-radius:999px;padding:3px 10px;background:#fff}
+details.ex summary,details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal-d);min-height:32px;display:flex;align-items:center}
+details.ex p{font-size:14px;color:#3E4843;font-style:italic}
+details.how[open]{display:flex;flex-direction:column;gap:10px}
+.walk{padding-bottom:8px}.walk h2{font-size:23px;line-height:1.2}.walk ol.steps{font-size:16.5px;line-height:1.5}
+.walkbar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.btn.big{flex:1;min-height:58px;font-size:16px;border-radius:12px}
+.btn.sm{flex:1;min-height:40px;font-size:13px}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.link:disabled{opacity:.35}
+.iconbtn.on{background:var(--teal-l);color:var(--teal-d)}
+.practice{background:#EEF2FF;color:#3730A3;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
+.stats{display:flex;gap:8px}.stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}
+.stats b{font-size:21px}.stats span{font-size:12px;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;min-height:40px;padding:6px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+label.chk:last-child{border-bottom:0}
+label.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--teal)}
+.chips button.on{background:var(--org);border-color:var(--org);color:#fff}
+.annwrap{background:#000;border-radius:12px;overflow:hidden}
+#ann{width:100%;height:auto;display:block;touch-action:none}
+.photos .ph .ed{left:4px;right:auto;width:auto;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600}
+.planbox{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;max-height:68vh;-webkit-overflow-scrolling:touch}
+.planin{position:relative;min-width:100%}.planin img{width:100%;height:auto;display:block}
+.planin[data-a=pinat]{cursor:crosshair}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--org);color:#fff;border:2px solid #fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
+.pin.dim{opacity:.45;pointer-events:none}.pin.new{background:#DC2626;width:30px;height:30px;font-size:14px;pointer-events:none}
+.pin.st{position:static;transform:none;flex:none;box-shadow:none;cursor:default}
+.pdfgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pdfpg{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:13px;font-weight:600}
+.pdfpg canvas{width:100%;height:auto;background:#EEF1EF;min-height:120px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mh{grid-column:1/3;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.mf{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:#3E4843}
+.mf .in{min-height:42px;font-size:16px}.mf i{font-style:normal;font-size:13px;color:var(--muted);min-width:22px}
+.mres{font-size:14px;background:#F6F7F5;border-radius:8px;padding:8px 10px;line-height:1.55}
+.aibusy{position:fixed;inset:0;z-index:60;background:rgba(22,32,28,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.aibusy>div{background:#fff;border-radius:16px;padding:20px;max-width:320px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.aibusy p{font-size:13px;color:var(--muted)}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--teal-l);border-top-color:var(--teal);animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.keyrow{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.btn.aib{border-color:#7C3AED;color:#5B21B6;background:#F5F3FF}
+.aibox{background:#F5F3FF;color:#4C1D95;border-radius:10px;padding:9px 12px;font-size:13px}
+.btn.mic{gap:8px;border-color:var(--teal);color:var(--teal-d)}
+.btn.mic.big2{min-height:64px;font-size:16px;border-radius:14px;background:var(--teal-l)}
+.btn.mic.rec{background:#DC2626;border-color:#DC2626;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}
+.cta2{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;width:100%}
+.cta2 b{font-size:17px}.cta2 span{font-size:13px;opacity:.9}
 @media print{
  body{background:#fff}
  #app,.toast{display:none!important}
@@ -91,6 +151,8 @@ textarea.in{min-height:90px;padding:10px 12px;resize:vertical}
  #print .letter{white-space:pre-line;font-size:11.5pt;line-height:1.5}
  #print .foot{margin-top:18pt;font-size:8.5pt;color:#555}
  #print tr{break-inside:avoid}
+ #print .planimg{width:100%;max-height:25cm;object-fit:contain;border:1px solid #999}
+ #print .pg{break-before:page}
 }
 </style>
 </head>
@@ -130,6 +192,7 @@ check:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curre
 list:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
 clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>',
+speaker:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
 doc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>'
 };
 
@@ -154,6 +217,430 @@ function makeRoom(key,name,withKlucz){var src=LIB[key]?LIB[key].items:LIB.wlasne
 var QUICK=['Rysa','Pęknięcie','Odprysk','Nierówność powyżej normy','Nie działa','Nieszczelne','Brak elementu','Zabrudzenie','Niezgodne z projektem'];
 var STATUS={nowa:['Zgłoszona',''],uznana:['Uznana','ok'],odrzucona:['Odrzucona','red'],naprawiona:['Naprawiona','ok']};
 
+
+/* ---------- jak sprawdzić: wiedza do każdego punktu ---------- */
+var TOOLS={lata:'łata 2 m',latarka:'latarka',miarka:'miarka',ladowarka:'ładowarka',kartka:'kartka papieru',wiadro:'wiadro wody',poziomica:'poziomica',rzut:'rzut z umowy',klucze:'klucze'};
+var HOW={
+drzwi_wej:{ill:'drzwi',min:4,tools:['latarka','klucze'],steps:['Otwórz i zamknij drzwi kilka razy. Mają domykać się lekko, bez ocierania.','Sprawdź każdy zamek każdym kluczem i klamkę z obu stron.','Obejrzyj skrzydło i ościeżnicę z latarką: rysy, wgniecenia, odpryski.','Sprawdź wizjer i uszczelki dookoła drzwi.'],bad:'Drzwi ocierają, zamek się zacina, klucz nie pasuje, są rysy lub wgniecenia, uszczelka odstaje.',kinds:['Rysa na skrzydle','Wgniecenie','Ociera przy zamykaniu','Zamek się zacina','Uszczelka odstaje','Brak elementu'],ex:'Przedpokój, drzwi wejściowe: rysa na skrzydle od strony mieszkania, ok. 10 cm, przy klamce.'},
+sciany:{ill:'lata',min:4,tools:['lata','latarka','miarka'],steps:['Przyłóż łatę do ściany poziomo, pionowo i ukośnie, w kilku miejscach.','Poświeć latarką z boku, wzdłuż ściany. Światło pod kątem pokazuje nierówności i rysy.','Gdy pod łatą widać szczelinę, zmierz ją i zrób zdjęcie z miarką w kadrze.','Obejrzyj narożniki i sufit, zwłaszcza przy oknach i nad drzwiami, bo tam najczęściej pęka.'],bad:'Szczelina pod łatą większa niż dopuszcza standard z umowy lub norma, pęknięcia, odspojony tynk, zacieki, zabrudzenia.',kinds:['Nierówność ściany','Pęknięcie tynku','Rysa','Odspojony tynk','Zaciek / zawilgocenie','Zabrudzenie','Krzywy narożnik'],ex:'Salon, ściany: nierówność ściany przy oknie, szczelina pod łatą 2 m ok. 6 mm.'},
+posadzka:{ill:'posadzka',min:3,tools:['lata','latarka','miarka'],steps:['Połóż łatę na posadzce w kilku kierunkach i sprawdź, czy pod nią jest szczelina.','Opukaj posadzkę trzonkiem śrubokręta. Głuchy dźwięk oznacza odspojenie wylewki.','Obejrzyj z latarką przy ścianach i w progach: pęknięcia, ubytki, różnice poziomów.'],bad:'Szczelina pod łatą większa niż dopuszczalna, głuchy dźwięk, pęknięcia, różnica poziomu w progu.',kinds:['Nierówność posadzki','Pęknięcie wylewki','Głuchy dźwięk (odspojenie)','Ubytek','Różnica poziomów w progu'],ex:'Sypialnia, posadzka: głuchy dźwięk przy opukiwaniu na pow. ok. 0,5 m², przy oknie.'},
+podlogi:{ill:'posadzka',min:3,tools:['latarka'],steps:['Przejdź po całej podłodze. Nie może skrzypieć ani się uginać.','Obejrzyj z latarką pod kątem: szczeliny między panelami, uniesione krawędzie, rysy.','Sprawdź listwy przy ścianach i progi.'],bad:'Skrzypienie, uginanie, szczeliny, uniesione krawędzie, rysy, odstające listwy.',kinds:['Skrzypi','Ugina się','Szczelina między panelami','Uniesiona krawędź','Rysa','Odstająca listwa'],ex:'Salon, podłoga: szczelina między panelami ok. 2 mm, przy drzwiach balkonowych.'},
+okno:{ill:'okno',min:3,tools:['latarka'],steps:['Otwórz, uchyl i zamknij każde skrzydło. Ma chodzić lekko, a klamka obracać się bez oporu.','Obejrzyj szyby i ramy pod światło: rysy, odpryski, zabrudzenia zaprawą.','Sprawdź uszczelki i nawiewnik. Przy zamkniętym oknie nie może być czuć przeciągu.','Znajdź nadruk z parametrami szyby i zrób mu zdjęcie.'],bad:'Skrzydło ociera albo opada, klamka chodzi ciężko, rysa lub pęknięcie szyby, uszkodzona uszczelka, przeciąg.',kinds:['Rysa na szybie','Rysa na ramie','Skrzydło ociera / opada','Klamka chodzi ciężko','Uszkodzona uszczelka','Przeciąg','Zabrudzenie zaprawą'],ex:'Salon, okno: rysa na szybie ok. 5 cm, prawe skrzydło, przy klamce.'},
+drzwi_bal:{ill:'okno',min:2,tools:['latarka'],steps:['Sprawdź próg: nie może być pęknięty ani poluzowany.','Obejrzyj od zewnątrz ramę, szybę i uszczelki.','Zamknij drzwi i sprawdź, czy nie ma przeciągu.'],bad:'Pęknięty lub luźny próg, rysy na ramie lub szybie, uszkodzona uszczelka, przeciąg.',kinds:['Uszkodzony próg','Rysa na ramie','Rysa na szybie','Uszkodzona uszczelka','Przeciąg'],ex:'Balkon, drzwi balkonowe: pęknięty próg, lewa strona.'},
+parapet:{ill:'parapet',min:2,tools:['poziomica'],steps:['Naciśnij parapet wewnętrzny. Nie może się ruszać.','Obejrzyj powierzchnię i krawędzie: rysy, odpryski.','Otwórz okno i sprawdź parapet zewnętrzny: ma mieć spadek od budynku i szczelne obróbki.'],bad:'Parapet się rusza, ma rysy, zewnętrzny nie ma spadku albo przy ścianie jest szczelina.',kinds:['Parapet się rusza','Rysa / odprysk','Brak spadku na zewnątrz','Szczelina przy ścianie'],ex:'Sypialnia, parapet zewnętrzny: brak spadku, woda stoi przy ramie okna.'},
+grzejnik:{ill:'grzejnik',min:2,tools:['latarka'],steps:['Obejrzyj grzejnik z bliska: rysy, wgniecenia, rdza.','Sprawdź, czy jest głowica termostatyczna i czy się obraca.','Zobacz zawory i odpowietrznik. Pod grzejnikiem nie może być śladów wody.','W sezonie grzewczym dotknij: grzejnik ma się nagrzewać równo.'],bad:'Rysy, wgniecenia, brak głowicy, ślady przecieku, grzejnik zimny w sezonie grzewczym.',kinds:['Rysa / wgniecenie','Brak głowicy','Ślad przecieku','Nie grzeje','Luźne mocowanie'],ex:'Salon, grzejnik: wgniecenie na górnej krawędzi, lewa strona, ok. 3 cm.'},
+elektryka:{ill:'gniazdko',min:3,tools:['ladowarka'],steps:['Podłącz ładowarkę telefonu do każdego gniazdka. Telefon ma zacząć się ładować.','Włącz i wyłącz każdy włącznik. Gdy nie ma lamp, sprawdź, czy z sufitu wychodzą przewody.','Policz gniazdka i punkty świetlne i porównaj z projektem.','Gdy w lokalu nie ma jeszcze prądu, wybierz „Sprawdzę później”.'],bad:'Gniazdko nie działa, jest luźne lub krzywe, brakuje gniazdka z projektu, włącznik nie działa.',kinds:['Gniazdko nie działa','Gniazdko luźne / krzywe','Brak gniazdka z projektu','Włącznik nie działa','Brak punktu świetlnego'],ex:'Kuchnia, elektryka: gniazdko nad blatem, drugie od lewej, nie działa.'},
+tablica:{ill:'tablica',min:2,tools:[],steps:['Otwórz tablicę i sprawdź, czy każdy bezpiecznik jest opisany, np. „kuchnia – gniazda”.','Znajdź wyłącznik różnicowoprądowy (ma przycisk „T”). Naciśnij go: prąd powinien się wyłączyć.','Zrób zdjęcie tablicy z opisami.'],bad:'Brak opisu obwodów, brak lub niedziałający wyłącznik różnicowoprądowy, uszkodzona obudowa.',kinds:['Brak opisu obwodów','Różnicówka nie działa','Uszkodzona obudowa'],ex:'Przedpokój, tablica elektryczna: brak opisu obwodów.'},
+woda:{ill:'woda',min:3,tools:['latarka'],steps:['Odkręć zimną i ciepłą wodę na każdym podejściu albo poproś o to przedstawiciela dewelopera.','Sprawdź, czy ciepła woda robi się ciepła i czy ciśnienie jest normalne.','Obejrzyj zawory i połączenia z latarką: nic nie może kapać.','Gdy wody jeszcze nie ma, wybierz „Sprawdzę później”.'],bad:'Brak wody, ciepła nie leci, przeciek, cieknący zawór, bardzo słabe ciśnienie.',kinds:['Przeciek','Brak ciepłej wody','Słabe ciśnienie','Zawór nie działa','Brak zaworu'],ex:'Łazienka, przyłącza wody: przeciek na zaworze ciepłej wody pod umywalką.'},
+odplyw:{ill:'odplyw',min:2,tools:['wiadro'],steps:['Wlej do odpływu wiadro wody. Ma zejść szybko i bez bulgotania.','Powąchaj: zapach kanalizacji oznacza zły montaż albo brak zamknięcia wodnego.','Sprawdź, czy podejście jest zaślepione i w miejscu zgodnym z projektem.'],bad:'Woda schodzi wolno, cofa się, czuć kanalizację, brak zaślepki, odpływ w innym miejscu niż w projekcie.',kinds:['Niedrożny odpływ','Zapach kanalizacji','Brak zaślepki','Niezgodne z projektem'],ex:'Kuchnia, odpływ: woda schodzi wolno, czuć zapach kanalizacji.'},
+wentylacja:{ill:'wentylacja',min:1,tools:['kartka'],steps:['Uchyl okno w tym pomieszczeniu. Bez dopływu powietrza test nie wyjdzie.','Przyłóż kartkę papieru do kratki wentylacyjnej.','Kartka powinna przylgnąć do kratki. Gdy opada, ciąg jest za słaby.'],bad:'Kartka nie przylega, kratka jest zabrudzona, zatkana albo jej brak.',kinds:['Brak ciągu','Zatkana kratka','Brak kratki'],ex:'Łazienka, wentylacja: brak ciągu, kartka nie przylega do kratki przy uchylonym oknie.'},
+plyta:{ill:'gniazdko',min:1,tools:[],steps:['Znajdź gniazdo lub puszkę pod płytę i piekarnik.','Sprawdź w tablicy, czy mają osobny, opisany bezpiecznik.','Porównaj położenie z projektem kuchni.'],bad:'Brak przyłącza, brak osobnego zabezpieczenia, przyłącze w innym miejscu niż w projekcie.',kinds:['Brak przyłącza','Brak zabezpieczenia w tablicy','Niezgodne z projektem'],ex:'Kuchnia: brak przyłącza pod płytę indukcyjną.'},
+hydro:{ill:'spadek',min:3,tools:['wiadro'],steps:['Wylej trochę wody w strefie prysznica i zobacz, dokąd płynie. Ma spływać do odpływu.','Obejrzyj narożniki i styk ściany z posadzką: taśmy uszczelniające, silikony.','Opukaj płytki, jeśli są. Głuchy dźwięk oznacza pustkę pod płytką.'],bad:'Woda stoi albo płynie od odpływu, brak uszczelnień w narożnikach, głuche płytki, pęknięte fugi.',kinds:['Zły spadek do odpływu','Brak uszczelnienia narożnika','Głucha płytka','Pęknięta fuga'],ex:'Łazienka, strefa prysznica: woda nie spływa do odpływu, stoi przy ścianie.'},
+balustrada:{ill:'balkon',min:2,tools:['miarka'],steps:['Mocno pociągnij i pchnij balustradę. Nie może się ruszać.','Sprawdź, czy nie ma ostrych krawędzi i rdzy, zwłaszcza przy mocowaniach.','Zmierz wysokość balustrady i porównaj z projektem.'],bad:'Balustrada się rusza, jest rdza, ostre krawędzie, wysokość niezgodna z projektem.',kinds:['Balustrada się rusza','Korozja','Ostre krawędzie','Niezgodna wysokość'],ex:'Balkon, balustrada: ślady korozji przy prawym mocowaniu.'},
+balkon:{ill:'balkon',min:2,tools:['wiadro'],steps:['Wylej trochę wody na posadzkę balkonu.','Woda ma spływać od ściany budynku na zewnątrz.','Obejrzyj płytki i opukaj je: pęknięcia, głuchy dźwięk.'],bad:'Woda stoi albo płynie w stronę drzwi, pęknięte lub głuche płytki.',kinds:['Zły spadek','Woda stoi','Pęknięta płytka','Głucha płytka'],ex:'Balkon: woda spływa w stronę drzwi balkonowych.'},
+obrobki:{ill:'balkon',min:2,tools:['latarka'],steps:['Obejrzyj blachy na krawędzi balkonu i pod parapetami.','Sprawdź, czy są dobrze przymocowane i czy przy ścianie nie ma szczelin.','Zobacz, czy jest okap, który odprowadza wodę z dala od elewacji.'],bad:'Blacha luźna lub wygięta, szczeliny przy ścianie, brak okapu.',kinds:['Luźna obróbka','Szczelina przy ścianie','Brak okapu','Wygięta blacha'],ex:'Balkon, obróbka blacharska: szczelina przy ścianie budynku, lewy narożnik.'},
+liczniki:{ill:'licznik',min:3,tools:[],steps:['Znajdź liczniki wody, prądu i ciepła: w mieszkaniu, na klatce albo w szafce.','Zrób każdemu zdjęcie tak, żeby widać było numer licznika i stan.','Wpisz stany do protokołu.'],bad:'Brak licznika, zerwana plomba, stan inny niż w protokole.',kinds:['Brak licznika','Zerwana plomba','Niezgodny stan'],ex:'Liczniki: brak plomby na liczniku ciepłej wody.'},
+metraz:{ill:'metraz',min:10,tools:['miarka'],steps:['Zmierz długość i szerokość każdego pomieszczenia, przy podłodze.','Zmierz wysokość w kilku miejscach.','Zmierz obie przekątne. Gdy wyraźnie się różnią, kąty nie są proste.','Porównaj wyniki z rzutem z umowy.'],bad:'Wymiary lub wysokość różnią się od rzutu, przekątne wyraźnie się różnią.',kinds:['Wymiary niezgodne z rzutem','Wysokość niezgodna z projektem','Krzywe kąty'],ex:'Salon: wymiary 4,12 × 5,30 m, w rzucie 4,20 × 5,40 m.'},
+projekt:{ill:'projekt',min:5,tools:['rzut'],steps:['Weź rzut z umowy i porównuj pokój po pokoju.','Sprawdź układ ścian oraz położenie i wymiary okien i drzwi.','Policz gniazdka, punkty świetlne i podejścia wodne.'],bad:'Ściana, okno, drzwi lub instalacja są w innym miejscu niż w projekcie albo ich brakuje.',kinds:['Niezgodny układ ścian','Okno / drzwi niezgodne z projektem','Brak instalacji z projektu'],ex:'Sypialnia: brak gniazda TV przewidzianego w projekcie.'},
+klucze:{ill:'klucze',min:3,tools:[],steps:['Policz klucze do każdego zamka, karty i piloty do bramy i garażu.','Sprawdź każdy klucz w zamku.','Weź instrukcje i karty gwarancyjne okien, drzwi i urządzeń.','Liczbę kluczy i pilotów wpisz do protokołu.'],bad:'Brakuje kluczy, pilotów lub dokumentów albo klucz nie pasuje.',kinds:['Brak kluczy','Brak pilota','Brak dokumentów','Klucz nie pasuje'],ex:'Przekazano 2 komplety kluczy zamiast 3 przewidzianych w umowie.'},
+komorka:{ill:'drzwi',min:8,tools:['latarka','klucze'],steps:['Zejdź do komórki, piwnicy lub na miejsce postojowe razem z przedstawicielem dewelopera.','Sprawdź, czy numer zgadza się z umową.','Sprawdź drzwi, zamek, ściany i posadzkę tak jak w mieszkaniu.'],bad:'Inny numer niż w umowie, zamek nie działa, zawilgocenie, uszkodzenia.',kinds:['Niezgodny numer','Zamek nie działa','Zawilgocenie','Uszkodzone drzwi'],ex:'Komórka lokatorska nr 12: zawilgocenie ściany przy podłodze.'},
+drzwi_wew:{ill:'drzwi',min:2,tools:['latarka'],steps:['Otwórz i zamknij każde drzwi. Nie mogą ocierać ani same się otwierać.','Sprawdź klamki i zamki.','Obejrzyj skrzydło i ościeżnicę z latarką: rysy, odpryski, szczeliny.'],bad:'Drzwi ocierają lub same się otwierają, luźna klamka, rysy, odpryski.',kinds:['Ociera przy zamykaniu','Samo się otwiera','Luźna klamka','Rysa','Odprysk'],ex:'Sypialnia, drzwi wewnętrzne: odprysk na ościeżnicy przy zawiasie.'},
+malowanie:{ill:'latarka',min:2,tools:['latarka'],steps:['Przyłóż latarkę płasko do ściany i poświeć wzdłuż niej.','Szukaj smug, zacieków, prześwitów i różnic koloru.','Obejrzyj styk ściany z sufitem i miejsca wokół gniazdek.'],bad:'Smugi, zacieki, prześwity, plamy, nierówny kolor.',kinds:['Smugi','Zacieki','Prześwity','Plama','Nierówny kolor'],ex:'Salon, malowanie: smugi na ścianie przy oknie, ok. 1 m².'},
+armatura:{ill:'armatura',min:3,tools:[],steps:['Naciśnij umywalkę, miskę WC i baterie. Nic nie może się ruszać.','Spuść wodę w WC i odkręć baterie. Sprawdź, czy nic nie cieknie.','Obejrzyj silikony: ciągłe, bez przerw i zabrudzeń.'],bad:'Luźne mocowanie, przeciek, przerwy lub zabrudzenia w silikonie, odpryski na ceramice.',kinds:['Luźne mocowanie','Przeciek','Nieszczelny silikon','Odprysk na ceramice'],ex:'Łazienka, umywalka: przerwa w silikonie przy ścianie, lewa strona.'},
+elewacja:{ill:'dom',min:6,tools:['latarka'],steps:['Obejdź dom dookoła i obejrzyj elewację z bliska i z daleka.','Szukaj pęknięć, odspojeń tynku, plam i zacieków.','Zwróć uwagę na narożniki, okolice okien i cokół.'],bad:'Pęknięcia, odspojony tynk, plamy, zacieki, nierówności.',kinds:['Pęknięcie','Odspojony tynk','Plama / zaciek','Nierówność'],ex:'Elewacja od strony ogrodu: pęknięcie tynku nad oknem salonu, ok. 30 cm.'},
+dach:{ill:'dom',min:5,tools:[],steps:['Obejrzyj dach z ziemi: pokrycie, obróbki przy kominie i oknach dachowych.','Sprawdź rynny i rury spustowe: mocowanie, spadek, szczelność.','Zobacz, czy woda z rur trafia tam, gdzie powinna.'],bad:'Uszkodzone pokrycie, luźne rynny, brak spadku, woda spływa po elewacji.',kinds:['Uszkodzone pokrycie','Luźna rynna','Brak spadku rynny','Nieszczelna obróbka'],ex:'Dach: rynna od strony wjazdu bez spadku, woda stoi.'},
+cokol:{ill:'dom',min:3,tools:[],steps:['Obejrzyj cokół i opaskę wokół domu.','Sprawdź, czy teren ma spadek od budynku.','Szukaj zawilgoceń i odspojeń przy gruncie.'],bad:'Teren opada w stronę domu, zawilgocony lub odspojony cokół.',kinds:['Spadek w stronę domu','Zawilgocenie','Odspojenie'],ex:'Cokół od strony północnej: zawilgocenie przy gruncie.'},
+ogrodzenie:{ill:'dom',min:4,tools:[],steps:['Sprawdź mocowanie przęseł i słupków.','Otwórz i zamknij bramę i furtkę, sprawdź zamki i napęd.','Obejrzyj wykończenie: rdza, odpryski.'],bad:'Luźne elementy, brama nie domyka się, rdza, odpryski.',kinds:['Luźne przęsło','Brama nie domyka się','Korozja','Odprysk'],ex:'Brama wjazdowa: nie domyka się, ociera o słupek.'},
+zrodlo:{ill:'grzejnik',min:5,tools:[],steps:['Poproś o uruchomienie kotła lub pompy ciepła przy Tobie.','Weź dokumentację, kartę gwarancyjną i protokół z uruchomienia.','Zapisz model i numer seryjny.'],bad:'Urządzenie nie działa, brak dokumentów lub protokołu uruchomienia.',kinds:['Nie działa','Brak dokumentacji','Brak protokołu uruchomienia'],ex:'Pomieszczenie techniczne: brak protokołu uruchomienia pompy ciepła.'},
+rozdzielacz:{ill:'woda',min:3,tools:['latarka'],steps:['Sprawdź, czy obwody ogrzewania są opisane.','Obejrzyj zawory i połączenia z latarką: nic nie może kapać.'],bad:'Brak opisu, przeciek na połączeniu.',kinds:['Brak opisu obwodów','Przeciek'],ex:'Rozdzielacz ogrzewania podłogowego: brak opisu obwodów.'},
+wentmech:{ill:'wentylacja',min:3,tools:['kartka'],steps:['Poproś o włączenie wentylacji lub rekuperacji.','Przyłóż kartkę do kratek: nawiew ma ją odpychać, wywiew przyciągać.','Sprawdź filtry i dokumentację.'],bad:'Urządzenie nie działa, brak przepływu, brudne filtry, brak dokumentów.',kinds:['Nie działa','Brak przepływu','Brudne filtry','Brak dokumentacji'],ex:'Rekuperator: brak przepływu w kratce w sypialni.'},
+przylacza:{ill:'licznik',min:4,tools:[],steps:['Znajdź liczniki wody, prądu i gazu i zrób im zdjęcia.','Poproś o dokumenty odbioru przyłączy.'],bad:'Brak licznika, brak dokumentów odbioru.',kinds:['Brak licznika','Brak dokumentów odbioru'],ex:'Przyłącze gazu: brak protokołu odbioru.'},
+brama:{ill:'drzwi',min:3,tools:[],steps:['Otwórz i zamknij bramę kilka razy, pilotem i ręcznie.','Sprawdź uszczelki i to, czy brama zatrzymuje się przy przeszkodzie.','Policz piloty.'],bad:'Brama się zacina, nie zatrzymuje się przy przeszkodzie, brak pilotów.',kinds:['Zacina się','Nie zatrzymuje się','Uszkodzona uszczelka','Brak pilota'],ex:'Garaż, brama: nie zatrzymuje się przy przeszkodzie.'},
+inne:{ill:'lupa',min:2,tools:['latarka'],steps:['Obejrzyj to z bliska, z latarką.','Jeśli to urządzenie albo instalacja, sprawdź, czy działa.','Porównaj z umową i projektem.'],bad:'Uszkodzenie, brak działania albo niezgodność z umową lub projektem.',kinds:[],ex:'Garderoba: rysa na ścianie przy drzwiach, ok. 15 cm.'}
+};
+function howKey(label){var l=String(label||'').toLowerCase();
+var M=[[/drzwi wej/,'drzwi_wej'],[/drzwi balkon.*zewn/,'drzwi_bal'],[/drzwi wewn/,'drzwi_wew'],[/okn|drzwi balkon/,'okno'],[/parapet/,'parapet'],[/grzejnik/,'grzejnik'],[/tablica/,'tablica'],[/płyt|piekarnik/,'plyta'],[/elektryk|gniazd/,'elektryka'],[/wentylac.*rekup|rekuperac/,'wentmech'],[/wentylac/,'wentylacja'],[/przyłącza$/,'przylacza'],[/przyłącz|woda|wod/,'woda'],[/odpływ/,'odplyw'],[/posadzka i spadek/,'balkon'],[/hydroizol|spadk/,'hydro'],[/balustrad/,'balustrada'],[/obróbk/,'obrobki'],[/licznik/,'liczniki'],[/metraż|wymiar/,'metraz'],[/projekt/,'projekt'],[/klucz|dokument/,'klucze'],[/piwnic|komórk|postoj/,'komorka'],[/malow/,'malowanie'],[/biały montaż|armatur/,'armatura'],[/podłog|panel/,'podlogi'],[/posadzk/,'posadzka'],[/ścian|sufit|narożn/,'sciany'],[/elewac/,'elewacja'],[/dach|rynn/,'dach'],[/cokół|opask/,'cokol'],[/ogrodz/,'ogrodzenie'],[/źródło ciepła|kocioł|pompa/,'zrodlo'],[/rozdzielacz/,'rozdzielacz'],[/brama/,'brama']];
+for(var i=0;i<M.length;i++)if(M[i][0].test(l))return M[i][1];return'inne'}
+function howFor(label){return HOW[howKey(label)]}
+var PLACES=['lewa strona','prawa strona','środek','u góry','na dole','przy klamce','w narożniku','przy oknie','przy drzwiach','przy suficie','przy podłodze'];
+var UNITS=['mm','cm','m','m²'];
+function estMin(o){var m=15;o.rooms.forEach(function(r){r.items.forEach(function(i){m+=howFor(i.label).min})});return Math.ceil(m/10)*10}
+function fmtMin(m){var h=Math.floor(m/60),mm=m%60;return'ok. '+(h?h+' h'+(mm?' ':''):'')+(mm?mm+' min':'')}
+function isDone(i){return i.status&&i.status!=='later'}
+
+/* ---------- rysunki ---------- */
+function svgw(alt,inner){return'<svg class="ill" viewBox="0 0 320 160" role="img" aria-label="'+esc(alt)+'">'+inner+'</svg>'}
+var LAMP='<g transform="translate(18 104) rotate(-20)"><rect class="tl" x="0" y="0" width="34" height="14" rx="4"/><rect class="t" x="34" y="-2" width="8" height="18" rx="2"/></g>';
+var ILL={
+lata:svgw('Łata przyłożona do ściany, szczelina pod łatą',
+'<rect class="g" x="16" y="10" width="288" height="140" rx="8"/><path class="k" d="M40 88 Q160 106 280 88"/><rect class="t" x="40" y="74" width="240" height="11" rx="3"/><text x="160" y="66" text-anchor="middle">łata 2 m</text><path class="o" d="M150 87v10M172 87v10"/><circle class="o od" cx="161" cy="93" r="19"/><text x="160" y="140" text-anchor="middle" class="ot">szczelina pod łatą = nierówność</text><path class="beam" d="M58 104 L300 70 L300 120 Z"/>'+LAMP),
+posadzka:svgw('Łata na posadzce i opukiwanie',
+'<rect class="g" x="16" y="96" width="288" height="50" rx="6"/><path class="k" d="M16 96 Q120 106 200 96 L304 96"/><rect class="t" x="30" y="83" width="180" height="10" rx="3"/><text x="120" y="74" text-anchor="middle">łata</text><circle class="o od" cx="115" cy="98" r="14"/><path class="k" d="M250 40 l18 40"/><rect class="tl" x="238" y="22" width="22" height="22" rx="4"/><path class="o" d="M282 70 q8 8 0 16M292 64 q14 14 0 28"/><text x="282" y="125" text-anchor="middle" class="ot">głuchy dźwięk?</text>'),
+okno:svgw('Okno: otwórz, uchyl, zamknij; sprawdź szybę',
+'<rect class="k" x="40" y="14" width="130" height="132" rx="3"/><rect class="tl" x="52" y="26" width="106" height="108" rx="2"/><rect class="t" x="146" y="70" width="6" height="22" rx="2"/><path class="o" d="M80 50 l26 14"/><circle class="o od" cx="93" cy="57" r="20"/><text x="200" y="44">1. otwórz</text><text x="200" y="74">2. uchyl</text><text x="200" y="104">3. zamknij</text><text x="200" y="134" class="ot">rysy na szybie?</text>'),
+parapet:svgw('Parapet z poziomicą i spadkiem na zewnątrz',
+'<rect class="g" x="16" y="12" width="140" height="80" rx="4"/><text x="86" y="56" text-anchor="middle">okno</text><rect class="k" x="10" y="92" width="160" height="12" rx="2"/><rect class="t" x="30" y="78" width="110" height="12" rx="3"/><circle cx="85" cy="84" r="4" fill="#fff"/><path class="k" d="M170 92 L300 108"/><path class="tlk" d="M210 112 l50 7"/><path class="o" d="M262 119 l-8 -6 M262 119 l-9 4"/><text x="235" y="140" text-anchor="middle" class="ot">spadek na zewnątrz</text><text x="90" y="128" text-anchor="middle">nie może się ruszać</text>'),
+grzejnik:svgw('Grzejnik z głowicą i zaworem',
+'<rect class="tl" x="60" y="30" width="180" height="90" rx="6"/><path class="k" d="M84 38v74M108 38v74M132 38v74M156 38v74M180 38v74M204 38v74"/><rect class="t" x="244" y="96" width="16" height="12" rx="2"/><rect class="t" x="258" y="84" width="22" height="34" rx="6"/><text x="270" y="76" text-anchor="middle">głowica</text><path class="o" d="M150 134 q-6 8 0 12 q6 -4 0 -12z"/><circle class="o od" cx="150" cy="138" r="14"/><text x="108" y="150" text-anchor="end" class="ot">ślady wody?</text>'),
+gniazdko:svgw('Ładowarka podłączona do gniazdka',
+'<rect class="g" x="16" y="10" width="288" height="140" rx="8"/><rect class="k" x="50" y="40" width="80" height="80" rx="12" fill="#fff"/><circle class="k" cx="90" cy="80" r="26"/><circle cx="80" cy="80" r="3.5" fill="#16201C"/><circle cx="100" cy="80" r="3.5" fill="#16201C"/><rect class="t" x="132" y="70" width="30" height="20" rx="4"/><path class="tlk" d="M162 80 C190 80 190 110 214 110"/><rect class="k" x="214" y="60" width="52" height="86" rx="8" fill="#fff"/><path d="M244 84 l-10 18 h10 l-6 18 l16 -24 h-10 l6 -12z" fill="#0F766E"/><text x="240" y="44" text-anchor="middle" class="ot">ładuje się?</text>'),
+tablica:svgw('Tablica elektryczna z opisanymi bezpiecznikami',
+'<rect class="k" x="50" y="16" width="220" height="128" rx="8" fill="#fff"/><g fill="#E6F2F0" stroke="#0F766E" stroke-width="2"><rect x="70" y="50" width="22" height="40" rx="3"/><rect x="100" y="50" width="22" height="40" rx="3"/><rect x="130" y="50" width="22" height="40" rx="3"/><rect x="160" y="50" width="22" height="40" rx="3"/></g><rect class="t" x="196" y="50" width="52" height="40" rx="3"/><text x="222" y="76" text-anchor="middle" style="fill:#fff;font-size:15px">T</text><path class="o" d="M70 104h112"/><text x="126" y="124" text-anchor="middle" class="ot">opisy obwodów</text><text x="222" y="124" text-anchor="middle">test</text>'),
+woda:svgw('Zawór i bateria: ciepła i zimna woda, brak przecieku',
+'<path class="k" d="M40 40 h150 v30"/><path class="k" d="M40 60 h130 v10"/><rect class="t" x="160" y="68" width="40" height="14" rx="4"/><path class="k" d="M180 82 v20"/><path d="M180 108 v6 M180 122 v6 M180 136 v6" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="40" r="7" fill="#B45309"/><circle cx="60" cy="60" r="7" fill="#0F766E"/><text x="74" y="30">ciepła</text><text x="74" y="84">zimna</text><circle class="o od" cx="190" cy="40" r="16"/><text x="270" y="44" text-anchor="middle" class="ot">nic nie kapie?</text>'),
+odplyw:svgw('Wiadro wody wlewane do odpływu',
+'<path class="k" d="M40 30 l14 50 h44 l14 -50 z" fill="#E6F2F0"/><path d="M112 40 C150 40 160 70 170 96" stroke="#0F766E" stroke-width="5" fill="none" stroke-linecap="round"/><path class="k" d="M150 104 h60 M180 104 v44"/><path class="tlk" d="M170 118 q10 -6 20 0 q-10 6 -20 0"/><text x="250" y="60" text-anchor="middle" class="ot">schodzi szybko?</text><text x="250" y="84" text-anchor="middle" class="ot">nie czuć zapachu?</text>'),
+wentylacja:svgw('Test kartką przy kratce wentylacyjnej',
+'<rect class="g" x="16" y="10" width="288" height="140" rx="8"/><rect class="k" x="70" y="34" width="90" height="70" rx="6" fill="#fff"/><path class="k" d="M82 48h66M82 60h66M82 72h66M82 84h66M82 96h66" style="stroke-width:1.5"/><rect class="tl" x="92" y="40" width="60" height="78" rx="2" transform="rotate(4 122 79)"/><path class="tlk" d="M260 60 h-60 M260 80 h-60 M260 100 h-60"/><path class="o" d="M206 54 l-8 6 l8 6 M206 74 l-8 6 l8 6 M206 94 l-8 6 l8 6"/><text x="160" y="140" text-anchor="middle" class="ot">kartka ma przylgnąć</text>'),
+spadek:svgw('Spadek posadzki do odpływu',
+'<path class="k" d="M20 80 L160 104 L300 80" /><rect class="t" x="146" y="100" width="28" height="8" rx="2"/><path class="tlk" d="M50 74 l60 10 M270 74 l-60 10"/><path class="o" d="M112 84 l-10 -6 M112 84 l-8 6 M208 84 l10 -6 M208 84 l8 6"/><text x="160" y="136" text-anchor="middle" class="ot">woda płynie do odpływu</text><text x="160" y="40" text-anchor="middle">wylej trochę wody</text>'),
+balkon:svgw('Balkon: spadek od budynku i balustrada',
+'<rect class="g" x="16" y="10" width="40" height="140"/><text x="36" y="90" text-anchor="middle" transform="rotate(-90 36 90)">budynek</text><path class="k" d="M56 104 L290 116"/><path class="k" d="M270 40 v76 M286 40 v76 M240 40 h60 M254 40 v74"/><path class="tlk" d="M90 96 l120 6"/><path class="o" d="M212 102 l-10 -6 M212 102 l-10 6"/><text x="150" y="88" text-anchor="middle" class="ot">woda spływa od budynku</text><text x="270" y="30" text-anchor="middle">balustrada</text>'),
+licznik:svgw('Zdjęcie licznika z numerem i stanem',
+'<rect class="k" x="90" y="24" width="140" height="112" rx="12" fill="#fff"/><rect class="tl" x="110" y="52" width="100" height="28" rx="3"/><text x="160" y="72" text-anchor="middle" style="font:700 16px monospace;fill:#16201C">00052,3</text><text x="160" y="106" text-anchor="middle">nr 123456</text><path class="o" d="M70 14 h20 M70 14 v20 M250 14 h-20 M250 14 v20 M70 146 h20 M70 146 v-20 M250 146 h-20 M250 146 v-20"/>'),
+metraz:svgw('Pomiar pomieszczenia i przekątnych',
+'<rect class="k" x="30" y="16" width="200" height="106" fill="#fff"/><path class="o od" d="M30 16 L230 122 M230 16 L30 122"/><path class="tlk" d="M30 134 h200 M244 16 v106"/><text x="130" y="152" text-anchor="middle">długość</text><text x="256" y="64" class="ot">przekątne</text><text x="256" y="80" class="ot">równe?</text><rect class="t" x="34" y="20" width="20" height="12" rx="3"/>'),
+projekt:svgw('Porównanie z rzutem z umowy',
+'<rect class="k" x="30" y="16" width="120" height="128" rx="4" fill="#fff"/><path class="k" d="M40 30 h100 v100 h-100 z M90 30 v50 h50" style="stroke-width:1.5"/><text x="90" y="140" text-anchor="middle">rzut</text><path class="tlk" d="M160 80 h30"/><path class="o" d="M184 72 l8 8 l-8 8"/><rect class="g" x="200" y="16" width="100" height="128" rx="4"/><path d="M226 84 l14 14 l30 -34" stroke="#0F766E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+klucze:svgw('Klucze, karty i piloty',
+'<circle class="k" cx="70" cy="70" r="20" fill="#E6F2F0"/><path class="k" d="M90 70 h70 v14 M140 70 v10"/><circle class="k" cx="90" cy="112" r="16" fill="#E6F2F0"/><path class="k" d="M106 112 h56 v12 M146 112 v8"/><rect class="t" x="200" y="40" width="44" height="80" rx="10"/><circle cx="222" cy="62" r="6" fill="#fff"/><circle cx="222" cy="84" r="6" fill="#fff"/><text x="160" y="150" text-anchor="middle" class="ot">policz i wpisz do protokołu</text>'),
+drzwi:svgw('Drzwi: domykanie, zamek, rysy',
+'<rect class="k" x="90" y="10" width="110" height="140" fill="#fff"/><rect class="tl" x="98" y="18" width="94" height="132"/><rect class="t" x="176" y="80" width="18" height="6" rx="2"/><circle cx="182" cy="96" r="3" fill="#16201C"/><path class="o" d="M120 48 l20 10"/><circle class="o od" cx="130" cy="53" r="16"/><path class="tlk" d="M230 40 q30 40 0 80"/><path class="o" d="M230 120 l-2 -12 M230 120 l10 -6"/><text x="262" y="84">domyka?</text>'),
+latarka:svgw('Latarka przyłożona płasko do ściany pokazuje smugi',
+'<rect class="g" x="16" y="10" width="288" height="140" rx="8"/><path class="beam" d="M60 118 L304 40 L304 150 L120 150 Z"/><path class="o" d="M170 80 q20 10 40 0 M200 100 q20 10 40 0 M150 120 q20 10 40 0"/>'+LAMP+'<text x="230" y="30" text-anchor="middle" class="ot">smugi, zacieki?</text>'),
+armatura:svgw('Umywalka i silikon przy ścianie',
+'<rect class="g" x="16" y="10" width="288" height="60"/><path class="k" d="M80 70 h160 q0 50 -80 50 q-80 0 -80 -50z" fill="#fff"/><path class="k" d="M160 40 v20 h14"/><rect class="t" x="152" y="30" width="16" height="12" rx="3"/><path class="o od" d="M80 70 h160"/><text x="160" y="146" text-anchor="middle" class="ot">silikon ciągły? nic się nie rusza?</text>'),
+dom:svgw('Dom: elewacja, dach i rynny',
+'<path class="k" d="M70 70 L160 20 L250 70" /><rect class="k" x="84" y="70" width="152" height="74" fill="#fff"/><rect class="tl" x="104" y="88" width="30" height="30"/><rect class="tl" x="186" y="88" width="30" height="30"/><path class="tlk" d="M62 74 h196 M252 74 v70"/><path class="o" d="M262 144 l20 6"/><path class="o" d="M150 96 l6 14 l-4 10"/><circle class="o od" cx="154" cy="108" r="16"/>'),
+lupa:svgw('Obejrzyj z bliska',
+'<circle class="k" cx="140" cy="72" r="40" fill="#E6F2F0"/><path class="k" d="M170 102 l40 40" style="stroke-width:8"/><path class="o" d="M124 66 l30 8"/>')
+};
+
+/* ---------- głos, ekran, wibracja ---------- */
+var hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function plVoice(){if(!hasTTS)return null;var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++)if(/^pl/i.test(vs[i].lang))return vs[i];return null}
+function speak(t){if(!hasTTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';var v=plVoice();if(v)u.voice=v;u.rate=0.95;speechSynthesis.speak(u)}catch(x){}}
+function hush(){if(hasTTS)try{speechSynthesis.cancel()}catch(x){}}
+var wakeLock=null;
+function keepAwake(on){if(!('wakeLock' in navigator))return;if(on){if(wakeLock)return;navigator.wakeLock.request('screen').then(function(l){wakeLock=l;l.addEventListener('release',function(){wakeLock=null})}).catch(function(){})}else if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(V.view==='walk'||V.view==='room'))keepAwake(true)});
+function buzz(){if(navigator.vibrate)try{navigator.vibrate(18)}catch(x){}}
+
+/* ---------- tryb prowadzony ---------- */
+function wOd(){return V.practice?V.practiceOd:od()}
+function walkList(o){var L=[];o.rooms.forEach(function(r){r.items.forEach(function(i){L.push({r:r,i:i})})});return L}
+function firstOpen(L,roomId){for(var k=0;k<L.length;k++)if((!roomId||L[k].r.id===roomId)&&!L[k].i.status)return k;for(k=0;k<L.length;k++)if((!roomId||L[k].r.id===roomId)&&L[k].i.status==='later')return k;if(roomId)for(k=0;k<L.length;k++)if(L[k].r.id===roomId)return k;return L.length}
+function readText(i){var H=howFor(i.label);return i.label+'. '+H.steps.join(' ')+' Kiedy to usterka? '+H.bad}
+function howBlock(i,big){var H=howFor(i.label),k=howKey(i.label);var h=ILL[H.ill]||'';
+if(k==='inne'&&i.hint&&i.hint!=='Własny punkt')h+='<p class="muted" style="font-size:14px">'+esc(i.hint)+'</p>';
+h+='<ol class="steps">'+H.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>';
+h+='<div class="badbox"><b>Kiedy to usterka?</b> '+esc(H.bad)+'</div>';
+if(H.tools.length)h+='<div class="tools"><span class="muted">Potrzebne:</span>'+H.tools.map(function(t){return'<span class="tool">'+esc(TOOLS[t])+'</span>'}).join('')+'</div>';
+h+='<details class="ex"><summary>Przykład wpisu do protokołu</summary><p>„'+esc(H.ex)+'”</p></details>';
+return h}
+function vWalk(){var o=wOd(),L=walkList(o),w=V.walk;if(w.idx>=L.length)return vWalkEnd(o,L);if(w.idx<0)w.idx=0;
+var cur=L[w.idx],r=cur.r,i=cur.i,d=V.practice?null:o.defects.filter(function(x){return x.itemId===i.id})[0];var done=L.filter(function(x){return isDone(x.i)}).length;
+var h='<header class="head"><button class="iconbtn" data-a="back" aria-label="Wyjdź z trybu krok po kroku">'+ICON.back+'</button><div class="t"><b>'+esc(r.name)+'</b><small>Punkt '+(w.idx+1)+' z '+L.length+' · sprawdzone '+done+'</small></div>'+(hasTTS?'<button class="iconbtn'+(S.voice?' on':'')+'" data-a="speak" aria-label="Przeczytaj na głos">'+ICON.speaker+'</button>':'')+'</header>';
+h+='<div class="bar" style="border-radius:0"><i style="width:'+Math.round(done/L.length*100)+'%"></i></div>';
+h+='<main class="walk" id="walk">';
+if(V.practice)h+='<div class="practice">Tryb próbny. Niczego nie zapisujemy, możesz klikać śmiało.</div>';
+h+='<h2>'+esc(i.label)+'</h2>'+(i.status?'<span class="badge '+({ok:'ok',defect:'def',later:'',na:''}[i.status])+'" style="align-self:flex-start">'+STLAB[i.status]+'</span>':'');
+h+=howBlock(i,true);var hk=howKey(i.label);
+if(!V.practice&&hk==='metraz')h+='<button class="btn ghost" data-a="go" data-v="measure">Wpisz pomiary i porównaj z rzutem</button>';
+if(!V.practice&&hk==='projekt')h+='<button class="btn ghost" data-a="go" data-v="plan">'+(plans(o).length?'Pokaż rzut':'Wgraj rzut z umowy')+'</button>';
+if(d)h+='<button class="note tap" data-a="defect" data-v="'+d.id+'" style="border:0">Usterka: '+esc(d.note)+(d.photos.length?' · '+d.photos.length+' '+pl(d.photos.length,'zdjęcie','zdjęcia','zdjęć'):'')+' <u>edytuj</u></button>';
+if(hasTTS)h+='<label class="row muted" style="gap:8px;min-height:36px"><input type="checkbox" data-a="autovoice"'+(S.voice?' checked':'')+'> Czytaj na głos każdy punkt</label>';
+h+='</main><div class="walkbar"><div class="row"><button class="btn big'+(i.status==='ok'?' ok':'')+'" data-a="wset" data-v="ok">'+ICON.check+' W porządku</button><button class="btn big org" data-a="wset" data-v="defect">'+ICON.cam+' Usterka</button></div>'+
+(V.practice?'':micBtn('voice','Powiedz usterkę głosem','sm'))+'<div class="row"><button class="btn sm'+(i.status==='later'?' on':'')+'" data-a="wset" data-v="later">Sprawdzę później</button><button class="btn sm'+(i.status==='na'?' on':'')+'" data-a="wset" data-v="na">Nie dotyczy</button></div>'+
+'<div class="row between"><button class="link" data-a="wprev"'+(w.idx?'':' disabled')+'>‹ Poprzedni</button><span class="muted">przesuń palcem</span><button class="link" data-a="wnext">Pomiń ›</button></div></div>';
+return h}
+var STLAB={ok:'W porządku',defect:'Usterka',later:'Sprawdzę później',na:'Nie dotyczy'};
+function vWalkEnd(o,L){var later=[],open=[];L.forEach(function(x,k){if(x.i.status==='later')later.push(k);else if(!x.i.status)open.push(k)});
+var h=header(V.practice?'Koniec próby':'Wszystkie punkty przejrzane',o.apt||'',true)+'<main>';
+if(V.practice){h+='<h1>Gotowe. Tak będzie wyglądał odbiór.</h1><p class="muted" style="font-size:15px">Na prawdziwym odbiorze przy „Usterka” zrobisz zdjęcie, a aplikacja ułoży opis do protokołu. Zaplanuj '+fmtMin(estMin(o))+' na cały odbiór.</p><button class="btn main" data-a="newod">Zacznij prawdziwy odbiór</button><button class="btn" data-a="go" data-v="prep">Lista rzeczy do zabrania</button><button class="btn" data-a="wrestart">Przejdź próbę jeszcze raz</button>';return h+'</main>'}
+h+='<div class="card"><h3>'+(later.length+open.length?'Zostało '+(later.length+open.length)+' '+pl(later.length+open.length,'punkt','punkty','punktów'):'Wszystko sprawdzone')+'</h3><p class="muted">Zapisane usterki: '+o.defects.length+'. Punkty odłożone na później i niesprawdzone są poniżej. Dotknij, żeby wrócić.</p></div>';
+later.concat(open).forEach(function(k){var x=L[k];h+='<button class="card tap" data-a="walkto" data-v="'+k+'" style="flex-direction:row;align-items:center"><span class="grow"><span class="muted">'+esc(x.r.name)+'</span><br>'+esc(x.i.label)+'</span><span class="badge">'+(x.i.status==='later'?'Na później':'Nie sprawdzono')+'</span></button>'});
+h+='<button class="btn main" data-a="go" data-v="presign">Zanim podpiszesz protokół →</button>';
+return h+'</main>'+tabs('rooms')}
+
+/* ---------- zanim podpiszesz ---------- */
+var PRESIGN=[['all','Wszystkie usterki są wpisane do protokołu albo wykaz ze zdjęciami jest do niego dołączony jako załącznik.'],['noclean','Nie podpisuję protokołu „bez uwag”, jeśli są usterki.'],['meters','Stany liczników są wpisane do protokołu, a ja mam ich zdjęcia.'],['keys','Liczba kluczy, kart i pilotów jest wpisana do protokołu.'],['notchecked','Czego nie dało się sprawdzić (np. brak prądu lub wody), jest zapisane w protokole.'],['copy','Mam swój egzemplarz protokołu albo zdjęcie każdej podpisanej strony.']];
+function vPresign(){var o=od();o.presign=o.presign||{};var L=walkList(o),later=0,open=0;L.forEach(function(x){if(x.i.status==='later')later++;else if(!x.i.status)open++});
+var h=header('Zanim podpiszesz',o.apt,true)+'<main>';
+h+='<h1 style="font-size:22px">Sprawdź to przed podpisem</h1><p class="muted" style="font-size:14px">Podpis zamyka odbiór. Od daty protokołu deweloper ma 14 dni na odpowiedź i 30 dni na usunięcie wad.</p>';
+h+='<div class="stats"><div><b>'+L.filter(function(x){return isDone(x.i)}).length+'</b><span>sprawdzone</span></div><div><b class="late-t">'+o.defects.length+'</b><span>usterki</span></div><div><b>'+(later+open)+'</b><span>niesprawdzone</span></div></div>';
+if(later+open)h+='<div class="alert"><b>'+(later+open)+' '+pl(later+open,'punkt nie został sprawdzony','punkty nie zostały sprawdzone','punktów nie zostało sprawdzonych')+'</b><p style="font-size:13px">Wróć do nich albo poproś o zapisanie w protokole, czego nie dało się sprawdzić.</p><button class="btn" data-a="walk">Wróć do sprawdzania</button></div>';
+h+='<div class="card">'+PRESIGN.map(function(p){return'<label class="chk"><input type="checkbox" data-a="presign" data-v="'+p[0]+'"'+(o.presign[p[0]]?' checked':'')+'><span>'+esc(p[1])+'</span></label>'}).join('')+'</div>';
+h+='<div class="row"><button class="btn flex" data-a="copyprot">Kopiuj listę usterek</button><button class="btn flex ghost" data-a="printprot">Wykaz PDF</button></div>';
+h+='<p class="muted">Jeśli wada jest poważna, a deweloper nie chce jej wpisać, przeczytaj w poradniku punkt o odmowie odbioru.</p><button class="link" data-a="guide">Otwórz poradnik →</button>';
+h+='<button class="btn main" data-a="go" data-v="deadlines">Podpisałem – licz terminy dewelopera</button>';
+return h+'</main>'+tabs('rooms')}
+
+/* ---------- przygotowanie ---------- */
+var PACK=[['lata','Łata 2 m albo długa poziomica'],['miarka','Miarka, najlepiej laserowa'],['latarka','Latarka (latarka w telefonie wystarczy, mocniejsza jest lepsza)'],['ladowarka','Ładowarka do telefonu – do testu gniazdek'],['kartka','Kartka papieru – do testu wentylacji'],['wiadro','Wiadro albo duża butelka – do testu odpływów i spadków'],['tasma','Taśma malarska i marker – do oznaczania usterek'],['umowa','Umowa, rzut mieszkania i opis standardu'],['bateria','Naładowany telefon i powerbank'],['dlugopis','Długopis']];
+var PREPTIPS=[['Umów odbiór w dzień','Przy świetle dziennym widać rysy i nierówności. Nie planuj niczego zaraz po.'],['Zainstaluj aplikację na telefonie','W nowym budynku często nie ma zasięgu. Zainstalowana aplikacja działa bez internetu.'],['Przećwicz w domu','Tryb próbny przeprowadzi Cię przez wszystkie punkty bez zapisywania. Na odbiorze będziesz wiedzieć, co robić.'],['Weź kogoś do pomocy','Jedna osoba sprawdza, druga robi zdjęcia i pilnuje listy. Możesz też zabrać fachowca.']];
+function vPrep(){S.prep=S.prep||{};var o=od(),est=o?estMin(o):estMin(demoOd()),n=0;PACK.forEach(function(p){if(S.prep[p[0]])n++});
+var h=header('Przygotowanie do odbioru',o?o.apt:'Zrób to dzień wcześniej',true)+'<main>';
+h+='<div class="stats"><div><b>'+fmtMin(est).replace('ok. ','')+'</b><span>tyle zajmie odbiór</span></div><div><b>'+n+' / '+PACK.length+'</b><span>spakowane</span></div></div>';
+h+='<div class="card"><h3>Zabierz na odbiór</h3>'+PACK.map(function(p){return'<label class="chk"><input type="checkbox" data-a="pack" data-v="'+p[0]+'"'+(S.prep[p[0]]?' checked':'')+'><span>'+esc(p[1])+'</span></label>'}).join('')+'</div>';
+PREPTIPS.forEach(function(t){h+='<div class="card" style="gap:4px"><h3>'+esc(t[0])+'</h3><p class="muted" style="font-size:14px">'+esc(t[1])+'</p></div>'});
+h+='<button class="btn main" data-a="practice">Przećwicz odbiór w domu</button>';
+if(deferredPrompt)h+='<button class="btn ghost" data-a="install">Zainstaluj aplikację</button>';
+return h+'</main>'}
+function demoOd(){return{id:'demo',apt:'Mieszkanie próbne',type:'mieszkanie',defects:[],rooms:SETS.mieszkanie.map(function(k){return makeRoom(k,null,false)})}}
+
+/* ---------- zaznaczanie na zdjęciu ---------- */
+var AN=null;
+function vAnnot(){return'<header class="head"><button class="iconbtn" data-a="back" aria-label="Wróć bez zapisu">'+ICON.back+'</button><div class="t"><b>Zaznacz usterkę</b><small>Rysuj palcem po zdjęciu</small></div></header><main><div class="annwrap"><canvas id="ann"></canvas></div><div class="seg"><button class="'+(V.annTool==='circle'?'on':'')+'" data-a="anntool" data-v="circle">Kółko</button><button class="'+(V.annTool==='arrow'?'on':'')+'" data-a="anntool" data-v="arrow">Strzałka</button><button class="'+(V.annTool==='pen'?'on':'')+'" data-a="anntool" data-v="pen">Pisak</button></div><div class="row"><button class="btn flex" data-a="annundo">Cofnij</button><button class="btn flex main" data-a="annsave">Zapisz zdjęcie</button></div><p class="muted">Kółko lub strzałka od razu pokażą ekipie dewelopera, gdzie jest usterka. Oryginał zostanie zastąpiony zaznaczonym zdjęciem.</p></main>'}
+function annInit(){var c=document.getElementById('ann');if(!c)return;phGet(V.annId).then(function(b){if(!b)return;var img=new Image(),u=URL.createObjectURL(b);img.onload=function(){c.width=img.naturalWidth;c.height=img.naturalHeight;AN={c:c,img:img,u:u,strokes:AN&&AN.id===V.annId?AN.strokes:[],id:V.annId,cur:null};annDraw()};img.src=u});
+function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.addEventListener('pointerdown',function(e){if(!AN)return;e.preventDefault();c.setPointerCapture(e.pointerId);AN.cur={t:V.annTool||'circle',p:[pt(e)]};});
+c.addEventListener('pointermove',function(e){if(!AN||!AN.cur)return;var p=pt(e);if(AN.cur.t==='pen')AN.cur.p.push(p);else AN.cur.p[1]=p;annDraw()});
+c.addEventListener('pointerup',function(){if(!AN||!AN.cur)return;if(AN.cur.p.length>1)AN.strokes.push(AN.cur);AN.cur=null;annDraw()})}
+function annStroke(x,s,w){x.beginPath();var p=s.p;if(s.t==='pen'){x.moveTo(p[0][0],p[0][1]);for(var k=1;k<p.length;k++)x.lineTo(p[k][0],p[k][1])}else if(s.t==='circle'){var cx=(p[0][0]+p[1][0])/2,cy=(p[0][1]+p[1][1])/2,rx=Math.abs(p[1][0]-p[0][0])/2,ry=Math.abs(p[1][1]-p[0][1])/2;x.ellipse(cx,cy,Math.max(rx,4),Math.max(ry,4),0,0,Math.PI*2)}else{var a=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]),hl=w*5;x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);x.moveTo(p[1][0]-hl*Math.cos(a-0.5),p[1][1]-hl*Math.sin(a-0.5));x.lineTo(p[1][0],p[1][1]);x.lineTo(p[1][0]-hl*Math.cos(a+0.5),p[1][1]-hl*Math.sin(a+0.5))}x.stroke()}
+function annDraw(){if(!AN)return;var c=AN.c,x=c.getContext('2d'),w=Math.max(4,c.width/180);x.drawImage(AN.img,0,0);x.lineCap='round';x.lineJoin='round';var all=AN.strokes.concat(AN.cur&&AN.cur.p.length>1?[AN.cur]:[]);all.forEach(function(s){x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=w*1.8;annStroke(x,s,w);x.strokeStyle='#FF7A1A';x.lineWidth=w;annStroke(x,s,w)})}
+function annSave(){if(!AN||!AN.strokes.length){toast('Najpierw zaznacz coś na zdjęciu');return}AN.c.toBlob(function(b){var nid='p'+uid(),old=AN.id;phSet(nid,b).then(function(){var d=V.draft,k=d.photos.indexOf(old);if(k>=0)d.photos[k]=nid;if(d.origPhotos.indexOf(old)<0)phDel(old);URL.revokeObjectURL(AN.u);AN=null;toast('Zaznaczono');go('defect')})},'image/jpeg',0.85)}
+
+/* ---------- opis usterki z podpowiedzi ---------- */
+function compose(d){var parts=[];if(d.kind)parts.push(d.kind);(d.places||[]).forEach(function(p){parts.push(p)});if(d.sizeVal)parts.push('ok. '+String(d.sizeVal).replace('.',',')+' '+(d.unit||'cm'));var s=parts.join(', ');return s?s.charAt(0).toUpperCase()+s.slice(1):''}
+function recompose(){var d=V.draft;if(d.manual)return;d.note=compose(d);var ta=document.getElementById('f-note');if(ta)ta.value=d.note}
+
+
+/* ---------- rzut mieszkania ---------- */
+function plans(o){return o.plans||(o.plans=[])}
+function curPlan(o){var P=plans(o);for(var i=0;i<P.length;i++)if(P[i].id===V.planId)return P[i];return P[0]||null}
+function pinNum(o,d){var arr=o.defects.filter(function(x){return!!x.after===!!d.after});return(d.after?'P':'')+(arr.indexOf(d)+1)}
+function planBox(o,P,mode,pinDraft){var z=V.zoom||1;var h='<div class="planbox"><div class="planin" style="width:'+Math.round(z*100)+'%"'+(mode==='pick'?' data-a="pinat"':'')+'><img data-ph="'+P.photo+'" alt="Rzut: '+esc(P.name)+'">';
+o.defects.forEach(function(d){if(!d.pin||d.pin.planId!==P.id)return;if(mode==='pick'&&V.draft&&d.id===V.draft.id)return;h+=(mode==='pick'?'<span':'<button data-a="defect" data-v="'+d.id+'"')+' class="pin'+(mode==='pick'?' dim':'')+'" style="left:'+(d.pin.x*100)+'%;top:'+(d.pin.y*100)+'%" aria-label="Usterka '+pinNum(o,d)+'">'+pinNum(o,d)+(mode==='pick'?'</span>':'</button>')});
+if(pinDraft&&pinDraft.planId===P.id)h+='<span class="pin new" style="left:'+(pinDraft.x*100)+'%;top:'+(pinDraft.y*100)+'%">●</span>';
+return h+'</div></div><div class="row" style="gap:6px"><button class="btn sm" data-a="zoom" data-v="-1" aria-label="Pomniejsz">−</button><button class="btn sm" data-a="zoom" data-v="0">Cały rzut</button><button class="btn sm" data-a="zoom" data-v="1" aria-label="Powiększ">+</button></div>'}
+function planTabs(o,P,act){var L=plans(o);if(L.length<2)return'';return'<div class="seg">'+L.map(function(x){return'<button class="'+(x.id===P.id?'on':'')+'" data-a="'+act+'" data-v="'+x.id+'">'+esc(x.name)+'</button>'}).join('')+'</div>'}
+var PLANIN='<input type="file" accept="image/*,application/pdf,.pdf" data-a="planfile" style="display:none">';
+function vPlan(){var o=od(),L=plans(o),h=header('Rzut mieszkania',o.apt,true)+'<main>';
+if(!L.length){h+='<div class="card"><h3>Wgraj rzut z umowy</h3><p class="muted" style="font-size:14px">Zdjęcie rzutu, zrzut ekranu albo plik PDF. Na rzucie zaznaczysz usterki, a w wykazie do protokołu pojawi się rzut z ponumerowanymi pinezkami. Ekipa dewelopera od razu zobaczy, gdzie szukać.</p><label class="btn main">Wybierz rzut (zdjęcie lub PDF)'+PLANIN+'</label><p class="muted">Plik zostaje tylko w tym telefonie. Dom z piętrami? Dodasz kilka rzutów.</p></div>';return h+'</main>'+tabs('rooms')}
+var P=curPlan(o);h+=planTabs(o,P,'planpick');h+=planBox(o,P,'view');
+var on=o.defects.filter(function(d){return d.pin&&d.pin.planId===P.id});
+if(on.length){h+='<div class="card" style="gap:6px"><h3>Usterki na tym rzucie</h3>';on.forEach(function(d){h+='<button class="tap row" data-a="defect" data-v="'+d.id+'" style="border:0;background:none;padding:4px 0;align-items:flex-start"><span class="pin st">'+pinNum(o,d)+'</span><span class="grow"><span class="muted">'+esc(d.roomName+(d.label?' · '+d.label:''))+'</span><br>'+esc(d.note)+'</span></button>'});h+='</div>'}
+else h+='<p class="muted">Usterki zaznaczysz na rzucie przy zapisie usterki: przycisk „Zaznacz na rzucie”.</p>';
+var nopin=o.defects.filter(function(d){return!d.pin}).length;if(nopin&&on.length)h+='<p class="muted">Bez zaznaczenia na rzucie: '+nopin+' '+pl(nopin,'usterka','usterki','usterek')+'.</p>';
+h+='<div class="row"><button class="btn flex" data-a="planren">Zmień nazwę</button><button class="btn flex danger" data-a="plandel">Usuń rzut</button></div><label class="btn ghost">+ Dodaj kolejny rzut (np. piętro)'+PLANIN+'</label>';
+return h+'</main>'+tabs('rooms')}
+function vPinPick(){var o=od(),d=V.draft,L=plans(o);if(!L.length){V.view='defect';return vDefect()}var P=curPlan(o);
+var h=header('Zaznacz na rzucie',d.roomName||(findRoom(o,d.roomId)||{}).name||'',true)+'<main><p class="muted" style="font-size:14px">Dotknij miejsca usterki na rzucie. Powiększ rzut przyciskiem +, żeby trafić dokładniej.</p>';
+h+=planTabs(o,P,'pinplan')+planBox(o,P,'pick',d.pin);
+h+='<div class="row"><button class="btn flex" data-a="pinclear">Usuń zaznaczenie</button><button class="btn flex main" data-a="back">Gotowe</button></div>';return h+'</main>'}
+function addPlan(o,blob,name){var id='p'+uid();return phSet(id,blob).then(function(){var P={id:uid(),photo:id,name:name||('Rzut'+(plans(o).length?' '+(plans(o).length+1):''))};plans(o).push(P);V.planId=P.id;V.zoom=1;save();return P})}
+function loadScript(src){return new Promise(function(res,rej){if(window.pdfjsLib)return res();var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function pdfLib(){return loadScript('pdfjs/pdf.min.js').then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';return window.pdfjsLib})}
+function pdfPage(doc,n,width){return doc.getPage(n).then(function(pg){var v1=pg.getViewport({scale:1}),s=width/v1.width,vp=pg.getViewport({scale:s});var c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){return c})})}
+function planFromFile(f){var o=od();if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){toast('Otwieram PDF…');pdfLib().then(function(lib){return f.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){if(doc.numPages===1)return pdfToPlan(doc,1);V.pdfDoc=doc;go('planpdf')}).catch(function(){toast('Nie udało się otworzyć PDF. Spróbuj zrzutu ekranu rzutu.')});return}
+toast('Zapisuję rzut…');compress(f,2400).then(function(b){return addPlan(o,b,null)}).then(function(){go(V.view==='planpdf'?'plan':V.view)}).catch(function(){toast('Nie udało się dodać rzutu')})}
+function pdfToPlan(doc,n){toast('Zapisuję rzut…');return pdfPage(doc,n,2400).then(function(c){return new Promise(function(res){c.toBlob(res,'image/jpeg',0.85)})}).then(function(b){return addPlan(od(),b,doc.numPages>1?'Rzut – strona '+n:null)}).then(function(){V.pdfDoc=null;askPersist();go('plan')})}
+function vPlanPdf(){var doc=V.pdfDoc;if(!doc){V.view='plan';return vPlan()}var h=header('Wybierz stronę z rzutem','PDF ma '+doc.numPages+' '+pl(doc.numPages,'stronę','strony','stron'),true)+'<main><p class="muted" style="font-size:14px">Dotknij strony, na której jest rzut mieszkania. Kolejne strony możesz dodać później jako następne rzuty.</p><div class="pdfgrid">';
+for(var n=1;n<=Math.min(doc.numPages,30);n++)h+='<button class="pdfpg" data-a="pdfpage" data-v="'+n+'"><canvas data-pg="'+n+'"></canvas><span>Strona '+n+'</span></button>';
+return h+'</div></main>'}
+function pdfThumbs(){var doc=V.pdfDoc;if(!doc)return;var cs=document.querySelectorAll('canvas[data-pg]');Array.prototype.reduce.call(cs,function(p,cv){return p.then(function(){if(V.view!=='planpdf')return;return pdfPage(doc,+cv.getAttribute('data-pg'),300).then(function(c){cv.width=c.width;cv.height=c.height;cv.getContext('2d').drawImage(c,0,0)})})},Promise.resolve()).catch(function(){})}
+function planComposite(o,P){return phGet(P.photo).then(function(b){if(!b)return null;return new Promise(function(res){var img=new Image(),u=URL.createObjectURL(b);img.onload=function(){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext('2d');x.drawImage(img,0,0);var r=Math.max(14,c.width/55);
+o.defects.forEach(function(d){if(!d.pin||d.pin.planId!==P.id)return;var px=d.pin.x*c.width,py=d.pin.y*c.height;x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fillStyle='#B45309';x.fill();x.lineWidth=r/5;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold '+Math.round(r*1.05)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(pinNum(o,d),px,py+1)});
+URL.revokeObjectURL(u);c.toBlob(function(bb){res(bb?URL.createObjectURL(bb):null)},'image/jpeg',0.88)};img.src=u})})}
+
+/* ---------- pomiary ---------- */
+function num(v){var n=parseFloat(String(v==null?'':v).replace(',','.').replace(/\s/g,''));return isFinite(n)&&n>0?n:null}
+function nf(n,d){return n.toFixed(d==null?2:d).replace('.',',')}
+function sg(n,d){return(n>0?'+':n<0?'−':'±')+nf(Math.abs(n),d)}
+function mRooms(o){return o.rooms.filter(function(r){return!/instalacje i ogólne|elewacja i dach/i.test(r.name)})}
+function mCalc(m){m=m||{};var pa=num(m.pa),ma=num(m.ma)||(num(m.a)&&num(m.b)?num(m.a)*num(m.b):null),ph=num(m.ph),hh=num(m.h),d1=num(m.d1),d2=num(m.d2);
+return{pa:pa,ma:ma,dA:pa&&ma?ma-pa:null,pct:pa&&ma?(ma-pa)/pa*100:null,dH:ph&&hh?(hh-ph)*100:null,h:hh,dD:d1&&d2?Math.abs(d1-d2)*100:null}}
+function mRes(m){var c=mCalc(m),L=[];
+if(c.ma&&c.pa)L.push('Powierzchnia: <b>'+nf(c.ma)+' m²</b> zmierzone, '+nf(c.pa)+' m² w rzucie, różnica <b class="'+(c.dA<0?'late-t':'')+'">'+sg(c.dA)+' m² ('+sg(c.pct,1)+'%)</b>');else if(c.ma)L.push('Zmierzona powierzchnia: <b>'+nf(c.ma)+' m²</b>. Wpisz powierzchnię z rzutu, żeby porównać.');
+if(c.dH!=null)L.push('Wysokość: '+sg(c.dH,0)+' cm względem rzutu');
+if(c.dD!=null)L.push('Przekątne różnią się o <b>'+nf(c.dD,0)+' cm</b>');
+return L.length?L.join('<br>'):'<span class="muted">Wpisz wymiary, a aplikacja policzy różnicę.</span>'}
+function mSum(o){var M=o.measure||{},sp=0,sm=0,n=0;mRooms(o).forEach(function(r){var c=mCalc(M[r.id]);if(c.pa&&c.ma){sp+=c.pa;sm+=c.ma;n++}});if(!n)return null;return{sp:sp,sm:sm,d:sm-sp,pct:(sm-sp)/sp*100,n:n}}
+function mSumHtml(o){var s=mSum(o);if(!s)return'<span class="muted">Podsumowanie pojawi się, gdy wpiszesz powierzchnię z rzutu i swoje pomiary.</span>';return'Razem ('+s.n+' '+pl(s.n,'pomieszczenie','pomieszczenia','pomieszczeń')+'): zmierzone <b>'+nf(s.sm)+' m²</b>, w rzucie '+nf(s.sp)+' m²<br>Różnica: <b class="'+(s.d<0?'late-t':'')+'">'+sg(s.d)+' m² ('+sg(s.pct,1)+'%)</b>'}
+function mField(r,k,lab,val,unit){return'<label class="mf"><span>'+lab+'</span><span class="row" style="gap:4px"><input class="in" inputmode="decimal" data-m="'+r.id+':'+k+'" value="'+esc(val||'')+'"><i>'+unit+'</i></span></label>'}
+function vMeasure(){var o=od();o.measure=o.measure||{};var h=header('Pomiary',o.apt,true)+'<main>';
+h+='<p class="muted" style="font-size:14px">Porównaj wymiary z rzutem z umowy. Mierz przy podłodze, od ściany do ściany, w kilku miejscach. Powierzchnię pomieszczenia znajdziesz zwykle na rzucie. Gdy pokój nie jest prostokątem, wpisz od razu zmierzoną powierzchnię.</p>';
+if(aiOn()&&plans(o).length)h+='<button class="btn aib" data-a="aiplan">✨ Odczytaj powierzchnie z rzutu (AI)</button>';
+else if(aiOn())h+='<p class="muted">Wgraj rzut, a AI odczyta z niego powierzchnie pomieszczeń. <button class="link" data-a="go" data-v="plan">Wgraj rzut →</button></p>';
+if(V.aiPlan){var AP=V.aiPlan;h+='<div class="aibox"><b>AI wpisało '+AP.n+' '+pl(AP.n,'powierzchnię','powierzchnie','powierzchni')+' z rzutu.</b>'+(AP.skip?' Pominięto '+AP.skip+' już wpisane.':'')+(AP.total?' Suma na rzucie: '+nf(AP.total)+' m².':'')+(AP.un.length?'<br>Na rzucie bez dopasowania: '+AP.un.map(function(u){return esc(u.label)+(u.area?' ('+nf(+u.area)+' m²)':'')}).join(', ')+'. Dodaj te pomieszczenia na ekranie odbioru, jeśli ich brakuje.':'')+(AP.note?'<br>'+esc(AP.note):'')+'<br>Sprawdź liczby z rzutem.</div>';V.aiPlan=null}
+h+='<div class="card" style="background:var(--teal-l);border-color:#BFDCD8"><h3>Całe mieszkanie</h3><p id="msum" style="font-size:14px">'+mSumHtml(o)+'</p></div>';
+mRooms(o).forEach(function(r){var m=o.measure[r.id]||{};h+='<div class="card"><h3>'+esc(r.name)+'</h3><div class="mgrid"><span class="mh">Z rzutu</span>'+mField(r,'pa','Powierzchnia',m.pa,'m²')+mField(r,'ph','Wysokość',m.ph,'m')+'<span class="mh">Twój pomiar</span>'+mField(r,'a','Długość',m.a,'m')+mField(r,'b','Szerokość',m.b,'m')+mField(r,'ma','albo powierzchnia',m.ma,'m²')+mField(r,'h','Wysokość',m.h,'m')+mField(r,'d1','Przekątna 1',m.d1,'m')+mField(r,'d2','Przekątna 2',m.d2,'m')+'</div><p class="mres" id="mr-'+r.id+'">'+mRes(m)+'</p></div>'});
+h+='<p class="muted">Jak rozlicza się różnicę powierzchni, określa Twoja umowa deweloperska. Wyniki trafią do wykazu PDF i do kopiowanej listy dla protokołu.</p>';
+return h+'</main>'+tabs('rooms')}
+function measureText(o){var M=o.measure||{},L=[];mRooms(o).forEach(function(r){var c=mCalc(M[r.id]);if(!c.ma&&c.dD==null&&c.dH==null)return;var t=r.name+': ';var p=[];if(c.ma)p.push('zmierzono '+nf(c.ma)+' m²'+(c.pa?' (w rzucie '+nf(c.pa)+' m², różnica '+sg(c.dA)+' m²)':''));if(c.h)p.push('wysokość '+nf(c.h)+' m'+(c.dH!=null?' ('+sg(c.dH,0)+' cm wzgl. rzutu)':''));if(c.dD!=null)p.push('różnica przekątnych '+nf(c.dD,0)+' cm');L.push(t+p.join(', '))});
+var s=mSum(o);if(s)L.push('Razem: zmierzono '+nf(s.sm)+' m², w rzucie '+nf(s.sp)+' m², różnica '+sg(s.d)+' m² ('+sg(s.pct,1)+'%)');return L}
+
+
+/* ---------- asystent AI (Claude, klucze użytkownika) ---------- */
+var AI_URL='https://api.anthropic.com/v1/messages',AI_VER='2026-10-21',GEM_URL='https://generativelanguage.googleapis.com/v1beta/models/';
+var AI_MODELS={claude:{fast:['claude-haiku-5-5','claude-sonnet-5-5','claude-haiku-4-5-20251001'],good:['claude-sonnet-5-5','claude-sonnet-5','claude-haiku-5-5']},
+gemini:{fast:['gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite','gemini-2.5-flash-lite'],good:['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite']}};
+var PROV={gemini:'Gemini (Google) – darmowy plan',claude:'Claude (Anthropic) – płatny'};
+var AI_MODE={auto:'Automatycznie (zalecane): szybszy model do zdjęć, dokładniejszy do rzutu i pism',fast:'Zawsze szybszy i tańszy model',good:'Zawsze dokładniejszy model'};
+function guessProv(k){return/^sk-ant-/.test(k)?'claude':/^AIza/.test(k)?'gemini':null}
+function aiS(){return S.ai||(S.ai={keys:[],mode:'auto',consent:false})}
+function aiOn(){return aiS().keys.length>0}
+function maskKey(k){k=String(k||'');return k.length>14?k.slice(0,7)+'…'+k.slice(-4):'•••'}
+var AIERR={auth:'Klucz nieprawidłowy, wyłączony albo wygasł',cors:'Organizacja tego klucza blokuje dostęp z przeglądarki',billing:'Brak środków na koncie API – doładuj konto',perm:'Klucz nie ma uprawnień do tego modelu',rate:'Przekroczony limit zapytań – spróbuj za chwilę',busy:'Serwer AI jest przeciążony',net:'Brak połączenia z serwerem AI',model:'Model niedostępny',req:'Nieprawidłowe zapytanie',other:'Nieznany błąd'};
+function gemClassify(status,body){var e=body&&body.error||{},m=e.message||'',s=e.status||'';
+if(/API key|API_KEY/i.test(m)&&(status===400||status===401||status===403))return'auth';if(status===401)return'auth';if(status===403)return/billing/i.test(m)?'billing':'perm';if(status===404)return'model';if(status===429)return'rate';if(status>=500)return'busy';if(status===400&&/location|region|not supported/i.test(m))return'perm';if(status===400||status===413)return'req';return'other'}
+function aiClassify(status,body){var t=body&&body.error&&body.error.type||'',m=body&&body.error&&body.error.message||'';
+if(status===401&&/^CORS/i.test(m))return'cors';if(status===401||t==='authentication_error')return'auth';if(status===402||t==='billing_error'||/credit balance/i.test(m))return'billing';
+if(status===403||t==='permission_error')return'perm';if(status===404||t==='not_found_error')return'model';if(status===429)return'rate';if(status===529||status===500||status===504||status===503)return'busy';if(status===400||status===413)return'req';return'other'}
+function aiFetch(key,model,body,signal){var b=JSON.parse(JSON.stringify(body));b.model=model;
+return fetch(AI_URL,{method:'POST',signal:signal,headers:{'x-api-key':key,'anthropic-version':AI_VER,'content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}if(r.ok&&j)return{ok:true,data:j};return{ok:false,kind:aiClassify(r.status,j),status:r.status,msg:j&&j.error&&j.error.message||''}})},function(e){if(e&&e.name==='AbortError')throw e;return{ok:false,kind:'net',msg:String(e&&e.message||e)}})}
+function gemFetch(key,model,body,signal){var parts=[],mc=body.messages[0].content;if(typeof mc!=='string')mc.forEach(function(c){if(typeof c==='string')parts.push({text:c});else if(c.type==='text')parts.push({text:c.text});else if(c.type==='image')parts.push({inline_data:{mime_type:c.source.media_type,data:c.source.data}})});if(typeof body.messages[0].content==='string')parts=[{text:body.messages[0].content}];
+var g={contents:[{role:'user',parts:parts}],generationConfig:{maxOutputTokens:Math.max(2048,(body.max_tokens||1000)*4)}};if(body.system){g.systemInstruction={parts:[{text:body.system}]};g.generationConfig.responseMimeType='application/json'}
+return fetch(GEM_URL+model+':generateContent',{method:'POST',signal:signal,headers:{'x-goog-api-key':key,'content-type':'application/json'},body:JSON.stringify(g)}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}
+if(r.ok&&j){var c=j.candidates&&j.candidates[0],tx=c&&c.content&&c.content.parts?c.content.parts.filter(function(p){return p.text&&!p.thought}).map(function(p){return p.text}).join(''):'';if(!tx)return{ok:false,kind:'req',msg:'Pusta odpowiedź'+(c&&c.finishReason?' ('+c.finishReason+')':'')};return{ok:true,data:{content:[{type:'text',text:tx}]}}}
+return{ok:false,kind:gemClassify(r.status,j),status:r.status,msg:j&&j.error&&j.error.message||''}})},function(e){if(e&&e.name==='AbortError')throw e;return{ok:false,kind:'net',msg:String(e&&e.message||e)}})}
+function aiTryKey(K,tier,body,signal){var models=AI_MODELS[K.prov||'claude'][tier],i=0,last=null;function next(){var m=models[i++];return(K.prov==='gemini'?gemFetch:aiFetch)(K.key,m,body,signal).then(function(r){r.model=m;if(!r.ok&&(r.kind==='model'||(K.prov==='gemini'&&r.kind==='rate'))&&i<models.length){last=r;return next()}if(!r.ok&&r.kind==='model'&&last)return last;return r})}return next()}
+/* wywołanie z przełączaniem kluczy: klucze działające najpierw, niedziałające na końcu */
+function aiCall(body,kind,signal){var A=aiS();if(!A.keys.length)return Promise.reject(new Error('Brak klucza API. Dodaj go w ustawieniach.'));
+var tier=A.mode==='auto'?(kind==='doc'?'good':'fast'):A.mode;var order=A.keys.slice().sort(function(a,b){return(a.st==='bad'?1:0)-(b.st==='bad'?1:0)});var fails=[],k=0;
+function next(){if(k>=order.length){var e=new Error(fails.map(function(f){return f}).join('\n'));e.fails=fails;throw e}var K=order[k++];
+return aiTryKey(K,tier,body,signal).then(function(r){if(r.ok){var sw=K.st==='bad'||fails.length;K.st='ok';K.err='';K.at=Date.now();save();if(fails.length)toast('Klucz „'+(K.name||maskKey(K.key))+'” zadziałał po przełączeniu');return r.data}
+K.err=AIERR[r.kind]||AIERR.other;if(r.kind!=='req'&&r.kind!=='net')K.st='bad';K.at=Date.now();save();fails.push((K.name||maskKey(K.key))+': '+K.err);
+if(r.kind==='req'){var e=new Error('AI odrzuciło zapytanie: '+(r.msg||'')+'. Spróbuj z innym zdjęciem.');throw e}return next()})}
+return next()}
+function aiText(d){return(d&&d.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('')}
+function aiJSON(d){var t=aiText(d),a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI nie zwróciło odpowiedzi w oczekiwanym formacie.');return JSON.parse(t.slice(a,b+1))}
+var AI_SYS='Jesteś asystentem w polskiej aplikacji BezUsterek, która pomaga osobom bez doświadczenia odebrać mieszkanie lub dom od dewelopera. Piszesz po polsku, rzeczowo, językiem protokołu odbioru. Nie zgadujesz: gdy czegoś nie widać, mówisz to wprost. Odpowiadasz wyłącznie jednym obiektem JSON, bez komentarzy i bez bloków kodu.';
+function imgB64(blob,max){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(blob);img.onload=function(){var s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.85).split(',')[1])};img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+function imgBlock(b64){return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}}}
+function aiConsent(){var A=aiS();if(A.consent)return true;if(!confirmBox('Asystent AI wyśle wybrane zdjęcie lub dokument do dostawcy AI ('+A.keys.map(function(K){return K.prov==='gemini'?'Google Gemini':'Anthropic Claude'}).filter(function(v,i,s){return s.indexOf(v)===i}).join(', ')+') przez Twój klucz API. W darmowym planie Gemini Google może wykorzystać przesłane dane do ulepszania swoich usług. Inne dane zostają w telefonie. Kontynuować?'))return false;A.consent=true;save();return true}
+var AIRUN=null;
+function aiBusy(txt){aiDone();var d=document.createElement('div');d.className='aibusy';d.setAttribute('role','status');d.innerHTML='<div><span class="spin"></span><b>'+esc(txt)+'</b><p>Zwykle trwa to kilka–kilkanaście sekund.</p><button class="btn" data-a="aicancel">Anuluj</button></div>';document.body.appendChild(d);var ac=new AbortController();AIRUN={el:d,ac:ac,tm:setTimeout(function(){ac.abort()},90000)};return ac.signal}
+function aiDone(){if(AIRUN){clearTimeout(AIRUN.tm);AIRUN.el.remove();AIRUN=null}}
+function aiFail(e){aiDone();if(e&&e.name==='AbortError'){toast('Przerwano');return}var m=e&&e.fails?'Żaden klucz nie zadziałał:\n'+e.fails.join('\n'):(e&&e.message||'Błąd AI');window.alert(m)}
+
+/* test klucza */
+function aiTest(K){K.st='test';render();return aiTryKey(K,'fast',{max_tokens:16,messages:[{role:'user',content:'Odpowiedz jednym słowem: działa'}]}).then(function(r){K.at=Date.now();if(r.ok){K.st='ok';K.err='';K.model=r.model}else{K.st='bad';K.err=AIERR[r.kind]||AIERR.other}save();render();return r.ok})}
+
+/* 1. opis usterki ze zdjęcia */
+function aiDefect(){var o=od(),d=V.draft;if(!d.photos.length){toast('Najpierw zrób zdjęcie usterki');return}if(!aiConsent())return;var r=findRoom(o,d.roomId),H=d.label?howFor(d.label):null,KK=H&&H.kinds.length?H.kinds:QUICK;
+var sig=aiBusy('AI opisuje usterkę…');
+Promise.all(d.photos.slice(0,3).map(function(p){return phGet(p).then(function(b){return imgB64(b,1280)})})).then(function(imgs){
+var txt='Pomieszczenie: '+(r?r.name:'?')+'. Sprawdzany element: '+(d.label||'inny').toLowerCase()+'.'+(d.note?' Użytkownik zanotował: „'+d.note+'”.':'')+'\nNa zdjęciu (zdjęciach) jest usterka zauważona przy odbiorze. Zwróć JSON:\n{"kind": jedna wartość z listy '+JSON.stringify(KK)+' albo null, "places": wartości z listy '+JSON.stringify(PLACES)+' pasujące do miejsca usterki (może być pusta), "size": {"val": liczba, "unit": "mm"|"cm"|"m"|"m²"} tylko jeśli na zdjęciu widać miarkę lub linijkę, inaczej null, "note": "krótki opis do protokołu, maks. 25 słów, bez nazwy pomieszczenia", "confidence": "niska"|"średnia"|"wysoka", "warning": "uwaga dla użytkownika, np. że usterki nie widać na zdjęciu lub warto zrobić zdjęcie z bliska" albo null}';
+return aiCall({max_tokens:700,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'photo',sig)}).then(function(data){aiDone();var j=aiJSON(data);
+if(j.kind&&KK.indexOf(j.kind)>=0)d.kind=j.kind;if(Array.isArray(j.places))d.places=j.places.filter(function(p){return PLACES.indexOf(p)>=0});
+if(j.size&&+j.size.val>0){d.sizeVal=String(j.size.val);if(UNITS.indexOf(j.size.unit)>=0)d.unit=j.size.unit}
+if(j.note){d.note=String(j.note).trim();d.manual=true}else recompose();
+d.ai={conf:j.confidence||'',warn:j.warning||''};V.keepScroll=window.scrollY;render();toast('Propozycja AI gotowa – sprawdź ją')}).catch(aiFail)}
+
+/* 2. powierzchnie z rzutu */
+function aiPlan(){var o=od(),L=plans(o);if(!L.length){toast('Najpierw wgraj rzut');return}if(!aiConsent())return;var R=mRooms(o);var sig=aiBusy('AI czyta rzut…');
+Promise.all(L.slice(0,4).map(function(P){return phGet(P.photo).then(function(b){return imgB64(b,2000)})})).then(function(imgs){
+var txt='To rzut mieszkania lub domu z umowy deweloperskiej'+(L.length>1?' ('+L.length+' rzuty, w kolejności: '+L.map(function(P){return P.name}).join(', ')+')':'')+'. Odczytaj powierzchnie pomieszczeń (m²) i wysokość, jeśli jest podana. Dopasuj je do pomieszczeń z aplikacji: '+JSON.stringify(R.map(function(r){return{id:r.id,nazwa:r.name}}))+'. Gdy na rzucie jest kilka pomieszczeń jednego typu (np. dwie sypialnie), a w aplikacji jedno, dopasuj tylko jedno i resztę wpisz do unmatched. Nie zgaduj liczb, których nie widać.\nZwróć JSON: {"rooms":[{"id":"id z listy","area":liczba,"height":liczba lub null,"label":"nazwa z rzutu"}],"unmatched":[{"label":"nazwa z rzutu","area":liczba}],"total":liczba lub null,"note":"krótka uwaga lub null"}';
+return aiCall({max_tokens:1500,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'doc',sig)}).then(function(data){aiDone();var j=aiJSON(data);o.measure=o.measure||{};var n=0,skip=0;
+(j.rooms||[]).forEach(function(x){var rr=findRoom(o,x.id);if(!rr||!(+x.area>0))return;var m=o.measure[rr.id]||(o.measure[rr.id]={});if(m.pa){skip++;return}m.pa=nf(+x.area);if(+x.height>0&&!m.ph)m.ph=nf(+x.height);n++});
+V.aiPlan={n:n,skip:skip,un:(j.unmatched||[]).filter(function(u){return u&&u.label}),total:+j.total>0?+j.total:null,note:j.note||''};save();V.keepScroll=0;render();toast(n?'Wpisano '+n+' '+pl(n,'powierzchnię','powierzchnie','powierzchni')+' z rzutu':'AI nie znalazło powierzchni do wpisania')}).catch(aiFail)}
+
+/* 3. odpowiedź dewelopera */
+function aiRespFiles(files){var o=od();if(!aiConsent())return;var sig=aiBusy('AI czyta odpowiedź dewelopera…');
+var jobs=[];files.slice(0,8).forEach(function(f){if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name))jobs.push(pdfLib().then(function(lib){return f.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){var ps=[];for(var n=1;n<=Math.min(doc.numPages,8);n++)ps.push(pdfPage(doc,n,1600).then(function(c){return c.toDataURL('image/jpeg',0.85).split(',')[1]}));return Promise.all(ps)}));else jobs.push(imgB64(f,1800).then(function(b){return[b]}))});
+var list=o.defects.map(function(d){return{id:d.id,nr:pinNum(o,d),pomieszczenie:d.roomName,element:d.label||'',opis:d.note}});
+Promise.all(jobs).then(function(arr){var imgs=[].concat.apply([],arr).slice(0,10);
+var txt='To pismo dewelopera z odpowiedzią na wady zgłoszone przy odbiorze lokalu. Lista wad zgłoszonych przez nabywcę: '+JSON.stringify(list)+'.\nDla każdej wady z listy ustal, czy deweloper ją uznał, odmówił uznania, czy w ogóle się do niej nie odniósł. Dopasowuj po treści i numerze. Nie zgaduj: gdy pismo jest niejasne, daj "brak" i opisz to w reason.\nZwróć JSON: {"date":"RRRR-MM-DD data pisma lub null","items":[{"id":"id z listy","status":"uznana"|"odrzucona"|"brak","reason":"krótko: uzasadnienie dewelopera lub dlaczego niejasne, albo null","deadline":"RRRR-MM-DD termin naprawy podany przez dewelopera lub null"}],"other":"inne ważne ustalenia z pisma, maks. 40 słów, albo null"}';
+return aiCall({max_tokens:3000,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'doc',sig)}).then(function(data){aiDone();var j=aiJSON(data);var it={};(j.items||[]).forEach(function(x){if(x&&x.id)it[x.id]=x});
+V.aiResp={date:/^\d{4}-\d\d-\d\d$/.test(j.date||'')?j.date:iso(today()),other:j.other||'',items:o.defects.map(function(d){var x=it[d.id]||{};return{id:d.id,st:['uznana','odrzucona'].indexOf(x.status)>=0?x.status:'brak',reason:x.reason||'',deadline:x.deadline||''}})};go('airesp')}).catch(aiFail)}
+function vAiResp(){var o=od(),R=V.aiResp;if(!R){V.view='deadlines';return vDeadlines()}var h=header('Odpowiedź dewelopera','Propozycja AI – sprawdź przed zapisaniem',true)+'<main>';
+var c={uznana:0,odrzucona:0,brak:0};R.items.forEach(function(x){c[x.st]++});
+h+='<div class="stats"><div><b class="ok-t">'+c.uznana+'</b><span>uznane</span></div><div><b class="late-t">'+c.odrzucona+'</b><span>odrzucone</span></div><div><b>'+c.brak+'</b><span>bez odpowiedzi</span></div></div>';
+h+='<div class="field"><label class="l" for="f-rdate">Data odpowiedzi dewelopera</label><input class="in" type="date" id="f-rdate" data-r="date" value="'+esc(R.date)+'"></div>';
+if(R.other)h+='<div class="card" style="gap:4px"><h3>Inne ustalenia z pisma</h3><p style="font-size:14px">'+esc(R.other)+'</p></div>';
+R.items.forEach(function(x,k){var d=findDefect(o,x.id);if(!d)return;h+='<div class="card" style="gap:6px"><div class="row" style="align-items:flex-start"><span class="pin st">'+pinNum(o,d)+'</span><div class="grow"><span class="muted">'+esc(d.roomName+(d.label?' · '+d.label:''))+'</span><br>'+esc(d.note)+'</div></div><div class="seg">'+[['uznana','Uznana'],['odrzucona','Odrzucona'],['brak','Bez odpowiedzi']].map(function(s){return'<button class="'+(x.st===s[0]?'on':'')+'" data-a="rst" data-v="'+k+'" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'+(x.reason?'<p class="muted" style="font-size:13px">'+esc(x.reason)+'</p>':'')+(x.deadline?'<p class="muted" style="font-size:13px">Termin naprawy według dewelopera: '+fmt(x.deadline)+'</p>':'')+'</div>'});
+if(c.brak)h+='<div class="alert"><b>Deweloper nie odniósł się do '+c.brak+' '+pl(c.brak,'usterki','usterek','usterek')+'</b><p style="font-size:13px">Jeśli od podpisania protokołu minęło 14 dni, takie wady uważa się za uznane (art. 41 ust. 5). Sprawdź to w zakładce Terminy.</p></div>';
+h+='<button class="btn main" data-a="rapply">Zapisz statusy usterek</button><p class="muted">AI mogło się pomylić. Porównaj z pismem, zanim zapiszesz. Powody odmowy zapiszą się przy usterkach.</p>';
+return h+'</main>'}
+function aiRespApply(){var o=od(),R=V.aiResp;R.items.forEach(function(x){var d=findDefect(o,x.id);if(!d)return;if(x.st!=='brak')d.status=x.st;if(x.reason)d.devReason=x.reason;if(x.deadline)d.devDeadline=x.deadline});o.responded=true;o.responseDate=R.date||iso(today());V.aiResp=null;save();toast('Zapisano statusy usterek');go('defects')}
+
+/* widok ustawień AI */
+function vAiCard(){var A=aiS(),h='<div class="card" id="ai"><h3>Asystent AI</h3><p class="muted" style="font-size:14px">Z własnym kluczem API (Gemini od Google – darmowy, albo Claude od Anthropic – płatny) aplikacja może: opisać usterkę ze zdjęcia, odczytać powierzchnie z rzutu i przeczytać odpowiedź dewelopera. AI tylko proponuje, a Ty zatwierdzasz.</p>';
+if(A.keys.length){A.keys.forEach(function(K,k){var b=K.st==='ok'?'<span class="badge ok">Działa</span>':K.st==='bad'?'<span class="badge red">Nie działa</span>':K.st==='test'?'<span class="badge">Sprawdzam…</span>':'<span class="badge">Nie sprawdzony</span>';
+h+='<div class="keyrow"><div class="row between"><span class="grow"><b style="font-size:14px">'+(k+1)+'. '+esc(K.name||'Klucz '+(k+1))+'</b> <span class="badge">'+(K.prov==='gemini'?'Gemini':'Claude')+'</span><br><span class="muted mono">'+esc(maskKey(K.key))+'</span></span>'+b+'</div>'+(K.err&&K.st==='bad'?'<p class="muted" style="color:var(--red)">'+esc(K.err)+'</p>':'')+(K.st==='ok'&&K.at?'<p class="muted">Ostatnio działał '+new Date(K.at).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</p>':'')+
+'<div class="row" style="gap:6px"><button class="btn sm" data-a="aitest" data-v="'+K.id+'">Testuj</button>'+(k?'<button class="btn sm" data-a="aiup" data-v="'+K.id+'" aria-label="Przesuń wyżej">↑ Wyżej</button>':'')+'<button class="btn sm danger" data-a="aidel" data-v="'+K.id+'">Usuń</button></div></div>'});
+if(A.keys.length>1)h+='<p class="muted">Aplikacja używa kluczy po kolei. Gdy klucz nie działa (np. brak środków albo limit), sama przełącza się na następny.</p><button class="btn" data-a="aitestall">Testuj wszystkie klucze</button>'}
+h+='<div class="field"><label class="l" for="f-key">'+(A.keys.length?'Dodaj kolejny klucz (zapasowy)':'Wklej swój klucz API')+'</label><div class="seg" style="margin-bottom:6px">'+['gemini','claude'].map(function(p){return'<button class="'+((V.aiProv||'gemini')===p?'on':'')+'" data-a="aiprov" data-v="'+p+'">'+PROV[p]+'</button>'}).join('')+'</div><input class="in mono" id="f-key" placeholder="'+((V.aiProv||'gemini')==='gemini'?'AIza…':'sk-ant-…')+'" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="in" id="f-keyname" placeholder="Nazwa (opcjonalnie), np. Moje konto" style="margin-top:6px" autocomplete="off"><button class="btn main" data-a="aiadd" style="margin-top:8px">Dodaj i przetestuj klucz</button></div>';
+h+='<div class="field"><span class="l">Model</span>'+Object.keys(AI_MODE).map(function(m){return'<label class="chk"><input type="radio" name="aimode" data-a="aimode" value="'+m+'"'+(A.mode===m?' checked':'')+'><span>'+AI_MODE[m]+'</span></label>'}).join('')+'</div>';
+h+='<details class="ex"><summary>Jak zdobyć darmowy klucz Gemini – krok po kroku</summary><ol class="steps" style="font-size:14px">'+
+'<li>Otwórz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i zaloguj się kontem Google.</li>'+
+'<li>Za pierwszym razem zaakceptuj warunki. Google sam utworzy projekt i często od razu klucz.</li>'+
+'<li>Jeśli klucza nie ma na liście, kliknij „Create API key” i wybierz projekt.</li>'+
+'<li>Skopiuj klucz i wklej go wyżej, z zaznaczonym „Gemini”. Kliknij „Dodaj i przetestuj klucz”.</li></ol>'+
+'<p class="muted" style="font-size:13px;font-style:normal">Darmowy plan nie wymaga karty, ale ma dzienne limity zapytań – na jeden odbiór zwykle wystarczą. Uwaga: w darmowym planie Google może wykorzystywać przesłane zdjęcia i teksty do ulepszania swoich usług. Jeśli Ci to przeszkadza, użyj Claude albo płatnego planu Gemini. Instrukcja Google: <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener">Using Gemini API keys</a>.</p></details>';
+h+='<details class="ex"><summary>Jak zdobyć klucz Claude – krok po kroku</summary><ol class="steps" style="font-size:14px">'+
+'<li>Wejdź na <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> i załóż konto.</li>'+
+'<li>Doładuj konto: w konsoli otwórz rozliczenia (Billing) i kup środki („Buy credits”) kartą. API działa na zasadzie przedpłaty. <a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" target="_blank" rel="noopener">Jak płacić za API</a>.</li>'+
+'<li>Otwórz <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com/keys/api-keys</a> i kliknij „Create key”. Jeśli pojawi się wybór sposobu połączenia, wybierz „Somewhere else”.</li>'+
+'<li>Nazwij klucz (np. BezUsterek), wybierz czas ważności, „Linked account” ustaw na siebie.</li>'+
+'<li>Skopiuj klucz od razu – zaczyna się od „sk-ant-” i konsola pokaże go tylko raz. Wklej go wyżej z zaznaczonym „Claude”.</li></ol>'+
+'<p class="muted">Instrukcja Anthropic: <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Get your Claude API key</a>.</p></details>';
+h+='<details class="ex"><summary>Kilka kluczy, koszty i co jest wysyłane</summary><p class="muted" style="font-size:13px;font-style:normal">Możesz dodać kilka kluczy, także różnych dostawców, np. darmowy Gemini jako pierwszy i Claude jako zapasowy. Gdy klucz nie działa albo skończy mu się limit, aplikacja sama użyje następnego. Gemini w darmowym planie nic nie kosztuje. Claude jest płatny z Twojego konta: opis jednej usterki szybkim modelem to zwykle ułamek grosza, odczyt rzutu lub pisma – kilka groszy. Do AI trafia tylko to, co wybierzesz: zdjęcia danej usterki, rzut albo pismo dewelopera, z nazwami pomieszczeń i opisami usterek. Klucze są zapisane tylko w tym telefonie i nie trafiają do kopii zapasowej.</p></details>';
+return h+'</div>'}
+
+
+/* ---------- dyktowanie głosowe (rozpoznawanie mowy przeglądarki, bez AI) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var REC=null;
+function micIcon(){return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'}
+/* słuchaj: start po dotknięciu, koniec po ciszy albo po ponownym dotknięciu */
+function listen(o){if(!SR){toast('Ta przeglądarka nie rozpoznaje mowy. Użyj mikrofonu na klawiaturze telefonu.');return false}stopListen();
+var r=new SR(),fin='',got=false,t=null,max=null;r.lang='pl-PL';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+function arm(ms){clearTimeout(t);t=setTimeout(function(){try{r.stop()}catch(x){}},ms)}
+r.onresult=function(e){var inter='';fin='';for(var i=0;i<e.results.length;i++){var s=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=s;else inter+=s}got=true;arm(2000);if(o.onText)o.onText((fin+' '+inter).replace(/\s+/g,' ').trim())};
+r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Zezwól aplikacji na mikrofon w ustawieniach przeglądarki');else if(e.error==='network')toast('Rozpoznawanie mowy wymaga internetu');else if(e.error==='no-speech')toast('Nic nie usłyszałem – spróbuj jeszcze raz')};
+r.onend=function(){clearTimeout(t);clearTimeout(max);var me=REC;REC=null;micState(false);if(o.onEnd)o.onEnd(fin.replace(/\s+/g,' ').trim(),got);me=null};
+try{r.start()}catch(x){toast('Nie udało się włączyć mikrofonu');return false}
+REC={r:r};hush();arm(8000);max=setTimeout(function(){try{r.stop()}catch(x){}},90000);micState(true);buzz();return true}
+function stopListen(){if(REC){try{REC.r.stop()}catch(x){}}}
+function micState(on){Array.prototype.forEach.call(document.querySelectorAll('.mic'),function(b){b.classList.toggle('rec',on);var l=b.querySelector('span');if(l)l.textContent=on?'Słucham… (dotknij, by zakończyć)':(b.getAttribute('data-label')||'Powiedz')})}
+function micBtn(action,label,cls){return'<button class="btn mic '+(cls||'')+'" data-a="'+action+'" data-label="'+esc(label)+'">'+micIcon()+'<span>'+esc(label)+'</span></button>'}
+
+/* rozpoznawanie pomieszczenia, punktu, rodzaju, miejsca i rozmiaru ze zdania */
+function fold(s){return String(s||'').toLowerCase().replace(/[ąćęłńóśźż]/g,function(c){return'acelnoszz'['ąćęłńóśźż'.indexOf(c)]})}
+var VKEY={drzwi_wej:['drzwi wej','drzwiach wej','drzwiami wej','zamek','zamk','wizjer'],okno:['okn','szyb','skrzydl','uchyl'],drzwi_bal:['prog','drzwi balk','drzwiach balk'],parapet:['parapet'],grzejnik:['grzejnik','kaloryfer','glowic','termostat'],elektryka:['gniazd','kontakt','wlacznik','prad','lamp','oswietl','swiatl'],tablica:['tablic','bezpiecznik','roznicow','korki'],woda:['wod','zawor','kran','bateri','cisnieni'],odplyw:['odplyw','kanaliz','syfon','smrod','zapach'],wentylacja:['wentyl','kratk','ciag'],wentmech:['rekuperat'],plyta:['plyta ','plyte','plyty','piekarnik','indukc'],hydro:['prysznic','brodzik','odplyw liniow','spadek do'],balustrada:['balustrad','barierk'],balkon:['spadek','kaluz','stoi','posadzk','plytk'],obrobki:['obrobk','blach','okap'],liczniki:['licznik','wodomierz','plomb'],metraz:['metraz','wymiar','powierzchni'],projekt:['projekt','rzut'],klucze:['klucz','pilot','karta'],komorka:['komork','piwnic','postoj'],drzwi_wew:['drzwi','framug','oscieznic'],malowanie:['malow','farb','smug','zaciek','przeswit'],armatura:['umywal','wann','sedes','toalet',' wc','silikon','miska'],podlogi:['panel','listw','skrzyp'],posadzka:['posadzk','wylewk','podlog','plytk','fug'],sciany:['scian','sufit','tynk','naroz'],dach:['dach','rynn'],elewacja:['elewac'],cokol:['cokol','opask'],ogrodzenie:['ogrodz','furtk'],brama:['brama','bramy','brame'],zrodlo:['kociol','kotl','pompa ciepla'],rozdzielacz:['rozdzielacz']};
+function stem(w,n){w=fold(w);return w.length>n?w.slice(0,n):w}
+function parseVoice(o,text,ctx){var T=' '+fold(text)+' ',res={roomId:null,itemId:null,kind:'',places:[],sizeVal:'',unit:'',note:''};
+/* pomieszczenie: najwięcej pasujących słów z nazwy */
+var best=0;o.rooms.forEach(function(r){var ws=fold(r.name).split(/[^a-z0-9]+/).filter(function(w){return w.length>2}),sc=0;ws.forEach(function(w){if(T.indexOf(' '+stem(w,Math.max(4,Math.min(5,w.length-1))))>=0)sc++});if(sc&&(sc>best||(sc===best&&ws.length<(res._wl||99)))){best=sc;res.roomId=r.id;res._wl=ws.length}});
+if(!res.roomId&&/ lazien| wc | toalet/.test(T))o.rooms.forEach(function(r){if(!res.roomId&&/lazienk/.test(fold(r.name)))res.roomId=r.id});
+if(!res.roomId&&/ pokoj/.test(T))o.rooms.forEach(function(r){if(!res.roomId&&/sypialni|pokoj/.test(fold(r.name)))res.roomId=r.id});
+var fromCtx=!res.roomId;if(!res.roomId&&ctx&&ctx.roomId)res.roomId=ctx.roomId;
+/* punkt w pomieszczeniu: słowo kluczowe najwcześniej w zdaniu */
+var room=res.roomId?findRoom(o,res.roomId):null;if(room){var bi=1e9;room.items.forEach(function(i){var hk_=howKey(i.label),ks=VKEY[hk_]||[];if(hk_==='inne')ks=fold(i.label).split(/[^a-z0-9]+/).filter(function(w){return w.length>3}).map(function(w){return' '+stem(w,5)});ks.forEach(function(k){var p=T.indexOf(k);if(p>=0&&p<bi){bi=p;res.itemId=i.id}})});
+if(!res.itemId&&fromCtx&&ctx&&ctx.itemId)res.itemId=ctx.itemId}
+/* rodzaj usterki z listy podpowiedzi danego punktu */
+var it=null;if(room&&res.itemId)room.items.forEach(function(i){if(i.id===res.itemId)it=i});var KK=it?howFor(it.label).kinds:[];if(!KK.length)KK=QUICK;var kb=1e9;
+var STOP=['nie','na','przy','do','pod','lub'];KK.forEach(function(k){fold(k).split('/').forEach(function(alt){var w=alt.split(/[^a-z0-9]+/).filter(function(x){return x.length>2&&STOP.indexOf(x)<0});var neg=/(^|\s)nie\s/.test(alt.trim()+' ')||/^nie /.test(alt.trim());if(!w.length)return;var ps=w.map(function(x){return T.indexOf(' '+stem(x,4))});if(ps.some(function(q){return q<0}))return;if(neg&&T.indexOf(' nie ')<0)return;var p=Math.min.apply(null,ps);if(p<kb){kb=p;res.kind=k}})});
+/* miejsce */
+PLACES.forEach(function(pl_){var f=fold(pl_);if(T.indexOf(f)>=0||(f==='lewa strona'&&/ (z |po )?lew(ej|a|ym)/.test(T))||(f==='prawa strona'&&/ (z |po )?praw(ej|a|ym)/.test(T))||(f==='u gory'&&/ (u |na )?gor(ze|y)/.test(T))||(f==='na dole'&&/ (na |u )?dol(e|u)/.test(T))||(f==='przy suficie'&&/ (przy|pod) sufit/.test(T)))res.places.push(pl_)});
+/* rozmiar */
+var m=fold(text).match(/(\d+(?:[.,]\d+)?)\s*(milimetr\w*|mm|centymetr\w*|cm|metr\w* kwadrat\w*|m2|m²|metr\w*|m)\b/);if(m){res.sizeVal=m[1].replace('.',',');var u=m[2];res.unit=/^mi|^mm/.test(u)?'mm':/^c/.test(u)?'cm':/kwadrat|2|²/.test(u)?'m²':'m'}
+/* opis: zdanie bez nazwy pomieszczenia na początku */
+var note=String(text||'').trim();if(room&&!fromCtx){var alts=fold(room.name).split(/[^a-z0-9]+/).filter(function(w){return w.length>2}).map(function(w){return stem(w,4)+'\\S*'}).join('|');var re=new RegExp('^\\s*((w|we|na|do)\\s+)?('+alts+')([\\s\\/,]+('+alts+'))*[,:.]?\\s*','i');var f=fold(note),mm=f.match(re);if(mm)note=note.slice(mm[0].length)}
+note=note.replace(/\s+/g,' ').trim();res.note=note?note.charAt(0).toUpperCase()+note.slice(1):'';delete res._wl;return res}
+
+/* ekran „Powiedz usterkę” */
+function vVoice(){var o=od(),v=V.voice,h=header('Powiedz usterkę',o.apt,true)+'<main>';
+h+='<p class="muted" style="font-size:14px">Powiedz jednym zdaniem, gdzie i co jest nie tak, np. „łazienka, pęknięta płytka przy wannie, 10 centymetrów”. Aplikacja skończy słuchać sama, gdy przestaniesz mówić.</p>';
+h+=micBtn('vlisten','Dotknij i mów','big2');
+h+='<div class="field"><label class="l" for="f-vtxt">Usłyszany tekst</label><textarea class="in" id="f-vtxt" data-v="txt" placeholder="Tu pojawi się to, co powiesz">'+esc(v.txt)+'</textarea></div>';
+if(v.txt){var p=v.p||{};h+='<div class="card" style="gap:8px"><div class="field"><label class="l" for="f-vroom">Pomieszczenie</label><select class="in" id="f-vroom" data-vs="roomId"><option value="">– wybierz –</option>'+o.rooms.map(function(r){return'<option value="'+r.id+'"'+(p.roomId===r.id?' selected':'')+'>'+esc(r.name)+'</option>'}).join('')+'</select></div>';
+var room=p.roomId?findRoom(o,p.roomId):null;if(room)h+='<div class="field"><label class="l" for="f-vitem">Punkt</label><select class="in" id="f-vitem" data-vs="itemId"><option value="">Inna usterka w tym pomieszczeniu</option>'+room.items.map(function(i){return'<option value="'+i.id+'"'+(p.itemId===i.id?' selected':'')+'>'+esc(i.label)+'</option>'}).join('')+'</select></div>';
+h+='<div class="field"><label class="l" for="f-vnote">Opis do protokołu</label><textarea class="in" id="f-vnote" data-v="note">'+esc(p.note||'')+'</textarea></div>'+((p.kind||p.places&&p.places.length||p.sizeVal)?'<p class="muted">Rozpoznano: '+esc([p.kind,(p.places||[]).join(', '),p.sizeVal?p.sizeVal+' '+p.unit:''].filter(Boolean).join(' · '))+'</p>':'')+'</div>';
+h+='<div class="row"><button class="btn flex" data-a="vphoto">'+ICON.cam+' Dodaj zdjęcie</button><button class="btn flex main org" data-a="vsave">Zapisz usterkę</button></div>'}
+return h+'</main>'}
+function voiceCtx(){var o=od();if(V.view==='walk'&&!V.practice){var L=walkList(o),c=L[V.walk.idx];if(c)return{roomId:c.r.id,itemId:c.i.id}}if(V.view==='room')return{roomId:V.roomId};return null}
+function voiceStart(){var o=od();V.voiceFrom=V.view;V.voice={txt:'',p:null,ctx:voiceCtx()};go('voice');voiceListen()}
+function voiceListen(){var o=od();listen({onText:function(t){var ta=document.getElementById('f-vtxt');if(ta)ta.value=t},onEnd:function(fin,got){if(V.view!=='voice')return;var ta=document.getElementById('f-vtxt'),t=fin||(ta?ta.value.trim():'');if(!t)return;V.voice.txt=V.voice.txt&&V.voice.add?V.voice.txt+' '+t:t;V.voice.add=false;V.voice.p=parseVoice(o,V.voice.txt,V.voice.ctx);render();buzz()}})}
+function voiceDraft(){var o=od(),v=V.voice,p=v.p||{};if(!p.roomId){toast('Wybierz pomieszczenie');return null}var room=findRoom(o,p.roomId),item=null;if(p.itemId)room.items.forEach(function(i){if(i.id===p.itemId)item=i});
+var d=newDraft(o,room.id,item);if(!d.isNew){if(p.note)d.note=d.note?d.note+'. '+p.note:p.note}else{d.note=p.note||v.txt;d.kind=p.kind;d.places=p.places||[];d.sizeVal=p.sizeVal;d.unit=p.unit||'cm'}d.manual=true;return d}
+function voiceSave(photo){var d=voiceDraft();if(!d)return;var from=V.voiceFrom;V.draft=d;
+if(photo){V.from=from==='walk'||from==='room'?from:'defects';go('defect');var inp=document.querySelector('input[data-a=photo]');if(inp)try{inp.click()}catch(x){}return}
+V.from=from;saveDefectQuiet();toast('Usterka zapisana');if(from==='walk'){var L=walkList(od()),c=L[V.walk.idx];if(c&&c.i.id===d.itemId)V.walk.idx++}go(from==='walk'||from==='room'||from==='defects'?from:'rooms')}
+
 /* ---------- stan ---------- */
 var S={profile:{name:'',address:'',city:'',phone:'',email:''},odbiory:[],activeId:null};
 var V={view:'home',roomId:null,defectId:null,draft:null,letter:'uznanie',editOd:null};
@@ -167,7 +654,7 @@ function photoUrl(id){if(urls[id])return Promise.resolve(urls[id]);return phGet(
 function fillPhotos(){var els=document.querySelectorAll('img[data-ph]');els.forEach(function(im){photoUrl(im.getAttribute('data-ph')).then(function(u){if(u)im.src=u})})}
 
 /* ---------- zdjęcia ---------- */
-function compress(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/jpeg',0.82)};img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+function compress(file,mx){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=mx||1600,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/jpeg',0.82)};img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
 
 /* ---------- terminy ---------- */
 function deadlines(o){if(!o||!o.signDate)return null;var t=today(),r14=addDays(o.signDate,14),r30=addDays(o.signDate,30);var dl14=daysBetween(t,r14),dl30=daysBetween(t,r30),passed=daysBetween(parse(o.signDate),t);
@@ -195,11 +682,11 @@ function tabs(active){var o=od(),n=o?o.defects.length:0;return'<nav class="tabs"
 
 function vHome(){var h=header('BezUsterek','Twoje odbiory');h+='<main>';
 if(!S.odbiory.length){h+='<h1>Odbierz mieszkanie sam, bez stresu</h1><p class="muted" style="font-size:15px">Aplikacja poprowadzi Cię pokój po pokoju, zbierze usterki ze zdjęciami, przygotuje listę do protokołu i przypilnuje terminów dewelopera.</p>'+
-'<div class="card"><h3>Zabierz na odbiór</h3><p class="pre" style="font-size:13px;color:#3E4843">• łata 2 m lub długa poziomica\n• miarka (najlepiej laserowa) i latarka\n• ładowarka do telefonu (test gniazdek)\n• kartka papieru (test wentylacji)\n• taśma malarska do oznaczania usterek\n• umowa deweloperska i rzut mieszkania</p></div>'}
-S.odbiory.forEach(function(o){var tot=0,done=0;o.rooms.forEach(function(r){r.items.forEach(function(i){tot++;if(i.status)done++})});var dl=deadlines(o);
+'<button class="card tap" data-a="go" data-v="prep"><div class="row" style="width:100%"><h3 class="grow">Przygotuj się do odbioru</h3><span class="badge ok">Dzień przed</span></div><span class="muted">Lista rzeczy do zabrania do odhaczania, ile to potrwa i próba w domu.</span></button>'}
+S.odbiory.forEach(function(o){var tot=0,done=0;o.rooms.forEach(function(r){r.items.forEach(function(i){tot++;if(isDone(i))done++})});var dl=deadlines(o);
 h+='<button class="card tap" data-a="open" data-v="'+o.id+'"><div class="row between" style="width:100%"><h3 class="grow">'+esc(o.apt||'Odbiór bez adresu')+(o.unit?' / '+esc(o.unit):'')+'</h3><span class="badge'+(o.defects.length?' def':'')+'">'+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</span></div><span class="muted">'+esc(TYPES[o.type]||'')+' · odbiór '+fmt(o.dateOdbior)+'</span><div class="bar" style="width:100%"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+(dl&&(dl.respOver||dl.fixOver)?'<span class="badge def">Deweloper przekroczył termin</span>':'')+'</button>'});
-h+='<button class="btn main" data-a="newod">+ Nowy odbiór</button>';h+='<button class="card tap" data-a="guide"><div class="row" style="width:100%">'+ICON.book+'<h3 class="grow">Jak zrobić odbiór krok po kroku</h3><span class="badge ok">Poradnik</span></div><span class="muted">Przygotowanie, sam odbiór, protokół i co robić, gdy deweloper zwleka. Plus sprawdzone artykuły i tekst ustawy.</span></button>';
-h+='<p class="muted">Dane i zdjęcia są zapisywane tylko na tym urządzeniu. Nie wysyłamy ich na żaden serwer. Zrób kopię zapasową w ustawieniach.</p></main>';return h}
+h+='<button class="btn main" data-a="newod">+ Nowy odbiór</button>';h+='<button class="card tap" data-a="practice"><div class="row" style="width:100%"><h3 class="grow">Przećwicz odbiór w domu</h3><span class="badge">Tryb próbny</span></div><span class="muted">Przejdź wszystkie punkty krok po kroku, z rysunkami i podpowiedziami. Nic się nie zapisuje.</span></button>';h+='<button class="card tap" data-a="guide"><div class="row" style="width:100%">'+ICON.book+'<h3 class="grow">Jak zrobić odbiór krok po kroku</h3><span class="badge ok">Poradnik</span></div><span class="muted">Przygotowanie, sam odbiór, protokół i co robić, gdy deweloper zwleka. Plus sprawdzone artykuły i tekst ustawy.</span></button>';
+h+='<p class="muted">Dane i zdjęcia są zapisywane tylko na tym urządzeniu. Nie wysyłamy ich na żaden serwer. Wyjątek: gdy sam użyjesz asystenta AI, wybrane zdjęcie lub dokument trafia do dostawcy AI przez Twój klucz. Zrób kopię zapasową w ustawieniach.</p>'+(aiOn()?'':'<button class="link" data-a="go" data-v="settings">✨ Asystent AI: dodaj darmowy klucz Gemini →</button>')+'</main>';return h}
 
 function vEditOd(){var o=V.editOd,isNew=!o.id;var h=header(isNew?'Nowy odbiór':'Dane odbioru','',true)+'<main>';
 h+='<div class="card"><div class="field"><label class="l" for="f-apt">Adres</label><input class="in" id="f-apt" data-e="apt" value="'+esc(o.apt)+'" placeholder="np. ul. Słoneczna 12, Radomsko" autocomplete="street-address"></div>'+
@@ -212,19 +699,19 @@ if(!isNew)h+='<button class="btn danger" data-a="delod">Usuń ten odbiór</butto
 return h+'</main>'}
 
 function vRooms(){var o=od(),tot=0,done=0,h=header(o.apt||'Odbiór',(o.unit?'lokal '+o.unit+' · ':'')+'odbiór '+fmt(o.dateOdbior),true)+'<main>';
-var rows='';o.rooms.forEach(function(r){var n=r.items.length,dn=0,df=0;r.items.forEach(function(i){if(i.status)dn++;if(i.status==='defect')df++});tot+=n;done+=dn;
+var rows='';o.rooms.forEach(function(r){var n=r.items.length,dn=0,df=0,lt=0;r.items.forEach(function(i){if(isDone(i))dn++;if(i.status==='defect')df++;if(i.status==='later')lt++});tot+=n;done+=dn;
 var extra=o.defects.filter(function(d){return d.roomId===r.id&&!d.itemId}).length;df+=extra;
-var b='<span class="badge">Do sprawdzenia</span>';if(df)b='<span class="badge def">'+df+' '+pl(df,'usterka','usterki','usterek')+'</span>';else if(n&&dn===n)b='<span class="badge ok">Bez uwag</span>';
+var b='<span class="badge">Do sprawdzenia</span>';if(df)b='<span class="badge def">'+df+' '+pl(df,'usterka','usterki','usterek')+'</span>';else if(n&&dn===n)b='<span class="badge ok">Bez uwag</span>';else if(lt)b='<span class="badge">'+lt+' na później</span>';
 rows+='<button class="card tap" data-a="room" data-v="'+r.id+'"><div class="row between" style="width:100%"><h3 class="grow">'+esc(r.name)+'</h3>'+b+'</div><span class="muted">'+dn+' z '+n+' sprawdzone</span><div class="bar" style="width:100%"><i style="width:'+(n?Math.round(dn/n*100):0)+'%"></i></div></button>'});
-h+='<button class="link" data-a="guide" style="min-height:32px">Poradnik: jak zrobić odbiór krok po kroku →</button>';h+='<div class="row between"><h2>Pomieszczenia</h2><button class="link" data-a="editod">Edytuj dane</button></div><p class="muted">'+done+' z '+tot+' punktów sprawdzonych · '+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</p><div class="bar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+rows;
+h+='<button class="cta2" data-a="walk"><b>'+(done?'Sprawdzaj dalej ze mną':'Sprawdzaj ze mną krok po kroku')+' →</b><span>Jeden punkt na ekranie, rysunek i podpowiedzi. '+fmtMin(estMin(o))+'.</span></button>';h+=micBtn('voice','Powiedz usterkę głosem');h+='<div class="row" style="gap:6px"><button class="btn flex" data-a="go" data-v="prep">Przygotowanie</button><button class="btn flex" data-a="go" data-v="presign">Zanim podpiszesz</button></div><div class="row" style="gap:6px"><button class="btn flex" data-a="go" data-v="plan">Rzut'+(plans(o).length?'':' +')+'</button><button class="btn flex" data-a="go" data-v="measure">Pomiary</button></div>';h+='<button class="link" data-a="guide" style="min-height:32px">Poradnik: jak zrobić odbiór krok po kroku →</button>';h+='<div class="row between"><h2>Pomieszczenia</h2><button class="link" data-a="editod">Edytuj dane</button></div><p class="muted">'+done+' z '+tot+' punktów sprawdzonych · '+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</p><div class="bar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+rows;
 h+='<div class="card"><label class="l" for="f-newroom">Dodaj pomieszczenie</label><div class="row"><input class="in grow" id="f-newroom" placeholder="np. Druga sypialnia, Garderoba"><button class="btn" data-a="addroom">Dodaj</button></div></div>';
 return h+'</main>'+tabs('rooms')}
 
 function vRoom(){var o=od(),r=findRoom(o,V.roomId);if(!r){V.view='rooms';return vRooms()}
-var h=header(r.name,o.apt,true)+'<main>';
+var h=header(r.name,o.apt,true)+'<main>';h+='<button class="cta2" data-a="walkroom"><b>Sprawdzaj ten pokój krok po kroku →</b><span>Rysunki, podpowiedzi i czytanie na głos</span></button>'+micBtn('voice','Powiedz usterkę w tym pokoju');
 r.items.forEach(function(i){var d=o.defects.filter(function(x){return x.itemId===i.id})[0];
-h+='<div class="card"><div><h3>'+esc(i.label)+'</h3><p class="muted">'+esc(i.hint)+'</p></div>'+(d?'<button class="note tap" data-a="defect" data-v="'+d.id+'" style="border:0">'+esc(d.note)+(d.photos.length?' · '+d.photos.length+' '+pl(d.photos.length,'zdjęcie','zdjęcia','zdjęć'):'')+' <u>edytuj</u></button>':'')+
-'<div class="row"><button class="btn flex'+(i.status==='ok'?' ok':'')+'" data-a="itemok" data-v="'+i.id+'" aria-pressed="'+(i.status==='ok')+'">W porządku</button><button class="btn flex'+(i.status==='defect'?' org':'')+'" data-a="itemdef" data-v="'+i.id+'" aria-pressed="'+(i.status==='defect')+'">Usterka</button></div></div>'});
+h+='<div class="card"><div><div class="row between"><h3 class="grow">'+esc(i.label)+'</h3>'+(i.status==='later'||i.status==='na'?'<span class="badge">'+STLAB[i.status]+'</span>':'')+'</div><p class="muted">'+esc(i.hint)+'</p></div><details class="how"><summary>Jak to sprawdzić?</summary>'+howBlock(i)+'</details>'+(d?'<button class="note tap" data-a="defect" data-v="'+d.id+'" style="border:0">'+esc(d.note)+(d.photos.length?' · '+d.photos.length+' '+pl(d.photos.length,'zdjęcie','zdjęcia','zdjęć'):'')+' <u>edytuj</u></button>':'')+
+'<div class="row"><button class="btn flex'+(i.status==='ok'?' ok':'')+'" data-a="itemok" data-v="'+i.id+'" aria-pressed="'+(i.status==='ok')+'">W porządku</button><button class="btn flex'+(i.status==='defect'?' org':'')+'" data-a="itemdef" data-v="'+i.id+'" aria-pressed="'+(i.status==='defect')+'">Usterka</button></div><div class="row"><button class="btn sm'+(i.status==='later'?' on':'')+'" data-a="itemst" data-v="'+i.id+'" data-s="later">Sprawdzę później</button><button class="btn sm'+(i.status==='na'?' on':'')+'" data-a="itemst" data-v="'+i.id+'" data-s="na">Nie dotyczy</button></div></div>'});
 var extra=o.defects.filter(function(x){return x.roomId===r.id&&!x.itemId});
 extra.forEach(function(d){h+='<button class="card tap" data-a="defect" data-v="'+d.id+'"><span class="badge def" style="align-self:flex-start">Inna usterka</span><span>'+esc(d.note)+'</span></button>'});
 h+='<button class="btn ghost" data-a="freedef">+ Inna usterka w tym pomieszczeniu</button>';
@@ -232,11 +719,19 @@ h+='<div class="card"><label class="l" for="f-additem">Dodaj własny punkt do sp
 h+='<div class="row"><button class="btn flex" data-a="renroom">Zmień nazwę</button><button class="btn flex danger" data-a="delroom">Usuń pomieszczenie</button></div>';
 return h+'</main>'+tabs('rooms')}
 
-function vDefect(){var o=od(),d=V.draft,r=findRoom(o,d.roomId);var h=header(d.isNew?'Nowa usterka':'Usterka',(r?r.name:'')+(d.label?' · '+d.label:''),true)+'<main>';
-h+='<div class="photos">'+d.photos.map(function(p){return'<div class="ph"><img data-ph="'+p+'" alt="Zdjęcie usterki"><button data-a="delphoto" data-v="'+p+'" aria-label="Usuń zdjęcie">×</button></div>'}).join('')+
+function vDefect(){var o=od(),d=V.draft,r=findRoom(o,d.roomId);if(d.manual===undefined)d.manual=!!d.note;var h=header(d.isNew?'Nowa usterka':'Usterka',(r?r.name:'')+(d.label?' · '+d.label:''),true)+'<main>';
+h+='<div class="photos">'+d.photos.map(function(p){return'<div class="ph"><img data-ph="'+p+'" alt="Zdjęcie usterki"><button data-a="delphoto" data-v="'+p+'" aria-label="Usuń zdjęcie">×</button><button class="ed" style="top:auto;bottom:4px" data-a="annot" data-v="'+p+'">Zaznacz</button></div>'}).join('')+
 '<label class="addphoto">'+ICON.cam+'<span>Dodaj zdjęcie</span><input type="file" accept="image/*" capture="environment" data-a="photo" multiple></label></div>';
-h+='<div class="field"><label class="l" for="f-note">Opis usterki</label><textarea class="in" id="f-note" data-d="note" placeholder="np. rysa na szybie ok. 5 cm, prawe skrzydło, na wysokości klamki">'+esc(d.note)+'</textarea></div>';
-h+='<div class="chips">'+QUICK.map(function(q,k){return'<button data-a="quick" data-v="'+k+'">'+q+'</button>'}).join('')+'</div>';
+var KK=d.label?howFor(d.label).kinds:[];if(!KK.length)KK=QUICK;d.places=d.places||[];
+if(aiOn())h+='<button class="btn aib" data-a="aidefect">✨ Opisz usterkę z AI'+(d.photos.length?'':' (najpierw zdjęcie)')+'</button>';
+if(d.ai)h+='<div class="aibox"><b>Propozycja AI</b>'+(d.ai.conf?' · pewność: '+esc(d.ai.conf):'')+'. Sprawdź opis i popraw, jeśli trzeba.'+(d.ai.warn?'<br>'+esc(d.ai.warn):'')+'</div>';
+var exd=findDefect(o,d.id);if(exd&&exd.devReason)h+='<div class="note">Odpowiedź dewelopera: '+esc(exd.devReason)+(exd.devDeadline?' · termin naprawy: '+fmt(exd.devDeadline):'')+'</div>';
+if(plans(o).length){var pp_=d.pin&&plans(o).filter(function(x){return x.id===d.pin.planId})[0];h+='<button class="btn'+(pp_?' ok':' ghost')+'" data-a="pinopen">'+(pp_?'✓ Zaznaczone na rzucie ('+esc(pp_.name)+') – zmień':'Zaznacz na rzucie')+'</button>'}
+h+='<p class="muted">Najpierw zdjęcie. Potem wybierz, co jest nie tak i gdzie, a aplikacja ułoży opis do protokołu.</p>';
+h+='<div class="field"><span class="l">Co jest nie tak?</span><div class="chips">'+KK.map(function(q){return'<button class="'+(d.kind===q?'on':'')+'" data-a="kind" data-v="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div></div>';
+h+='<div class="field"><span class="l">Gdzie dokładnie?</span><div class="chips">'+PLACES.map(function(q){return'<button class="'+(d.places.indexOf(q)>=0?'on':'')+'" data-a="place" data-v="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div></div>';
+h+='<div class="field"><span class="l">Rozmiar (jeśli się da zmierzyć)</span><div class="row"><input class="in" id="f-size" data-d="sizeVal" inputmode="decimal" value="'+esc(d.sizeVal||'')+'" placeholder="np. 5" style="width:96px"><div class="seg">'+UNITS.map(function(u){return'<button class="'+((d.unit||'cm')===u?'on':'')+'" data-a="unit" data-v="'+u+'">'+u+'</button>'}).join('')+'</div></div></div>';
+h+='<div class="field"><label class="l" for="f-note">Opis do protokołu</label><textarea class="in" id="f-note" data-d="note" placeholder="np. rysa na szybie ok. 5 cm, prawe skrzydło, na wysokości klamki">'+esc(d.note)+'</textarea><span class="muted" style="margin-top:4px">Możesz dopisać własne słowa.</span></div>'+(SR?micBtn('dictate','Dyktuj opis'):'<p class="muted">Wolisz mówić? Dotknij mikrofonu na klawiaturze telefonu.</p>');
 if(o.signDate)h+='<div class="field"><span class="l">Status</span><div class="seg">'+Object.keys(STATUS).map(function(k){return'<button class="'+(d.status===k?'on':'')+'" data-a="dstatus" data-v="'+k+'">'+STATUS[k][0]+'</button>'}).join('')+'</div></div>';
 h+='<button class="btn main org" data-a="savedef">Zapisz usterkę</button>';
 if(!d.isNew)h+='<button class="btn danger" data-a="deldef">Usuń usterkę</button>';
@@ -263,6 +758,7 @@ h+='<div class="card"><div class="row between"><h3>Odpowiedź na usterki</h3><b 
 h+='<div class="card"><div class="row between"><h3>Usunięcie usterek</h3><b style="font-size:13px" class="'+(dl.fixOver?'late-t':'ok-t')+'">'+(dl.open?leftTxt(dl.dl30):'wszystko załatwione')+'</b></div><p class="muted">30 dni od podpisania protokołu · do '+fmt(dl.r30)+' · otwarte: '+dl.open+'</p>'+bar(dl.passed,30,dl.fixOver)+'<button class="btn ghost" data-a="ics30">Dodaj termin do kalendarza</button></div>';
 if(dl.fixOver)h+='<div class="alert"><b>Minął termin na usunięcie usterek</b><p style="font-size:13px">Deweloper miał czas do '+fmt(dl.r30)+'. Przygotowaliśmy wezwanie do usunięcia wad.</p><button class="btn org" data-a="goletter" data-v="wezwanie">Przygotuj wezwanie</button></div>';
 else if(dl.respOver)h+='<div class="alert"><b>Deweloper nie odpowiedział w 14 dni</b><p style="font-size:13px">Brak oświadczenia w terminie oznacza, że wady uznaje się za uznane. Warto to oficjalnie zakomunikować.</p><button class="btn org" data-a="goletter" data-v="uznanie">Przygotuj zawiadomienie</button></div>';
+if(o.defects.length)h+=aiOn()?'<div class="card"><h3>Deweloper odpowiedział na piśmie?</h3><p class="muted">Zrób zdjęcia stron pisma albo wybierz PDF. AI dopasuje odpowiedź do Twoich usterek i zaproponuje statusy, a Ty je sprawdzisz.</p><label class="btn aib">✨ Wczytaj odpowiedź dewelopera (AI)<input type="file" accept="image/*,application/pdf,.pdf" multiple data-a="airespfile" style="display:none"></label></div>':'<p class="muted">Z asystentem AI aplikacja przeczyta pismo dewelopera i ustawi statusy usterek. <button class="link" data-a="go" data-v="settings">Włącz AI w ustawieniach →</button></p>';
 h+='<p class="muted">Ustaw status każdej usterki (uznana, odrzucona, naprawiona) w zakładce Usterki. Aplikacja liczy terminy, gdy ją otworzysz. Żeby dostać przypomnienie w telefonie, dodaj terminy do kalendarza.</p>';
 h+='<button class="btn" data-a="changesign">Zmień datę podpisania protokołu</button>';
 return h+'</main>'+tabs('deadlines')}
@@ -328,50 +824,108 @@ return h+'</main>'}
 
 function vSettings(){var p=S.profile,h=header('Ustawienia','',true)+'<main>';
 h+='<div class="card"><h3>Twoje dane do pism</h3><div class="field"><label class="l" for="p-name">Imię i nazwisko</label><input class="in" id="p-name" data-p="name" value="'+esc(p.name)+'" autocomplete="name"></div><div class="field"><label class="l" for="p-addr">Adres do korespondencji</label><textarea class="in" id="p-addr" data-p="address" style="min-height:70px" autocomplete="street-address">'+esc(p.address)+'</textarea></div><div class="field"><label class="l" for="p-city">Miejscowość (do daty w piśmie)</label><input class="in" id="p-city" data-p="city" value="'+esc(p.city)+'" autocomplete="address-level2"></div><div class="field"><label class="l" for="p-tel">Telefon (opcjonalnie)</label><input class="in" id="p-tel" data-p="phone" value="'+esc(p.phone)+'" type="tel" autocomplete="tel"></div><div class="field"><label class="l" for="p-mail">E-mail (opcjonalnie)</label><input class="in" id="p-mail" data-p="email" value="'+esc(p.email)+'" type="email" autocomplete="email"></div><p class="muted">Zapisuje się automatycznie, tylko na tym urządzeniu.</p></div>';
+h+=vAiCard();
 h+='<div class="card"><h3>Kopia zapasowa</h3><p class="muted">Dane są tylko na tym telefonie. Przy zmianie telefonu, czyszczeniu przeglądarki albo przejściu z przeglądarki na zainstalowaną aplikację zrób kopię i wczytaj ją w nowym miejscu.</p><button class="btn" data-a="export">Zapisz kopię do pliku</button><label class="btn">Wczytaj kopię z pliku<input type="file" accept=".json,application/json" data-a="import" style="display:none"></label></div>';
+if(hasTTS)h+='<div class="card"><h3>Podpowiedzi głosowe</h3><label class="chk"><input type="checkbox" data-a="autovoice"'+(S.voice?' checked':'')+'><span>W trybie krok po kroku czytaj na głos każdy punkt. Głos jest wbudowany w telefon i działa bez internetu.</span></label></div>';
 h+='<div class="card"><h3>Zainstaluj na telefonie</h3><p class="muted">Android (Chrome): menu ⋮ → „Dodaj do ekranu głównego”. iPhone (Safari): przycisk Udostępnij → „Do ekranu początkowego”. Aplikacja działa też bez internetu.</p>'+(deferredPrompt?'<button class="btn ghost" data-a="install">Zainstaluj teraz</button>':'')+'</div>';
 h+=coffee();
 h+='<div class="card"><h3>O aplikacji</h3><p class="muted">BezUsterek – wersja beta. Wzory pism mają charakter poglądowy i nie są poradą prawną. Kontakt: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></p><a class="btn" href="./">Strona aplikacji</a></div>';
 h+='<button class="btn danger" data-a="wipe">Usuń wszystkie dane z tego urządzenia</button>';
 return h+'</main>'}
 
-function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&v!=='guide'&&!od())v=V.view='home';
-var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings,guide:vGuide}[v]();
-var app=document.getElementById('app');app.innerHTML=html;fillPhotos();window.scrollTo(0,V.keepScroll||0);V.keepScroll=0}
+function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&v!=='guide'&&v!=='prep'&&!(v==='walk'&&V.practice)&&!od())v=V.view='home';
+if(v!=='walk'&&v!=='defect'&&v!=='annot')hush();if(REC&&v!=='voice'&&v!=='defect')stopListen();
+var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings,guide:vGuide,walk:vWalk,presign:vPresign,prep:vPrep,annot:vAnnot,plan:vPlan,pinpick:vPinPick,planpdf:vPlanPdf,measure:vMeasure,airesp:vAiResp,voice:vVoice}[v]();
+var app=document.getElementById('app');app.innerHTML=html;fillPhotos();window.scrollTo(0,V.keepScroll||0);V.keepScroll=0;
+keepAwake(v==='walk'||v==='room'||v==='defect');if(v==='annot')annInit();if(v==='planpdf')pdfThumbs();
+if(v==='walk'){var L=walkList(wOd()),cur=L[V.walk.idx];if(cur&&S.voice&&V.walk.spoken!==cur.i.id){V.walk.spoken=cur.i.id;speak(readText(cur.i))}}}
 function go(view,extra){for(var k in extra)V[k]=extra[k];V.view=view;render()}
-function back(){var v=V.view;if(v==='guide'){go(V.guideFrom||'home');return}if(v==='room'||v==='editod'&&V.editOd&&V.editOd.id)go(V.view==='room'?'rooms':'rooms');else if(v==='defect')go(V.from||'room');else if(v==='editod'||v==='settings'||v==='rooms')go('home');else go('rooms')}
+function back(){var v=V.view;if(v==='guide'){go(V.guideFrom||'home');return}
+if(v==='walk'){hush();if(V.practice){V.practice=false;go(V.walkFrom==='prep'?'prep':'home')}else go(V.walkFrom==='room'?'room':'rooms');return}
+if(v==='annot'){if(AN&&AN.u)URL.revokeObjectURL(AN.u);AN=null;go('defect');return}
+if(v==='presign'){go('rooms');return}
+if(v==='pinpick'){go('defect');return}
+if(v==='voice'){stopListen();go(V.voiceFrom&&V.voiceFrom!=='voice'?V.voiceFrom:'rooms');return}
+if(v==='airesp'){V.aiResp=null;go('deadlines');return}
+if(v==='planpdf'){V.pdfDoc=null;go('plan');return}
+if(v==='plan'){go(V.planFrom&&V.planFrom!=='plan'&&V.planFrom!=='planpdf'?V.planFrom:'rooms');return}
+if(v==='measure'){go(V.measFrom&&V.measFrom!=='measure'?V.measFrom:'rooms');return}
+if(v==='prep'){go(od()&&V.prepFrom!=='home'?'rooms':'home');return}if(v==='room'||v==='editod'&&V.editOd&&V.editOd.id)go(V.view==='room'?'rooms':'rooms');else if(v==='defect')go(V.from||'room');else if(v==='editod'||v==='settings'||v==='rooms')go('home');else go('rooms')}
 
 /* ---------- akcje ---------- */
 function newDraft(o,roomId,item){var r=findRoom(o,roomId);var ex=item?o.defects.filter(function(d){return d.itemId===item.id})[0]:null;
-if(ex)return{isNew:false,id:ex.id,roomId:ex.roomId,itemId:ex.itemId,label:ex.label,note:ex.note,photos:ex.photos.slice(),status:ex.status||'nowa',origPhotos:ex.photos.slice()};
+if(ex)return{isNew:false,id:ex.id,pin:ex.pin||null,roomId:ex.roomId,itemId:ex.itemId,label:ex.label,note:ex.note,photos:ex.photos.slice(),status:ex.status||'nowa',origPhotos:ex.photos.slice()};
 return{isNew:true,id:uid(),roomId:roomId,itemId:item?item.id:null,label:item?item.label:'',note:'',photos:[],status:'nowa',origPhotos:[],roomName:r?r.name:''}}
 function setItem(o,itemId,val){o.rooms.forEach(function(r){r.items.forEach(function(i){if(i.id===itemId)i.status=val})})}
 
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;var a=b.getAttribute('data-a'),v=b.getAttribute('data-v'),o=od();
 switch(a){
 case'back':back();break;
+case'walk':V.practice=false;V.walkFrom=V.view==='presign'?'rooms':V.view;var WL=walkList(o);V.walk={idx:firstOpen(WL)};if(V.walk.idx>=WL.length)V.walk.idx=0;go('walk');break;
+case'walkroom':V.practice=false;V.walkFrom='room';V.walk={idx:firstOpen(walkList(o),V.roomId)};go('walk');break;
+case'practice':V.practiceOd=demoOd();V.practice=true;V.walkFrom=V.view;V.walk={idx:0};go('walk');break;
+case'wrestart':V.practiceOd=demoOd();V.walk={idx:0};go('walk');break;
+case'walkto':V.walk.idx=+v;go('walk');break;
+case'wprev':if(V.walk.idx>0){V.walk.idx--;go('walk')}break;
+case'wnext':V.walk.idx++;go('walk');break;
+case'wset':walkSet(v);break;
+case'speak':var LL=walkList(wOd()),cc=LL[V.walk.idx];if(cc){if(hasTTS&&speechSynthesis.speaking)hush();else speak(readText(cc.i))}break;
+case'itemst':var ist=b.getAttribute('data-s'),ic=null;o.rooms.forEach(function(r){r.items.forEach(function(i){if(i.id===v)ic=i})});if(ic.status===ist){ic.status=null}else{if(!dropDefects(o,v))break;ic.status=ist}buzz();save();V.keepScroll=window.scrollY;render();break;
+case'annot':V.annId=v;V.annTool=V.annTool||'circle';AN=null;go('annot');break;
+case'anntool':V.annTool=v;Array.prototype.forEach.call(document.querySelectorAll('[data-a=anntool]'),function(x){x.className=x.getAttribute('data-v')===v?'on':''});break;
+case'annundo':if(AN){AN.strokes.pop();annDraw()}break;
+case'annsave':annSave();break;
+case'voice':voiceStart();break;
+case'vlisten':if(REC){stopListen();break}V.voice.add=false;voiceListen();break;
+case'vsave':voiceSave(false);break;
+case'vphoto':voiceSave(true);break;
+case'dictate':if(REC){stopListen();break}var dta=document.getElementById('f-note'),base=(V.draft.note||'').replace(/\s+$/,'');listen({onText:function(t){if(dta)dta.value=(base?base+' ':'')+t},onEnd:function(fin){var t=fin||'';if(!t)return;V.draft.note=(base?base+(/[.,]$/.test(base)?' ':', '):'')+t;V.draft.manual=true;if(dta)dta.value=V.draft.note}});break;
+case'aiprov':V.aiProv=v;var kv=document.getElementById('f-key').value,kn=document.getElementById('f-keyname').value;V.keepScroll=window.scrollY;render();document.getElementById('f-key').value=kv;document.getElementById('f-keyname').value=kn;break;
+case'aiadd':var kk=document.getElementById('f-key').value.trim().replace(/\s/g,''),knm=document.getElementById('f-keyname').value.trim();if(kk.length<20){toast('Wklej cały klucz API');break}var A_=aiS();if(A_.keys.some(function(x){return x.key===kk})){toast('Ten klucz już jest na liście');break}var pv=V.aiProv||'gemini',gp=guessProv(kk);if(gp&&gp!==pv){pv=gp;toast('To klucz '+(gp==='gemini'?'Gemini':'Claude')+' – ustawiono dostawcę')}var NK={id:uid(),key:kk,name:knm,prov:pv,st:null};A_.keys.push(NK);save();V.keepScroll=window.scrollY;aiTest(NK).then(function(ok){toast(ok?'Klucz działa':'Klucz nie działa: '+NK.err)});break;
+case'aitest':var TK=aiS().keys.filter(function(x){return x.id===v})[0];if(TK){V.keepScroll=window.scrollY;aiTest(TK).then(function(ok){toast(ok?'Klucz działa':'Klucz nie działa: '+TK.err)})}break;
+case'aitestall':V.keepScroll=window.scrollY;aiS().keys.reduce(function(pr,K){return pr.then(function(){return aiTest(K)})},Promise.resolve()).then(function(){var n=aiS().keys.filter(function(x){return x.st==='ok'}).length;toast('Działa '+n+' z '+aiS().keys.length)});break;
+case'aiup':var AK=aiS().keys,ui_=AK.map(function(x){return x.id}).indexOf(v);if(ui_>0){var t_=AK[ui_-1];AK[ui_-1]=AK[ui_];AK[ui_]=t_;save();V.keepScroll=window.scrollY;render()}break;
+case'aidel':if(confirmBox('Usunąć ten klucz z aplikacji? (Nie usuwa go z konta u dostawcy.)')){aiS().keys=aiS().keys.filter(function(x){return x.id!==v});save();V.keepScroll=window.scrollY;render()}break;
+case'aicancel':if(AIRUN)AIRUN.ac.abort();break;
+case'aidefect':aiDefect();break;
+case'aiplan':aiPlan();break;
+case'rst':V.aiResp.items[+v].st=b.getAttribute('data-s');V.keepScroll=window.scrollY;render();break;
+case'rapply':aiRespApply();break;
+case'planpick':V.planId=v;V.zoom=1;render();break;
+case'pinplan':V.planId=v;V.zoom=1;render();break;
+case'zoom':var pb=document.querySelector('.planbox'),rx=pb?(pb.scrollLeft+pb.clientWidth/2)/pb.scrollWidth:.5,ry=pb?(pb.scrollTop+pb.clientHeight/2)/pb.scrollHeight:.5;V.zoom=v==='0'?1:Math.max(1,Math.min(4,(V.zoom||1)*(v==='1'?1.5:1/1.5)));V.keepScroll=window.scrollY;render();pb=document.querySelector('.planbox');if(pb){var im=pb.querySelector('img');var fix=function(){pb.scrollLeft=rx*pb.scrollWidth-pb.clientWidth/2;pb.scrollTop=ry*pb.scrollHeight-pb.clientHeight/2};if(im&&!im.complete)im.addEventListener('load',fix);fix()}break;
+case'pinat':var rc=b.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width,py=(e.clientY-rc.top)/rc.height;if(px<0||px>1||py<0||py>1)break;var cp=curPlan(o);V.draft.pin={planId:cp.id,x:px,y:py};var nw=b.querySelector('.pin.new');if(!nw){nw=document.createElement('span');nw.className='pin new';nw.textContent='●';b.appendChild(nw)}nw.style.left=(px*100)+'%';nw.style.top=(py*100)+'%';buzz();break;
+case'pinclear':V.draft.pin=null;V.keepScroll=window.scrollY;render();break;
+case'pinopen':var cp2=V.draft.pin&&plans(o).filter(function(x){return x.id===V.draft.pin.planId})[0];if(cp2)V.planId=cp2.id;V.zoom=1;V.keepScroll=0;go('pinpick');break;
+case'pdfpage':if(V.pdfDoc)pdfToPlan(V.pdfDoc,+v).catch(function(){toast('Nie udało się zapisać strony')});break;
+case'planren':var rp=curPlan(o),rn=window.prompt('Nazwa rzutu (np. Parter, Piętro)',rp.name);if(rn&&rn.trim()){rp.name=rn.trim();save();render()}break;
+case'plandel':var dp=curPlan(o);if(confirmBox('Usunąć rzut „'+dp.name+'”? Zaznaczenia usterek na nim też znikną, same usterki zostaną.')){phDel(dp.photo);o.plans=plans(o).filter(function(x){return x.id!==dp.id});o.defects.forEach(function(d){if(d.pin&&d.pin.planId===dp.id)d.pin=null});V.planId=null;save();render()}break;
+case'kind':V.draft.kind=V.draft.kind===v?'':v;V.keepScroll=window.scrollY;recompose();render();break;
+case'place':var pp=V.draft.places||(V.draft.places=[]),pi=pp.indexOf(v);if(pi>=0)pp.splice(pi,1);else pp.push(v);V.keepScroll=window.scrollY;recompose();render();break;
+case'unit':V.draft.unit=v;V.keepScroll=window.scrollY;recompose();render();break;
 case'guide':V.guideFrom=V.view;go('guide');break;
-case'go':if(v==='defects'||v==='deadlines'||v==='letters'||v==='rooms')V.from=v;go(v);break;
-case'newod':V.editOd={apt:'',unit:'',dev:'',dateOdbior:iso(today()),type:'mieszkanie'};go('editod');break;
+case'go':if(v==='prep')V.prepFrom=V.view;if(v==='plan'&&V.view!=='plan')V.planFrom=V.view;if(v==='measure'&&V.view!=='measure')V.measFrom=V.view;if(v==='defects'||v==='deadlines'||v==='letters'||v==='rooms')V.from=v;go(v);break;
+case'newod':V.practice=false;V.editOd={apt:'',unit:'',dev:'',dateOdbior:iso(today()),type:'mieszkanie'};go('editod');break;
 case'editod':V.editOd=JSON.parse(JSON.stringify({id:o.id,apt:o.apt,unit:o.unit,dev:o.dev,dateOdbior:o.dateOdbior,type:o.type}));go('editod');break;
 case'saveod':var e_=V.editOd;if(!e_.id){var no={id:uid(),apt:e_.apt.trim(),unit:e_.unit.trim(),dev:e_.dev.trim(),dateOdbior:e_.dateOdbior,type:e_.type,signDate:null,responded:false,responseDate:null,createdAt:Date.now(),defects:[],rooms:SETS[e_.type].map(function(k){return makeRoom(k,null,e_.type==='klucz')})};S.odbiory.unshift(no);S.activeId=no.id;save();go('rooms')}else{var t=od();t.apt=e_.apt.trim();t.unit=e_.unit.trim();t.dev=e_.dev.trim();t.dateOdbior=e_.dateOdbior;save();toast('Zapisano');go('rooms')}break;
-case'delod':if(confirmBox('Usunąć ten odbiór razem ze zdjęciami? Tego nie da się cofnąć.')){o.defects.forEach(function(d){d.photos.forEach(function(p){phDel(p)})});S.odbiory=S.odbiory.filter(function(x){return x.id!==o.id});S.activeId=null;save();go('home')}break;
+case'delod':if(confirmBox('Usunąć ten odbiór razem ze zdjęciami? Tego nie da się cofnąć.')){o.defects.forEach(function(d){d.photos.forEach(function(p){phDel(p)})});(o.plans||[]).forEach(function(P){phDel(P.photo)});S.odbiory=S.odbiory.filter(function(x){return x.id!==o.id});S.activeId=null;save();go('home')}break;
 case'open':S.activeId=v;save();V.from='rooms';go('rooms');break;
 case'room':go('room',{roomId:v});break;
 case'addroom':var nm=document.getElementById('f-newroom').value.trim();if(!nm){toast('Wpisz nazwę pomieszczenia');break}var key=null;for(var k in LIB){if(LIB[k].name&&LIB[k].name.toLowerCase()===nm.toLowerCase())key=k}if(!key&&/sypialn|pok[oó]j/i.test(nm))key='sypialnia';if(!key&&/łazien|lazien|wc|toalet/i.test(nm))key='lazienka';var nr=makeRoom(key||'wlasne',nm,o.type==='klucz');o.rooms.splice(o.rooms.length-1,0,nr);save();go('room',{roomId:nr.id});break;
 case'renroom':var r=findRoom(o,V.roomId),nn=window.prompt('Nowa nazwa pomieszczenia',r.name);if(nn&&nn.trim()){r.name=nn.trim();o.defects.forEach(function(d){if(d.roomId===r.id)d.roomName=r.name});save();render()}break;
 case'delroom':var rr=findRoom(o,V.roomId);if(confirmBox('Usunąć pomieszczenie „'+rr.name+'” razem z jego usterkami?')){o.defects.filter(function(d){return d.roomId===rr.id}).forEach(function(d){d.photos.forEach(function(p){phDel(p)})});o.defects=o.defects.filter(function(d){return d.roomId!==rr.id});o.rooms=o.rooms.filter(function(x){return x.id!==rr.id});save();go('rooms')}break;
 case'additem':var ai=document.getElementById('f-additem').value.trim();if(!ai){toast('Wpisz, co chcesz sprawdzić');break}findRoom(o,V.roomId).items.push({id:uid(),label:ai,hint:'Własny punkt',status:null});save();V.keepScroll=window.scrollY;render();break;
-case'itemok':setItem(o,v,'ok');var rm=o.defects.filter(function(d){return d.itemId===v});rm.forEach(function(d){d.photos.forEach(function(p){phDel(p)})});o.defects=o.defects.filter(function(d){return d.itemId!==v});save();V.keepScroll=window.scrollY;render();break;
+case'itemok':if(!dropDefects(o,v))break;setItem(o,v,'ok');buzz();save();V.keepScroll=window.scrollY;render();break;
 case'itemdef':var room=findRoom(o,V.roomId),item=room.items.filter(function(i){return i.id===v})[0];V.draft=newDraft(o,room.id,item);V.from='room';V.retScroll=window.scrollY;go('defect');break;
 case'freedef':V.draft=newDraft(o,V.roomId,null);V.from='room';go('defect');break;
-case'defect':var d=findDefect(o,v);V.draft={isNew:false,id:d.id,roomId:d.roomId,itemId:d.itemId,label:d.label,note:d.note,photos:d.photos.slice(),status:d.status||'nowa',origPhotos:d.photos.slice()};V.from=V.view==='room'?'room':V.view;if(V.view==='room')V.retScroll=window.scrollY;go('defect');break;
+case'defect':var d=findDefect(o,v);V.draft={isNew:false,id:d.id,pin:d.pin||null,roomId:d.roomId,itemId:d.itemId,label:d.label,note:d.note,photos:d.photos.slice(),status:d.status||'nowa',origPhotos:d.photos.slice()};V.from=V.view==='room'?'room':V.view;if(V.view==='room')V.retScroll=window.scrollY;go('defect');break;
 case'quick':var q=QUICK[+v];V.draft.note=V.draft.note?V.draft.note.replace(/\s+$/,'')+', '+q.toLowerCase():q;var ta=document.getElementById('f-note');ta.value=V.draft.note;ta.focus();break;
 case'dstatus':V.draft.status=v;V.keepScroll=window.scrollY;render();break;
 case'delphoto':V.draft.photos=V.draft.photos.filter(function(p){return p!==v});V.keepScroll=window.scrollY;render();break;
 case'savedef':saveDefect();break;
 case'deldef':if(confirmBox('Usunąć tę usterkę?')){var dd=findDefect(o,V.draft.id);dd.photos.forEach(function(p){phDel(p)});V.draft.photos.forEach(function(p){phDel(p)});o.defects=o.defects.filter(function(x){return x.id!==dd.id});if(dd.itemId)setItem(o,dd.itemId,null);save();go(V.from==='room'?'room':V.from||'defects')}break;
-case'copyprot':copy(defList(o.defects.filter(function(d){return!d.after})));break;
+case'install':if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}break;
+case'copyprot':var mt=measureText(o);copy(defList(o.defects.filter(function(d){return!d.after}))+(mt.length?'\n\nPomiary:\n'+mt.join('\n'):''));break;
 case'printprot':printProtocol(o);break;
 case'sign':var sd=document.getElementById('f-sign').value;if(!sd){toast('Wybierz datę');break}o.signDate=sd;save();render();break;
 case'changesign':var ns=window.prompt('Data podpisania protokołu (RRRR-MM-DD)',o.signDate);if(ns&&parse(ns)){o.signDate=ns;save();render()}else if(ns)toast('Podaj datę w formacie RRRR-MM-DD');break;
@@ -385,38 +939,60 @@ case'deed':V.afterDeed=v==='1';render();break;
 case'copyletter':copy(letter(V.letter,o).body);break;
 case'printletter':var L=letter(V.letter,o);printHtml('<div class="letter">'+esc(L.body)+'</div><p class="foot">Przygotowano w aplikacji BezUsterek. Wzór poglądowy.</p>');break;
 case'export':exportData();break;
-case'install':if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}break;
 case'wipe':if(confirmBox('Usunąć wszystkie odbiory, usterki i zdjęcia z tego urządzenia? Tego nie da się cofnąć.')){S={profile:{name:'',address:'',phone:'',email:''},odbiory:[],activeId:null};phClear();save();go('home');toast('Dane usunięte')}break;
 }});
 function confirmBox(m){return window.confirm(m)}
 
 document.addEventListener('input',function(e){var t=e.target;
 if(t.hasAttribute('data-e')){V.editOd[t.getAttribute('data-e')]=t.value}
-else if(t.hasAttribute('data-d')){V.draft[t.getAttribute('data-d')]=t.value}
-else if(t.hasAttribute('data-p')){S.profile[t.getAttribute('data-p')]=t.value;save()}});
+else if(t.hasAttribute('data-d')){var dk=t.getAttribute('data-d');V.draft[dk]=t.value;if(dk==='note')V.draft.manual=t.value!==compose(V.draft)&&!!t.value;else recompose()}
+else if(t.hasAttribute('data-p')){S.profile[t.getAttribute('data-p')]=t.value;save()}
+else if(t.hasAttribute('data-v')&&V.voice){var vk=t.getAttribute('data-v');if(vk==='txt')V.voice.txt=t.value;else if(V.voice.p)V.voice.p.note=t.value}
+else if(t.hasAttribute('data-r')){if(V.aiResp)V.aiResp.date=t.value}
+else if(t.hasAttribute('data-m')){var mo=od(),mk=t.getAttribute('data-m').split(':');mo.measure=mo.measure||{};var mm=mo.measure[mk[0]]||(mo.measure[mk[0]]={});mm[mk[1]]=t.value;save();var mr=document.getElementById('mr-'+mk[0]);if(mr)mr.innerHTML=mRes(mm);var ms=document.getElementById('msum');if(ms)ms.innerHTML=mSumHtml(mo)}});
 
-document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute('data-a')==='photo'&&t.files&&t.files.length){var files=Array.prototype.slice.call(t.files);toast('Zapisuję zdjęcie…');
+document.addEventListener('change',function(e){var t=e.target;
+if(t.getAttribute('data-a')==='autovoice'){S.voice=t.checked;save();if(V.view!=='walk'){if(S.voice)speak('Podpowiedzi głosowe są włączone.');return}if(S.voice){var L0=walkList(wOd()),c0=L0[V.walk.idx];if(c0){V.walk.spoken=c0.i.id;speak(readText(c0.i))}}else hush();var sb=document.querySelector('[data-a=speak]');if(sb)sb.classList.toggle('on',S.voice);return}
+if(t.hasAttribute('data-vs')&&V.voice){var vp=V.voice.p||(V.voice.p={});vp[t.getAttribute('data-vs')]=t.value||null;if(t.getAttribute('data-vs')==='roomId')vp.itemId=null;V.keepScroll=window.scrollY;render();return}
+if(t.id==='f-vtxt'&&V.voice&&t.value.trim()){V.voice.txt=t.value.trim();V.voice.p=parseVoice(od(),V.voice.txt,V.voice.ctx);V.keepScroll=window.scrollY;render();return}
+if(t.getAttribute('data-a')==='aimode'){aiS().mode=t.value;save();return}
+if(t.getAttribute('data-a')==='airespfile'&&t.files&&t.files.length){aiRespFiles(Array.prototype.slice.call(t.files));t.value='';return}
+if(t.getAttribute('data-a')==='planfile'&&t.files&&t.files[0]){planFromFile(t.files[0]);t.value='';return}
+if(t.getAttribute('data-a')==='pack'){S.prep=S.prep||{};S.prep[t.getAttribute('data-v')]=t.checked;save();V.keepScroll=window.scrollY;render();return}
+if(t.getAttribute('data-a')==='presign'){var po=od();po.presign=po.presign||{};po.presign[t.getAttribute('data-v')]=t.checked;save();return}if(t.getAttribute('data-a')==='photo'&&t.files&&t.files.length){var files=Array.prototype.slice.call(t.files);toast('Zapisuję zdjęcie…');
 Promise.all(files.map(function(f){return compress(f).then(function(b){var id='p'+uid();return phSet(id,b).then(function(){return id})})})).then(function(ids){V.draft.photos=V.draft.photos.concat(ids);V.keepScroll=window.scrollY;render();askPersist()}).catch(function(){toast('Nie udało się dodać zdjęcia')})}
 if(t.getAttribute('data-a')==='import'&&t.files&&t.files[0])importData(t.files[0])});
 
-function saveDefect(){var o=od(),d=V.draft,r=findRoom(o,d.roomId);if(!d.note.trim()&&!d.photos.length){toast('Dodaj opis albo zdjęcie usterki');return}
+function saveDefectQuiet(){return saveDefect(true)}
+function saveDefect(quiet){var o=od(),d=V.draft,r=findRoom(o,d.roomId);if(!d.note.trim()&&!d.photos.length){toast('Dodaj opis albo zdjęcie usterki');return}
 d.origPhotos.forEach(function(p){if(d.photos.indexOf(p)<0)phDel(p)});
-var rec={id:d.id,roomId:d.roomId,roomName:r?r.name:'',itemId:d.itemId,label:d.label,note:d.note.trim()||'Usterka (opis na zdjęciu)',photos:d.photos,status:d.status||'nowa',created:Date.now(),after:!!o.signDate};
+var rec={id:d.id,pin:d.pin||null,roomId:d.roomId,roomName:r?r.name:'',itemId:d.itemId,label:d.label,note:d.note.trim()||'Usterka (opis na zdjęciu)',photos:d.photos,status:d.status||'nowa',created:Date.now(),after:!!o.signDate};
 var ex=findDefect(o,d.id);if(ex){rec.created=ex.created;rec.after=ex.after;for(var k in rec)ex[k]=rec[k]}else o.defects.push(rec);
-if(d.itemId)setItem(o,d.itemId,'defect');save();toast('Usterka zapisana');V.keepScroll=V.from==='room'?V.retScroll||0:0;go(V.from==='room'?'room':V.from||'defects')}
+if(d.itemId)setItem(o,d.itemId,'defect');save();buzz();if(quiet)return true;toast('Usterka zapisana');V.keepScroll=V.from==='room'?V.retScroll||0:0;if(V.from==='walk')V.walk.idx++;go(V.from==='room'?'room':V.from||'defects')}
+function dropDefects(o,itemId){var rm=o.defects.filter(function(d){return d.itemId===itemId});if(rm.length&&!confirmBox('Ten punkt ma zapisaną usterkę. Usunąć ją razem ze zdjęciami?'))return false;rm.forEach(function(d){d.photos.forEach(function(p){phDel(p)})});o.defects=o.defects.filter(function(d){return d.itemId!==itemId});return true}
+function walkSet(val){var o=wOd(),L=walkList(o),cur=L[V.walk.idx];if(!cur)return;var i=cur.i;
+if(val==='defect'){if(V.practice){i.status='defect';buzz();toast('Na odbiorze zrobisz tu zdjęcie i opis usterki');V.walk.idx++;go('walk');return}
+V.draft=newDraft(o,cur.r.id,i);V.from='walk';go('defect');if(!V.draft.photos.length){var inp=document.querySelector('input[data-a=photo]');if(inp)try{inp.click()}catch(x){}}return}
+if(!V.practice&&!dropDefects(o,i.id))return;i.status=(i.status===val&&val!=='ok')?null:val;buzz();if(!V.practice)save();if(i.status)V.walk.idx++;go('walk')}
 
 function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Skopiowano')},function(){fallbackCopy(t)})}else fallbackCopy(t)}
 function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Skopiowano')}catch(x){toast('Nie udało się skopiować')}ta.remove()}
-function printHtml(h){var p=document.getElementById('print');p.innerHTML=h;var imgs=p.querySelectorAll('img[data-ph]');Promise.all(Array.prototype.map.call(imgs,function(im){return photoUrl(im.getAttribute('data-ph')).then(function(u){return new Promise(function(res){if(!u)return res();im.onload=im.onerror=res;im.src=u})})})).then(function(){setTimeout(function(){window.print()},100)})}
-function printProtocol(o){var rows=o.defects.filter(function(d){return!d.after}).map(function(d,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(d.roomName)+(d.label?'<br><small>'+esc(d.label)+'</small>':'')+'</td><td>'+esc(d.note)+(d.photos.length?'<div class="pimgs">'+d.photos.map(function(p){return'<img data-ph="'+p+'" alt="">'}).join('')+'</div>':'')+'</td></tr>'}).join('');
-printHtml('<h1>Wykaz wad i usterek – odbiór lokalu</h1><p>'+esc(o.apt)+(o.unit?', lokal '+esc(o.unit):'')+'<br>Deweloper: '+esc(o.dev||'—').replace(/\n/g,', ')+'<br>Data odbioru: '+fmt(o.dateOdbior)+'<br>Nabywca: '+esc(S.profile.name||'—')+'</p><table><thead><tr><th style="width:24pt">Lp.</th><th style="width:110pt">Pomieszczenie</th><th>Opis wady</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">Brak wad</td></tr>')+'</tbody></table><p style="margin-top:24pt">Podpis nabywcy: ...............................&nbsp;&nbsp;&nbsp;&nbsp; Podpis przedstawiciela dewelopera: ...............................</p><p class="foot">Załącznik do protokołu odbioru. Przygotowano w aplikacji BezUsterek.</p>')}
+function printHtml(h){var p=document.getElementById('print');p.innerHTML=h;var imgs=p.querySelectorAll('img[data-ph]');var other=Array.prototype.filter.call(p.querySelectorAll('img'),function(im){return!im.hasAttribute('data-ph')&&!im.complete}).map(function(im){return new Promise(function(res){im.onload=im.onerror=res})});Promise.all(other.concat(Array.prototype.map.call(imgs,function(im){return photoUrl(im.getAttribute('data-ph')).then(function(u){return new Promise(function(res){if(!u)return res();im.onload=im.onerror=res;im.src=u})})}))).then(function(){setTimeout(function(){window.print()},100)})}
+function printProtocol(o){var prot=o.defects.filter(function(d){return!d.after});var rows=prot.map(function(d,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(d.roomName)+(d.label?'<br><small>'+esc(d.label)+'</small>':'')+'</td><td>'+esc(d.note)+(d.photos.length?'<div class="pimgs">'+d.photos.map(function(p){return'<img data-ph="'+p+'" alt="">'}).join('')+'</div>':'')+'</td></tr>'}).join('');
+var withPins=plans(o).filter(function(P){return prot.some(function(d){return d.pin&&d.pin.planId===P.id})});var mt=measureText(o);toast('Przygotowuję wykaz…');
+Promise.all(withPins.map(function(P){return planComposite({defects:prot},P)})).then(function(urlsP){var extra='',mx='';
+if(mt.length)mx+='<h2>Pomiary pomieszczeń</h2><table><tbody>'+mt.map(function(t){return'<tr><td>'+esc(t)+'</td></tr>'}).join('')+'</tbody></table>';
+withPins.forEach(function(P,k){if(urlsP[k])extra+='<div class="pg"><h2>Rzut z zaznaczonymi usterkami'+(withPins.length>1?': '+esc(P.name):'')+'</h2><p>Numery na rzucie odpowiadają numerom w wykazie.</p><img class="planimg" src="'+urlsP[k]+'" alt=""></div>'});
+printHtml('<h1>Wykaz wad i usterek – odbiór lokalu</h1><p>'+esc(o.apt)+(o.unit?', lokal '+esc(o.unit):'')+'<br>Deweloper: '+esc(o.dev||'—').replace(/\n/g,', ')+'<br>Data odbioru: '+fmt(o.dateOdbior)+'<br>Nabywca: '+esc(S.profile.name||'—')+'</p><table><thead><tr><th style="width:24pt">Lp.</th><th style="width:110pt">Pomieszczenie</th><th>Opis wady</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">Brak wad</td></tr>')+'</tbody></table>'+mx+'<p style="margin-top:24pt">Podpis nabywcy: ...............................&nbsp;&nbsp;&nbsp;&nbsp; Podpis przedstawiciela dewelopera: ...............................</p><p class="foot">Załącznik do protokołu odbioru. Przygotowano w aplikacji BezUsterek.</p>'+extra)})}
 function blobToData(b){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(b)})}
-function exportData(){var ids=[];S.odbiory.forEach(function(o){o.defects.forEach(function(d){ids=ids.concat(d.photos)})});toast('Przygotowuję kopię…');
-Promise.all(ids.map(function(id){return phGet(id).then(function(b){return b?blobToData(b).then(function(u){return[id,u]}):null})})).then(function(pairs){var photos={};pairs.forEach(function(p){if(p)photos[p[0]]=p[1]});download(new Blob([JSON.stringify({app:'bezusterek',v:1,date:new Date().toISOString(),state:S,photos:photos})],{type:'application/json'}),'bezusterek-kopia-'+iso(new Date())+'.json')})}
+function exportData(){var ids=[];S.odbiory.forEach(function(o){o.defects.forEach(function(d){ids=ids.concat(d.photos)});(o.plans||[]).forEach(function(P){ids.push(P.photo)})});toast('Przygotowuję kopię…');
+Promise.all(ids.map(function(id){return phGet(id).then(function(b){return b?blobToData(b).then(function(u){return[id,u]}):null})})).then(function(pairs){var photos={};pairs.forEach(function(p){if(p)photos[p[0]]=p[1]});var S2=JSON.parse(JSON.stringify(S));if(S2.ai)S2.ai.keys=[];download(new Blob([JSON.stringify({app:'bezusterek',v:1,date:new Date().toISOString(),state:S2,photos:photos})],{type:'application/json'}),'bezusterek-kopia-'+iso(new Date())+'.json')})}
 function importData(file){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.app!=='bezusterek'||!d.state)throw 0;if(!confirmBox('Wczytać kopię? Obecne dane na tym urządzeniu zostaną zastąpione.'))return;
-phClear().then(function(){var ps=Object.keys(d.photos||{}).map(function(id){return fetch(d.photos[id]).then(function(x){return x.blob()}).then(function(b){return phSet(id,b)})});return Promise.all(ps)}).then(function(){S=d.state;urls={};save();go('home');toast('Kopia wczytana')})}catch(x){toast('To nie jest plik kopii BezUsterek')}};r.readAsText(file)}
+phClear().then(function(){var ps=Object.keys(d.photos||{}).map(function(id){return fetch(d.photos[id]).then(function(x){return x.blob()}).then(function(b){return phSet(id,b)})});return Promise.all(ps)}).then(function(){var keep=S.ai;S=d.state;if(keep){S.ai=S.ai||{};S.ai.keys=keep.keys;S.ai.consent=keep.consent}urls={};save();go('home');toast('Kopia wczytana')})}catch(x){toast('To nie jest plik kopii BezUsterek')}};r.readAsText(file)}
 var persistAsked=false;function askPersist(){if(persistAsked)return;persistAsked=true;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}
 
+var tx0=null;document.addEventListener('touchstart',function(e){if(V.view!=='walk'||!e.target.closest('#walk'))return;var t=e.changedTouches[0];tx0=[t.clientX,t.clientY]},{passive:true});
+document.addEventListener('touchend',function(e){if(!tx0||V.view!=='walk')return;var t=e.changedTouches[0],dx=t.clientX-tx0[0],dy=t.clientY-tx0[1];tx0=null;if(Math.abs(dx)>70&&Math.abs(dy)<50){if(dx<0){V.walk.idx++;go('walk')}else if(V.walk.idx>0){V.walk.idx--;go('walk')}}},{passive:true});
 var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e});
 window.addEventListener('popstate',function(){});
 
