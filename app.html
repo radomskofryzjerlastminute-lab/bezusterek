@@ -129,7 +129,33 @@ label.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--tea
 .aibusy>div{background:#fff;border-radius:16px;padding:20px;max-width:320px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 .aibusy p{font-size:13px;color:var(--muted)}
 .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--teal-l);border-top-color:var(--teal);animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.keyrow{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.kwbtn{width:100%;background:var(--teal-l);border-color:#BFDCD8;color:var(--teal-d)}
+.prov{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.provhead{display:flex;align-items:center;gap:8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--teal-l);color:var(--teal-d)}
+.pill.low{background:var(--org-l);color:var(--org-d)}
+.keylink{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none;color:var(--teal-d)}
+.keylist{display:grid;gap:6px}.keylist:empty{display:none}.keylist.busy{opacity:.5}
+.keyitem{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 8px;background:#F6F7F5}
+.keyitem .n{font-weight:800;color:var(--muted);text-align:center}
+.keyitem .k{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.keyitem .acts{display:flex;gap:2px}
+.keyitem .acts button{border:0;background:transparent;cursor:pointer;padding:8px 6px;border-radius:8px;color:var(--muted);font-size:14px;min-width:32px}
+.keyitem .acts button:active{background:var(--line)}
+.kst{font-family:system-ui,sans-serif;font-size:12px;font-weight:700}.kst.ok{color:var(--teal)}.kst.invalid,.kst.limit{color:var(--org-d)}
+.ksteps{font-size:12px;color:var(--muted)}
+.keyrow{display:flex;gap:6px}.keyrow .in{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-width:0}.keyrow .btn{min-width:48px}
+.status-ok{color:var(--teal-d);font-weight:700}.status-err{color:var(--org-d);font-weight:700}
+.spin.sm{width:14px;height:14px;border-width:2px;display:inline-block;vertical-align:middle}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:55}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0;font-size:19px}
+.kw{padding-left:22px;margin:0 0 12px}.kw li{margin:0 0 14px;line-height:1.45;font-size:15px}
+.kw .kwa{display:flex;width:100%;text-decoration:none;margin-top:8px}
+.mock{margin-top:8px;padding:10px;border-radius:12px;background:#fff;border:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+.mbtn{background:#1A73E8;color:#fff;border-radius:18px;padding:6px 14px;font-weight:700;font-size:13px}
+.mkey{font-family:ui-monospace,monospace;font-size:13px;background:#F6F7F5;border:1px solid var(--line);border-radius:8px;padding:5px 8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcopy{font-size:18px}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .btn.aib{border-color:#7C3AED;color:#5B21B6;background:#F5F3FF}
 .aibox{background:#F5F3FF;color:#4C1D95;border-radius:10px;padding:9px 12px;font-size:13px}
@@ -137,6 +163,12 @@ label.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--tea
 .btn.mic.big2{min-height:64px;font-size:16px;border-radius:14px;background:var(--teal-l)}
 .btn.mic.rec{background:#DC2626;border-color:#DC2626;color:#fff;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}
+.aihero{background:var(--teal-l);border-color:#BFDCD8}
+.aistat{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.aistat .link{margin-left:auto}
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aiact{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:var(--ink);min-height:112px}
+.aiact .ic{font-size:26px;line-height:1;margin-bottom:4px}.aiact b{font-size:15px}.aiact small{font-size:12px;color:var(--muted)}
+.aiact:active{transform:scale(.98)}.aiact.disabled{opacity:.5;pointer-events:none}
 .cta2{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;width:100%}
 .cta2 b{font-size:17px}.cta2 span{font-size:13px;opacity:.9}
 @media print{
@@ -461,8 +493,9 @@ function mSumHtml(o){var s=mSum(o);if(!s)return'<span class="muted">Podsumowanie
 function mField(r,k,lab,val,unit){return'<label class="mf"><span>'+lab+'</span><span class="row" style="gap:4px"><input class="in" inputmode="decimal" data-m="'+r.id+':'+k+'" value="'+esc(val||'')+'"><i>'+unit+'</i></span></label>'}
 function vMeasure(){var o=od();o.measure=o.measure||{};var h=header('Pomiary',o.apt,true)+'<main>';
 h+='<p class="muted" style="font-size:14px">Porównaj wymiary z rzutem z umowy. Mierz przy podłodze, od ściany do ściany, w kilku miejscach. Powierzchnię pomieszczenia znajdziesz zwykle na rzucie. Gdy pokój nie jest prostokątem, wpisz od razu zmierzoną powierzchnię.</p>';
-if(aiOn()&&plans(o).length)h+='<button class="btn aib" data-a="aiplan">✨ Odczytaj powierzchnie z rzutu (AI)</button>';
-else if(aiOn())h+='<p class="muted">Wgraj rzut, a AI odczyta z niego powierzchnie pomieszczeń. <button class="link" data-a="go" data-v="plan">Wgraj rzut →</button></p>';
+if(aiOn()&&plans(o).length)h+='<button class="btn aib" data-a="aiplan">✨ Metraż z rzutu (AI)</button>';
+else if(aiOn())h+='<p class="muted">📐 Wgraj rzut, a AI odczyta z niego metraż. <button class="link" data-a="go" data-v="plan">Wgraj rzut →</button></p>';
+else h+='<p class="muted" style="font-size:13px">📐 Metraż z rzutu przez AI: '+kwLink()+'</p>';
 if(V.aiPlan){var AP=V.aiPlan;h+='<div class="aibox"><b>AI wpisało '+AP.n+' '+pl(AP.n,'powierzchnię','powierzchnie','powierzchni')+' z rzutu.</b>'+(AP.skip?' Pominięto '+AP.skip+' już wpisane.':'')+(AP.total?' Suma na rzucie: '+nf(AP.total)+' m².':'')+(AP.un.length?'<br>Na rzucie bez dopasowania: '+AP.un.map(function(u){return esc(u.label)+(u.area?' ('+nf(+u.area)+' m²)':'')}).join(', ')+'. Dodaj te pomieszczenia na ekranie odbioru, jeśli ich brakuje.':'')+(AP.note?'<br>'+esc(AP.note):'')+'<br>Sprawdź liczby z rzutem.</div>';V.aiPlan=null}
 h+='<div class="card" style="background:var(--teal-l);border-color:#BFDCD8"><h3>Całe mieszkanie</h3><p id="msum" style="font-size:14px">'+mSumHtml(o)+'</p></div>';
 mRooms(o).forEach(function(r){var m=o.measure[r.id]||{};h+='<div class="card"><h3>'+esc(r.name)+'</h3><div class="mgrid"><span class="mh">Z rzutu</span>'+mField(r,'pa','Powierzchnia',m.pa,'m²')+mField(r,'ph','Wysokość',m.ph,'m')+'<span class="mh">Twój pomiar</span>'+mField(r,'a','Długość',m.a,'m')+mField(r,'b','Szerokość',m.b,'m')+mField(r,'ma','albo powierzchnia',m.ma,'m²')+mField(r,'h','Wysokość',m.h,'m')+mField(r,'d1','Przekątna 1',m.d1,'m')+mField(r,'d2','Przekątna 2',m.d2,'m')+'</div><p class="mres" id="mr-'+r.id+'">'+mRes(m)+'</p></div>'});
@@ -472,114 +505,173 @@ function measureText(o){var M=o.measure||{},L=[];mRooms(o).forEach(function(r){v
 var s=mSum(o);if(s)L.push('Razem: zmierzono '+nf(s.sm)+' m², w rzucie '+nf(s.sp)+' m², różnica '+sg(s.d)+' m² ('+sg(s.pct,1)+'%)');return L}
 
 
-/* ---------- asystent AI (Claude, klucze użytkownika) ---------- */
-var AI_URL='https://api.anthropic.com/v1/messages',AI_VER='2026-10-21',GEM_URL='https://generativelanguage.googleapis.com/v1beta/models/';
-var AI_MODELS={claude:{fast:['claude-haiku-5-5','claude-sonnet-5-5','claude-haiku-4-5-20251001'],good:['claude-sonnet-5-5','claude-sonnet-5','claude-haiku-5-5']},
-gemini:{fast:['gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite','gemini-2.5-flash-lite'],good:['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash','gemini-3.1-flash-lite']}};
-var PROV={gemini:'Gemini (Google) – darmowy plan',claude:'Claude (Anthropic) – płatny'};
-var AI_MODE={auto:'Automatycznie (zalecane): szybszy model do zdjęć, dokładniejszy do rzutu i pism',fast:'Zawsze szybszy i tańszy model',good:'Zawsze dokładniejszy model'};
-function guessProv(k){return/^sk-ant-/.test(k)?'claude':/^AIza/.test(k)?'gemini':null}
-function aiS(){return S.ai||(S.ai={keys:[],mode:'auto',consent:false})}
-function aiOn(){return aiS().keys.length>0}
-function maskKey(k){k=String(k||'');return k.length>14?k.slice(0,7)+'…'+k.slice(-4):'•••'}
-var AIERR={auth:'Klucz nieprawidłowy, wyłączony albo wygasł',cors:'Organizacja tego klucza blokuje dostęp z przeglądarki',billing:'Brak środków na koncie API – doładuj konto',perm:'Klucz nie ma uprawnień do tego modelu',rate:'Przekroczony limit zapytań – spróbuj za chwilę',busy:'Serwer AI jest przeciążony',net:'Brak połączenia z serwerem AI',model:'Model niedostępny',req:'Nieprawidłowe zapytanie',other:'Nieznany błąd'};
-function gemClassify(status,body){var e=body&&body.error||{},m=e.message||'',s=e.status||'';
-if(/API key|API_KEY/i.test(m)&&(status===400||status===401||status===403))return'auth';if(status===401)return'auth';if(status===403)return/billing/i.test(m)?'billing':'perm';if(status===404)return'model';if(status===429)return'rate';if(status>=500)return'busy';if(status===400&&/location|region|not supported/i.test(m))return'perm';if(status===400||status===413)return'req';return'other'}
-function aiClassify(status,body){var t=body&&body.error&&body.error.type||'',m=body&&body.error&&body.error.message||'';
-if(status===401&&/^CORS/i.test(m))return'cors';if(status===401||t==='authentication_error')return'auth';if(status===402||t==='billing_error'||/credit balance/i.test(m))return'billing';
-if(status===403||t==='permission_error')return'perm';if(status===404||t==='not_found_error')return'model';if(status===429)return'rate';if(status===529||status===500||status===504||status===503)return'busy';if(status===400||status===413)return'req';return'other'}
-function aiFetch(key,model,body,signal){var b=JSON.parse(JSON.stringify(body));b.model=model;
-return fetch(AI_URL,{method:'POST',signal:signal,headers:{'x-api-key':key,'anthropic-version':AI_VER,'content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}if(r.ok&&j)return{ok:true,data:j};return{ok:false,kind:aiClassify(r.status,j),status:r.status,msg:j&&j.error&&j.error.message||''}})},function(e){if(e&&e.name==='AbortError')throw e;return{ok:false,kind:'net',msg:String(e&&e.message||e)}})}
-function gemFetch(key,model,body,signal){var parts=[],mc=body.messages[0].content;if(typeof mc!=='string')mc.forEach(function(c){if(typeof c==='string')parts.push({text:c});else if(c.type==='text')parts.push({text:c.text});else if(c.type==='image')parts.push({inline_data:{mime_type:c.source.media_type,data:c.source.data}})});if(typeof body.messages[0].content==='string')parts=[{text:body.messages[0].content}];
-var g={contents:[{role:'user',parts:parts}],generationConfig:{maxOutputTokens:Math.max(2048,(body.max_tokens||1000)*4)}};if(body.system){g.systemInstruction={parts:[{text:body.system}]};g.generationConfig.responseMimeType='application/json'}
-return fetch(GEM_URL+model+':generateContent',{method:'POST',signal:signal,headers:{'x-goog-api-key':key,'content-type':'application/json'},body:JSON.stringify(g)}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}
-if(r.ok&&j){var c=j.candidates&&j.candidates[0],tx=c&&c.content&&c.content.parts?c.content.parts.filter(function(p){return p.text&&!p.thought}).map(function(p){return p.text}).join(''):'';if(!tx)return{ok:false,kind:'req',msg:'Pusta odpowiedź'+(c&&c.finishReason?' ('+c.finishReason+')':'')};return{ok:true,data:{content:[{type:'text',text:tx}]}}}
-return{ok:false,kind:gemClassify(r.status,j),status:r.status,msg:j&&j.error&&j.error.message||''}})},function(e){if(e&&e.name==='AbortError')throw e;return{ok:false,kind:'net',msg:String(e&&e.message||e)}})}
-function aiTryKey(K,tier,body,signal){var models=AI_MODELS[K.prov||'claude'][tier],i=0,last=null;function next(){var m=models[i++];return(K.prov==='gemini'?gemFetch:aiFetch)(K.key,m,body,signal).then(function(r){r.model=m;if(!r.ok&&(r.kind==='model'||(K.prov==='gemini'&&r.kind==='rate'))&&i<models.length){last=r;return next()}if(!r.ok&&r.kind==='model'&&last)return last;return r})}return next()}
-/* wywołanie z przełączaniem kluczy: klucze działające najpierw, niedziałające na końcu */
-function aiCall(body,kind,signal){var A=aiS();if(!A.keys.length)return Promise.reject(new Error('Brak klucza API. Dodaj go w ustawieniach.'));
-var tier=A.mode==='auto'?(kind==='doc'?'good':'fast'):A.mode;var order=A.keys.slice().sort(function(a,b){return(a.st==='bad'?1:0)-(b.st==='bad'?1:0)});var fails=[],k=0;
-function next(){if(k>=order.length){var e=new Error(fails.map(function(f){return f}).join('\n'));e.fails=fails;throw e}var K=order[k++];
-return aiTryKey(K,tier,body,signal).then(function(r){if(r.ok){var sw=K.st==='bad'||fails.length;K.st='ok';K.err='';K.at=Date.now();save();if(fails.length)toast('Klucz „'+(K.name||maskKey(K.key))+'” zadziałał po przełączeniu');return r.data}
-K.err=AIERR[r.kind]||AIERR.other;if(r.kind!=='req'&&r.kind!=='net')K.st='bad';K.at=Date.now();save();fails.push((K.name||maskKey(K.key))+': '+K.err);
-if(r.kind==='req'){var e=new Error('AI odrzuciło zapytanie: '+(r.msg||'')+'. Spróbuj z innym zdjęciem.');throw e}return next()})}
-return next()}
-function aiText(d){return(d&&d.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('')}
-function aiJSON(d){var t=aiText(d),a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI nie zwróciło odpowiedzi w oczekiwanym formacie.');return JSON.parse(t.slice(a,b+1))}
+
+/* ---------- asystent AI: jak w Talerzyku (wiele kluczy Gemini i Claude, automatyczne przełączanie) ---------- */
+var PROV={gemini:'Gemini',claude:'Claude'};
+var AID={geminiModel:'gemini-flash-lite-latest',geminiAlt:null,claudeModel:'claude-haiku-5-5',claudeAlt:null};
+var GEM_KEY_URL='https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Faistudio.google.com%2Fapp%2Fapikey',CLA_KEY_URL='https://platform.claude.com/settings/keys';
+function aiS(){var a=S.ai||(S.ai={});
+if(!a.keys||Array.isArray(a.keys)){var old=Array.isArray(a.keys)?a.keys:[];a.keys={gemini:[],claude:[]};old.forEach(function(k){a.keys[k.prov==='claude'?'claude':'gemini'].push({id:k.id||uid(),key:k.key,label:k.name||''})})}
+a.keys.gemini=a.keys.gemini||[];a.keys.claude=a.keys.claude||[];for(var k in AID)if(!(k in a))a[k]=AID[k];a.log=a.log||[];a.modelUntil=a.modelUntil||{};a.think2=a.think2||{};a.picked=a.picked||{};return a}
+function aiOn(){var a=aiS();return a.keys.gemini.length+a.keys.claude.length>0}
+function findKey(prov,id){return aiS().keys[prov].filter(function(x){return x.id===id})[0]}
+function markKey(prov,id,patch){var k=findKey(prov,id);if(k)Object.assign(k,patch);save()}
+function keyName(k,i){return k.label?'„'+k.label+'”':'klucz '+(i+1)}
+function maskKey(k){k=String(k||'');return k.length>12?k.slice(0,6)+'…'+k.slice(-4):'••••'}
+function isUsable(k){return k.state!=='invalid'&&!(k.until&&k.until>Date.now())}
+function p2(n){return(n<10?'0':'')+n}
+function hhmm(ms){var d=new Date(ms);return(d.toDateString()===new Date().toDateString()?'':'jutro ')+p2(d.getHours())+':'+p2(d.getMinutes())}
+/* dzienny limit Gemini odnawia się o północy czasu pacyficznego */
+function msToPacificMidnight(){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});return(86400-(o.hour*3600+o.minute*60+o.second))*1000+60000}catch(x){return 6*3600*1000}}
+function ApiErr(msg,kind,retryMs){var e=new Error(msg);e.kind=kind;e.retryMs=retryMs||0;return e}
+async function classify(resp,who){var msg='',j=null;try{j=await resp.json();msg=(j.error&&(j.error.message||j.error.type))||''}catch(x){}var st=resp.status;
+if(st===429||(j&&j.error&&j.error.status==='RESOURCE_EXHAUSTED')){var retry=0,ra=+resp.headers.get('retry-after');if(ra)retry=ra*1000;var ri=j&&j.error&&(j.error.details||[]).filter(function(d){return/RetryInfo/.test(d['@type']||'')})[0];if(ri&&ri.retryDelay)retry=parseFloat(ri.retryDelay)*1000;var daily=/per.?day|PerDay|daily/i.test(JSON.stringify(j||{}));if(daily)retry=who==='Gemini'?msToPacificMidnight():3600*1000;return ApiErr(who+': limit zapytań wyczerpany'+(daily?' (dzienny)':'')+'.','limit',Math.max(retry,30000))}
+if(st===401&&/^CORS/i.test(msg))return ApiErr(who+': organizacja tego klucza blokuje dostęp z przeglądarki.','invalid');
+if(st===401||st===403||/API key not valid|invalid.*api.?key/i.test(msg))return ApiErr(who+': nieprawidłowy klucz lub brak dostępu.','invalid');
+if(/credit|balance|billing/i.test(msg))return ApiErr(who+': brak środków na koncie API.','credit',3600*1000);
+if(st===404)return ApiErr(who+': nie znaleziono modelu. '+msg,'model');
+if(st===529||st===503||st===500)return ApiErr(who+': serwer przeciążony.','overload');
+return ApiErr(who+': błąd '+st+'. '+msg,'other')}
+function thinkOptions(model){var m=model.match(/gemini-(\d+(?:\.\d+)?)/),ver=m?parseFloat(m[1]):0;if(ver>=3)return[{thinkingLevel:'minimal'},{thinkingLevel:'low'},null];if(ver>=2)return/pro/.test(model)?[{thinkingBudget:128},null]:[{thinkingBudget:0},null];return[{thinkingLevel:'minimal'},{thinkingBudget:0},null]}
+async function callProvider(prov,key,model,o,signal){var imgs=o.imgs||[];
+if(prov==='claude'){var content=imgs.map(function(b){return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b}}});content.push({type:'text',text:o.prompt});
+var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:signal,headers:{'content-type':'application/json','x-api-key':key.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:model,max_tokens:o.maxTok||2000,system:o.system||undefined,messages:[{role:'user',content:content}]})});
+if(!resp.ok)throw await classify(resp,'Claude');var j=await resp.json();return(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('')}
+var parts=imgs.map(function(b){return{inline_data:{mime_type:'image/jpeg',data:b}}});parts.push({text:o.prompt});model=model.replace(/^models\//,'');
+function call(think){var g={contents:[{role:'user',parts:parts}],generationConfig:Object.assign({temperature:0.2,responseMimeType:'application/json',maxOutputTokens:Math.max(4096,(o.maxTok||1000)*3)},think?{thinkingConfig:think}:{})};if(o.system)g.systemInstruction={parts:[{text:o.system}]};
+return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:signal,headers:{'content-type':'application/json','x-goog-api-key':key.trim()},body:JSON.stringify(g)})}
+var a=aiS(),remembered=a.think2[model],levels=remembered!==undefined?[remembered]:thinkOptions(model),r;
+for(var li=0;li<levels.length;li++){r=await call(levels[li]);if(r.ok||r.status!==400){if(r.ok&&remembered===undefined){aiS().think2[model]=levels[li];save()}break}var t=await r.clone().text();if(!/thinking/i.test(t))break}
+if(!r.ok)throw await classify(r,'Gemini');var jj=await r.json(),c=jj.candidates&&jj.candidates[0];
+if(!c||!c.content)throw ApiErr('Gemini: pusta odpowiedź'+(jj.promptFeedback&&jj.promptFeedback.blockReason?' (zablokowano: '+jj.promptFeedback.blockReason+')':c&&c.finishReason?' ('+c.finishReason+')':'')+'.','other');
+var out=(c.content.parts||[]).filter(function(p){return!p.thought}).map(function(p){return p.text||''}).join('');if(!out.trim())throw ApiErr('Gemini: pusta odpowiedź'+(c.finishReason?' ('+c.finishReason+')':'')+'.','other');return out}
+async function listModels(prov,key){if(prov==='claude'){var r=await fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});if(!r.ok)throw await classify(r,'Claude');var j=await r.json();return(j.data||[]).map(function(m){return m.id})}
+var r2=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}});if(!r2.ok)throw await classify(r2,'Gemini');var j2=await r2.json();
+return(j2.models||[]).filter(function(m){return(m.supportedGenerationMethods||[]).indexOf('generateContent')>=0&&/gemini/.test(m.name)&&!/(tts|image|audio|live|embedding|transcribe|translate|robotics)/i.test(m.name)}).map(function(m){return m.name.replace(/^models\//,'')})}
+/* automatyczny wybór modelu: Gemini – Flash-Lite (szybki, duży darmowy limit) + zapasowy Flash; Claude – Haiku + Sonnet do dokumentów */
+async function pickModel(prov,key,force){var a=aiS();if(!force&&a.picked[prov])return;try{var ms=await listModels(prov,key),ver=function(id){var m=id.match(/gemini-(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0};
+if(prov==='gemini'){var stable=ms.filter(function(id){return/flash/.test(id)&&!/lite|preview|exp|thinking|8b/.test(id)}),pool=stable.length?stable:ms.filter(function(id){return/flash/.test(id)});var best=pool.sort(function(x,y){return ver(y)-ver(x)||x.length-y.length})[0];
+var lites=ms.filter(function(id){return/flash-lite/.test(id)&&!/preview|exp|latest/.test(id)}).sort(function(x,y){return ver(y)-ver(x)||x.length-y.length});if(lites[0]){a.geminiAlt=best&&best!==lites[0]?best:null;best=lites[0]}else a.geminiAlt=null;if(best)a.geminiModel=best}
+else{var h=ms.filter(function(id){return/haiku/.test(id)})[0],s=ms.filter(function(id){return/sonnet/.test(id)})[0];a.claudeModel=h||s||ms[0]||a.claudeModel;a.claudeAlt=s&&s!==a.claudeModel?s:null}
+a.picked[prov]=true;save()}catch(x){}}
+function aiLog(e){var a=aiS();a.log.unshift(Object.assign({at:Date.now()},e));a.log=a.log.slice(0,15);save()}
+function withTimeout(signal,ms){var c=new AbortController(),to=false,t=setTimeout(function(){to=true;c.abort()},ms);if(signal){if(signal.aborted)c.abort();else signal.addEventListener('abort',function(){c.abort()},{once:true})}return{signal:c.signal,done:function(){clearTimeout(t)},isTimeout:function(){return to}}}
+/* kolejno: klucze Gemini, potem Claude; po limicie – kolejny model, potem kolejny klucz; gdy model długo milczy – inny model */
+async function askAI(o){var notes=[],nextFree=Infinity,lastErr=null,tried=0,limitMs=o.imgs&&o.imgs.length?(o.kind==='doc'?90000:60000):45000;
+var provs=['gemini','claude'];
+for(var pi=0;pi<provs.length;pi++){var prov=provs[pi],list=aiS().keys[prov].slice();
+for(var i=0;i<list.length;i++){var k=list[i];if(!isUsable(k)){if(k.until)nextFree=Math.min(nextFree,k.until);continue}tried++;
+await pickModel(prov,k.key);var a=aiS(),mu=a.modelUntil;
+var chain=prov==='gemini'?(o.kind==='doc'?[a.geminiAlt,a.geminiModel]:[a.geminiModel,a.geminiAlt]):(o.kind==='doc'?[a.claudeAlt,a.claudeModel]:[a.claudeModel]);chain=chain.filter(function(m,j,arr){return m&&arr.indexOf(m)===j});
+var mi=0;while(mi<chain.length&&mu[chain[mi]]>Date.now())mi++;var repicked=false;
+while(mi<chain.length){var model=chain[mi],tw=withTimeout(o.signal,limitMs),ts=performance.now();
+try{var text=await callProvider(prov,k.key,model,o,tw.signal);tw.done();aiLog({prov:prov,model:model,ok:true,ms:performance.now()-ts,img:!!(o.imgs&&o.imgs.length)});
+var kk=findKey(prov,k.id);if(kk){var td=iso(today());kk.used=(kk.usedDay===td?(kk.used||0):0)+1;kk.usedDay=td;kk.state='ok';kk.until=0;kk.note='';kk.lastOk=Date.now();save()}
+if(notes.length||pi>0||i>0)toast('⚡ Użyto: '+PROV[prov]+' '+keyName(k,i));return text}
+catch(e){tw.done();if(e&&e.name==='AbortError'&&!tw.isTimeout())throw e;
+aiLog({prov:prov,model:model,ok:false,ms:performance.now()-ts,img:!!(o.imgs&&o.imgs.length),msg:tw.isTimeout()?'brak odpowiedzi po '+Math.round(limitMs/1000)+' s':String(e&&e.message||e)});
+if(tw.isTimeout()){lastErr=ApiErr(PROV[prov]+': brak odpowiedzi po '+Math.round(limitMs/1000)+' s.','overload');notes.push('timeout');mi++;if(mi<chain.length&&o.onSwitch)o.onSwitch('⚡ inny model…');continue}
+lastErr=e;var kind=e.kind||'other';
+if(kind==='model'&&!repicked){repicked=true;await pickModel(prov,k.key,true);var c4=aiS();chain=(prov==='gemini'?[c4.geminiModel,c4.geminiAlt]:[c4.claudeModel,c4.claudeAlt]).filter(function(m,j,arr){return m&&arr.indexOf(m)===j});mi=0;continue}
+if(kind==='limit'){var until=Date.now()+e.retryMs;aiS().modelUntil[model]=until;save();notes.push(kind);mi++;if(mi<chain.length&&o.onSwitch)o.onSwitch('⚡ inny model…');continue}
+if(kind==='credit'){var u2=Date.now()+e.retryMs;nextFree=Math.min(nextFree,u2);markKey(prov,k.id,{state:kind,until:u2,note:e.message});notes.push(kind);break}
+if(kind==='invalid'){markKey(prov,k.id,{state:'invalid',until:0,note:e.message});notes.push(kind);break}
+mi++;continue}}
+var lims=chain.map(function(m){return aiS().modelUntil[m]||0});if(chain.length&&lims.every(function(u){return u>Date.now()})){var um=Math.min.apply(null,lims);nextFree=Math.min(nextFree,um);markKey(prov,k.id,{state:'limit',until:um,note:lastErr&&lastErr.message})}
+if(o.onSwitch&&i<list.length-1)o.onSwitch('⚡ kolejny klucz…');
+if(lastErr&&lastErr.kind==='overload')break}}
+if(!tried&&nextFree===Infinity)throw new Error('Brak działającego klucza AI – sprawdź w Ustawieniach.');
+var kd=lastErr&&lastErr.kind;var head=kd==='overload'?'AI odpowiada zbyt wolno – spróbuj ponownie albo wpisz ręcznie.':kd==='invalid'?'Klucz AI jest nieprawidłowy – sprawdź go w Ustawieniach (⟳).':kd==='credit'?'Brak środków na koncie Claude API.':kd==='limit'||(!tried)?'Limit kluczy AI wyczerpany.':'Nie udało się połączyć z AI.';
+throw new Error(head+(lastErr&&kd!=='limit'?' ('+lastErr.message+')':'')+(nextFree<Infinity?' Wróci ok. '+hhmm(nextFree)+'.':''))}
+function aiJSON(t){t=String(t||'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI nie zwróciło odpowiedzi w oczekiwanym formacie. Spróbuj ponownie.');return JSON.parse(t.slice(a,b+1))}
 var AI_SYS='Jesteś asystentem w polskiej aplikacji BezUsterek, która pomaga osobom bez doświadczenia odebrać mieszkanie lub dom od dewelopera. Piszesz po polsku, rzeczowo, językiem protokołu odbioru. Nie zgadujesz: gdy czegoś nie widać, mówisz to wprost. Odpowiadasz wyłącznie jednym obiektem JSON, bez komentarzy i bez bloków kodu.';
 function imgB64(blob,max){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(blob);img.onload=function(){var s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.85).split(',')[1])};img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
-function imgBlock(b64){return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}}}
-function aiConsent(){var A=aiS();if(A.consent)return true;if(!confirmBox('Asystent AI wyśle wybrane zdjęcie lub dokument do dostawcy AI ('+A.keys.map(function(K){return K.prov==='gemini'?'Google Gemini':'Anthropic Claude'}).filter(function(v,i,s){return s.indexOf(v)===i}).join(', ')+') przez Twój klucz API. W darmowym planie Gemini Google może wykorzystać przesłane dane do ulepszania swoich usług. Inne dane zostają w telefonie. Kontynuować?'))return false;A.consent=true;save();return true}
 var AIRUN=null;
-function aiBusy(txt){aiDone();var d=document.createElement('div');d.className='aibusy';d.setAttribute('role','status');d.innerHTML='<div><span class="spin"></span><b>'+esc(txt)+'</b><p>Zwykle trwa to kilka–kilkanaście sekund.</p><button class="btn" data-a="aicancel">Anuluj</button></div>';document.body.appendChild(d);var ac=new AbortController();AIRUN={el:d,ac:ac,tm:setTimeout(function(){ac.abort()},90000)};return ac.signal}
-function aiDone(){if(AIRUN){clearTimeout(AIRUN.tm);AIRUN.el.remove();AIRUN=null}}
-function aiFail(e){aiDone();if(e&&e.name==='AbortError'){toast('Przerwano');return}var m=e&&e.fails?'Żaden klucz nie zadziałał:\n'+e.fails.join('\n'):(e&&e.message||'Błąd AI');window.alert(m)}
+function aiBusy(txt){aiDone();var d=document.createElement('div');d.className='aibusy';d.setAttribute('role','status');d.innerHTML='<div><span class="spin"></span><b>'+esc(txt)+'</b><p id="aisub">Zwykle kilka–kilkanaście sekund.</p><button class="btn" data-a="aicancel">Anuluj</button></div>';document.body.appendChild(d);var ac=new AbortController();AIRUN={el:d,ac:ac};return ac.signal}
+function aiSub(t){var e=document.getElementById('aisub');if(e)e.textContent=t}
+function aiDone(){if(AIRUN){AIRUN.el.remove();AIRUN=null}}
+function aiFail(e){aiDone();if(e&&e.name==='AbortError'){toast('Przerwano');return}window.alert('⚠️ '+(e&&e.message||'Błąd AI'))}
 
-/* test klucza */
-function aiTest(K){K.st='test';render();return aiTryKey(K,'fast',{max_tokens:16,messages:[{role:'user',content:'Odpowiedz jednym słowem: działa'}]}).then(function(r){K.at=Date.now();if(r.ok){K.st='ok';K.err='';K.model=r.model}else{K.st='bad';K.err=AIERR[r.kind]||AIERR.other}save();render();return r.ok})}
-
-/* 1. opis usterki ze zdjęcia */
-function aiDefect(){var o=od(),d=V.draft;if(!d.photos.length){toast('Najpierw zrób zdjęcie usterki');return}if(!aiConsent())return;var r=findRoom(o,d.roomId),H=d.label?howFor(d.label):null,KK=H&&H.kinds.length?H.kinds:QUICK;
-var sig=aiBusy('AI opisuje usterkę…');
-Promise.all(d.photos.slice(0,3).map(function(p){return phGet(p).then(function(b){return imgB64(b,1280)})})).then(function(imgs){
+/* ---- 1. opis usterki ze zdjęcia ---- */
+async function aiDefect(){var o=od(),d=V.draft;if(!d.photos.length){toast('📷 Najpierw zrób zdjęcie usterki');return}var r=findRoom(o,d.roomId),H=d.label?howFor(d.label):null,KK=H&&H.kinds.length?H.kinds:QUICK;var sig=aiBusy('✨ AI opisuje usterkę…');
+try{var imgs=await Promise.all(d.photos.slice(0,3).map(function(p){return phGet(p).then(function(b){return imgB64(b,1280)})}));
 var txt='Pomieszczenie: '+(r?r.name:'?')+'. Sprawdzany element: '+(d.label||'inny').toLowerCase()+'.'+(d.note?' Użytkownik zanotował: „'+d.note+'”.':'')+'\nNa zdjęciu (zdjęciach) jest usterka zauważona przy odbiorze. Zwróć JSON:\n{"kind": jedna wartość z listy '+JSON.stringify(KK)+' albo null, "places": wartości z listy '+JSON.stringify(PLACES)+' pasujące do miejsca usterki (może być pusta), "size": {"val": liczba, "unit": "mm"|"cm"|"m"|"m²"} tylko jeśli na zdjęciu widać miarkę lub linijkę, inaczej null, "note": "krótki opis do protokołu, maks. 25 słów, bez nazwy pomieszczenia", "confidence": "niska"|"średnia"|"wysoka", "warning": "uwaga dla użytkownika, np. że usterki nie widać na zdjęciu lub warto zrobić zdjęcie z bliska" albo null}';
-return aiCall({max_tokens:700,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'photo',sig)}).then(function(data){aiDone();var j=aiJSON(data);
+var j=aiJSON(await askAI({system:AI_SYS,prompt:txt,imgs:imgs,kind:'photo',maxTok:700,signal:sig,onSwitch:aiSub}));aiDone();
 if(j.kind&&KK.indexOf(j.kind)>=0)d.kind=j.kind;if(Array.isArray(j.places))d.places=j.places.filter(function(p){return PLACES.indexOf(p)>=0});
 if(j.size&&+j.size.val>0){d.sizeVal=String(j.size.val);if(UNITS.indexOf(j.size.unit)>=0)d.unit=j.size.unit}
-if(j.note){d.note=String(j.note).trim();d.manual=true}else recompose();
-d.ai={conf:j.confidence||'',warn:j.warning||''};V.keepScroll=window.scrollY;render();toast('Propozycja AI gotowa – sprawdź ją')}).catch(aiFail)}
+if(j.note){d.note=String(j.note).trim();d.manual=true}else recompose();d.ai={conf:j.confidence||'',warn:j.warning||''};V.keepScroll=window.scrollY;render();toast('✨ Propozycja AI – sprawdź')}catch(e){aiFail(e)}}
 
-/* 2. powierzchnie z rzutu */
-function aiPlan(){var o=od(),L=plans(o);if(!L.length){toast('Najpierw wgraj rzut');return}if(!aiConsent())return;var R=mRooms(o);var sig=aiBusy('AI czyta rzut…');
-Promise.all(L.slice(0,4).map(function(P){return phGet(P.photo).then(function(b){return imgB64(b,2000)})})).then(function(imgs){
+/* ---- 2. powierzchnie z rzutu ---- */
+async function aiPlan(){var o=od(),L=plans(o);if(!L.length){toast('Najpierw wgraj rzut');return}var R=mRooms(o),sig=aiBusy('📐 AI czyta rzut…');
+try{var imgs=await Promise.all(L.slice(0,4).map(function(P){return phGet(P.photo).then(function(b){return imgB64(b,2000)})}));
 var txt='To rzut mieszkania lub domu z umowy deweloperskiej'+(L.length>1?' ('+L.length+' rzuty, w kolejności: '+L.map(function(P){return P.name}).join(', ')+')':'')+'. Odczytaj powierzchnie pomieszczeń (m²) i wysokość, jeśli jest podana. Dopasuj je do pomieszczeń z aplikacji: '+JSON.stringify(R.map(function(r){return{id:r.id,nazwa:r.name}}))+'. Gdy na rzucie jest kilka pomieszczeń jednego typu (np. dwie sypialnie), a w aplikacji jedno, dopasuj tylko jedno i resztę wpisz do unmatched. Nie zgaduj liczb, których nie widać.\nZwróć JSON: {"rooms":[{"id":"id z listy","area":liczba,"height":liczba lub null,"label":"nazwa z rzutu"}],"unmatched":[{"label":"nazwa z rzutu","area":liczba}],"total":liczba lub null,"note":"krótka uwaga lub null"}';
-return aiCall({max_tokens:1500,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'doc',sig)}).then(function(data){aiDone();var j=aiJSON(data);o.measure=o.measure||{};var n=0,skip=0;
+var j=aiJSON(await askAI({system:AI_SYS,prompt:txt,imgs:imgs,kind:'doc',maxTok:1500,signal:sig,onSwitch:aiSub}));aiDone();o.measure=o.measure||{};var n=0,skip=0;
 (j.rooms||[]).forEach(function(x){var rr=findRoom(o,x.id);if(!rr||!(+x.area>0))return;var m=o.measure[rr.id]||(o.measure[rr.id]={});if(m.pa){skip++;return}m.pa=nf(+x.area);if(+x.height>0&&!m.ph)m.ph=nf(+x.height);n++});
-V.aiPlan={n:n,skip:skip,un:(j.unmatched||[]).filter(function(u){return u&&u.label}),total:+j.total>0?+j.total:null,note:j.note||''};save();V.keepScroll=0;render();toast(n?'Wpisano '+n+' '+pl(n,'powierzchnię','powierzchnie','powierzchni')+' z rzutu':'AI nie znalazło powierzchni do wpisania')}).catch(aiFail)}
+V.aiPlan={n:n,skip:skip,un:(j.unmatched||[]).filter(function(u){return u&&u.label}),total:+j.total>0?+j.total:null,note:j.note||''};save();V.keepScroll=0;render();toast(n?'📐 Wpisano '+n+' '+pl(n,'powierzchnię','powierzchnie','powierzchni'):'AI nie znalazło powierzchni do wpisania')}catch(e){aiFail(e)}}
 
-/* 3. odpowiedź dewelopera */
-function aiRespFiles(files){var o=od();if(!aiConsent())return;var sig=aiBusy('AI czyta odpowiedź dewelopera…');
-var jobs=[];files.slice(0,8).forEach(function(f){if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name))jobs.push(pdfLib().then(function(lib){return f.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){var ps=[];for(var n=1;n<=Math.min(doc.numPages,8);n++)ps.push(pdfPage(doc,n,1600).then(function(c){return c.toDataURL('image/jpeg',0.85).split(',')[1]}));return Promise.all(ps)}));else jobs.push(imgB64(f,1800).then(function(b){return[b]}))});
-var list=o.defects.map(function(d){return{id:d.id,nr:pinNum(o,d),pomieszczenie:d.roomName,element:d.label||'',opis:d.note}});
-Promise.all(jobs).then(function(arr){var imgs=[].concat.apply([],arr).slice(0,10);
+/* ---- 3. odpowiedź dewelopera ---- */
+async function aiRespFiles(files){var o=od(),sig=aiBusy('✉️ AI czyta pismo dewelopera…');
+try{var arr=await Promise.all(files.slice(0,8).map(function(f){if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name))return pdfLib().then(function(lib){return f.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){var ps=[];for(var n=1;n<=Math.min(doc.numPages,8);n++)ps.push(pdfPage(doc,n,1600).then(function(c){return c.toDataURL('image/jpeg',0.85).split(',')[1]}));return Promise.all(ps)});return imgB64(f,1800).then(function(b){return[b]})}));
+var imgs=[].concat.apply([],arr).slice(0,10),list=o.defects.map(function(d){return{id:d.id,nr:pinNum(o,d),pomieszczenie:d.roomName,element:d.label||'',opis:d.note}});
 var txt='To pismo dewelopera z odpowiedzią na wady zgłoszone przy odbiorze lokalu. Lista wad zgłoszonych przez nabywcę: '+JSON.stringify(list)+'.\nDla każdej wady z listy ustal, czy deweloper ją uznał, odmówił uznania, czy w ogóle się do niej nie odniósł. Dopasowuj po treści i numerze. Nie zgaduj: gdy pismo jest niejasne, daj "brak" i opisz to w reason.\nZwróć JSON: {"date":"RRRR-MM-DD data pisma lub null","items":[{"id":"id z listy","status":"uznana"|"odrzucona"|"brak","reason":"krótko: uzasadnienie dewelopera lub dlaczego niejasne, albo null","deadline":"RRRR-MM-DD termin naprawy podany przez dewelopera lub null"}],"other":"inne ważne ustalenia z pisma, maks. 40 słów, albo null"}';
-return aiCall({max_tokens:3000,system:AI_SYS,messages:[{role:'user',content:imgs.map(imgBlock).concat([{type:'text',text:txt}])}]},'doc',sig)}).then(function(data){aiDone();var j=aiJSON(data);var it={};(j.items||[]).forEach(function(x){if(x&&x.id)it[x.id]=x});
-V.aiResp={date:/^\d{4}-\d\d-\d\d$/.test(j.date||'')?j.date:iso(today()),other:j.other||'',items:o.defects.map(function(d){var x=it[d.id]||{};return{id:d.id,st:['uznana','odrzucona'].indexOf(x.status)>=0?x.status:'brak',reason:x.reason||'',deadline:x.deadline||''}})};go('airesp')}).catch(aiFail)}
-function vAiResp(){var o=od(),R=V.aiResp;if(!R){V.view='deadlines';return vDeadlines()}var h=header('Odpowiedź dewelopera','Propozycja AI – sprawdź przed zapisaniem',true)+'<main>';
+var j=aiJSON(await askAI({system:AI_SYS,prompt:txt,imgs:imgs,kind:'doc',maxTok:3000,signal:sig,onSwitch:aiSub}));aiDone();var it={};(j.items||[]).forEach(function(x){if(x&&x.id)it[x.id]=x});
+V.aiResp={date:/^\d{4}-\d\d-\d\d$/.test(j.date||'')?j.date:iso(today()),other:j.other||'',items:o.defects.map(function(d){var x=it[d.id]||{};return{id:d.id,st:['uznana','odrzucona'].indexOf(x.status)>=0?x.status:'brak',reason:x.reason||'',deadline:x.deadline||''}})};go('airesp')}catch(e){aiFail(e)}}
+function vAiResp(){var o=od(),R=V.aiResp;if(!R){V.view='deadlines';return vDeadlines()}var h=header('✉️ Odpowiedź dewelopera','Propozycja AI – sprawdź przed zapisaniem',true)+'<main>';
 var c={uznana:0,odrzucona:0,brak:0};R.items.forEach(function(x){c[x.st]++});
-h+='<div class="stats"><div><b class="ok-t">'+c.uznana+'</b><span>uznane</span></div><div><b class="late-t">'+c.odrzucona+'</b><span>odrzucone</span></div><div><b>'+c.brak+'</b><span>bez odpowiedzi</span></div></div>';
-h+='<div class="field"><label class="l" for="f-rdate">Data odpowiedzi dewelopera</label><input class="in" type="date" id="f-rdate" data-r="date" value="'+esc(R.date)+'"></div>';
-if(R.other)h+='<div class="card" style="gap:4px"><h3>Inne ustalenia z pisma</h3><p style="font-size:14px">'+esc(R.other)+'</p></div>';
-R.items.forEach(function(x,k){var d=findDefect(o,x.id);if(!d)return;h+='<div class="card" style="gap:6px"><div class="row" style="align-items:flex-start"><span class="pin st">'+pinNum(o,d)+'</span><div class="grow"><span class="muted">'+esc(d.roomName+(d.label?' · '+d.label:''))+'</span><br>'+esc(d.note)+'</div></div><div class="seg">'+[['uznana','Uznana'],['odrzucona','Odrzucona'],['brak','Bez odpowiedzi']].map(function(s){return'<button class="'+(x.st===s[0]?'on':'')+'" data-a="rst" data-v="'+k+'" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'+(x.reason?'<p class="muted" style="font-size:13px">'+esc(x.reason)+'</p>':'')+(x.deadline?'<p class="muted" style="font-size:13px">Termin naprawy według dewelopera: '+fmt(x.deadline)+'</p>':'')+'</div>'});
-if(c.brak)h+='<div class="alert"><b>Deweloper nie odniósł się do '+c.brak+' '+pl(c.brak,'usterki','usterek','usterek')+'</b><p style="font-size:13px">Jeśli od podpisania protokołu minęło 14 dni, takie wady uważa się za uznane (art. 41 ust. 5). Sprawdź to w zakładce Terminy.</p></div>';
-h+='<button class="btn main" data-a="rapply">Zapisz statusy usterek</button><p class="muted">AI mogło się pomylić. Porównaj z pismem, zanim zapiszesz. Powody odmowy zapiszą się przy usterkach.</p>';
-return h+'</main>'}
-function aiRespApply(){var o=od(),R=V.aiResp;R.items.forEach(function(x){var d=findDefect(o,x.id);if(!d)return;if(x.st!=='brak')d.status=x.st;if(x.reason)d.devReason=x.reason;if(x.deadline)d.devDeadline=x.deadline});o.responded=true;o.responseDate=R.date||iso(today());V.aiResp=null;save();toast('Zapisano statusy usterek');go('defects')}
+h+='<div class="stats"><div><b class="ok-t">'+c.uznana+'</b><span>✓ uznane</span></div><div><b class="late-t">'+c.odrzucona+'</b><span>✗ odrzucone</span></div><div><b>'+c.brak+'</b><span>⏳ bez odpowiedzi</span></div></div>';
+h+='<div class="field"><label class="l" for="f-rdate">📅 Data odpowiedzi dewelopera</label><input class="in" type="date" id="f-rdate" data-r="date" value="'+esc(R.date)+'"></div>';
+if(R.other)h+='<div class="card" style="gap:4px"><h3>📝 Inne ustalenia z pisma</h3><p style="font-size:14px">'+esc(R.other)+'</p></div>';
+R.items.forEach(function(x,k){var d=findDefect(o,x.id);if(!d)return;h+='<div class="card" style="gap:6px"><div class="row" style="align-items:flex-start"><span class="pin st">'+pinNum(o,d)+'</span><div class="grow"><span class="muted">'+esc(d.roomName+(d.label?' · '+d.label:''))+'</span><br>'+esc(d.note)+'</div></div><div class="seg">'+[['uznana','✓ Uznana'],['odrzucona','✗ Odrzucona'],['brak','⏳ Brak']].map(function(s){return'<button class="'+(x.st===s[0]?'on':'')+'" data-a="rst" data-v="'+k+'" data-s="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'+(x.reason?'<p class="muted" style="font-size:13px">💬 '+esc(x.reason)+'</p>':'')+(x.deadline?'<p class="muted" style="font-size:13px">🔧 Termin naprawy według dewelopera: '+fmt(x.deadline)+'</p>':'')+'</div>'});
+if(c.brak)h+='<div class="alert"><b>⏳ Deweloper nie odniósł się do '+c.brak+' '+pl(c.brak,'usterki','usterek','usterek')+'</b><p style="font-size:13px">Jeśli od podpisania protokołu minęło 14 dni, takie wady uważa się za uznane (art. 41 ust. 5). Sprawdź w zakładce Terminy.</p></div>';
+h+='<button class="btn main" data-a="rapply">✓ Zapisz statusy usterek</button><p class="muted">AI mogło się pomylić. Porównaj z pismem, zanim zapiszesz.</p>';return h+'</main>'}
+function aiRespApply(){var o=od(),R=V.aiResp;R.items.forEach(function(x){var d=findDefect(o,x.id);if(!d)return;if(x.st!=='brak')d.status=x.st;if(x.reason)d.devReason=x.reason;if(x.deadline)d.devDeadline=x.deadline});o.responded=true;o.responseDate=R.date||iso(today());V.aiResp=null;save();toast('✓ Zapisano statusy');go('defects')}
 
-/* widok ustawień AI */
-function vAiCard(){var A=aiS(),h='<div class="card" id="ai"><h3>Asystent AI</h3><p class="muted" style="font-size:14px">Z własnym kluczem API (Gemini od Google – darmowy, albo Claude od Anthropic – płatny) aplikacja może: opisać usterkę ze zdjęcia, odczytać powierzchnie z rzutu i przeczytać odpowiedź dewelopera. AI tylko proponuje, a Ty zatwierdzasz.</p>';
-if(A.keys.length){A.keys.forEach(function(K,k){var b=K.st==='ok'?'<span class="badge ok">Działa</span>':K.st==='bad'?'<span class="badge red">Nie działa</span>':K.st==='test'?'<span class="badge">Sprawdzam…</span>':'<span class="badge">Nie sprawdzony</span>';
-h+='<div class="keyrow"><div class="row between"><span class="grow"><b style="font-size:14px">'+(k+1)+'. '+esc(K.name||'Klucz '+(k+1))+'</b> <span class="badge">'+(K.prov==='gemini'?'Gemini':'Claude')+'</span><br><span class="muted mono">'+esc(maskKey(K.key))+'</span></span>'+b+'</div>'+(K.err&&K.st==='bad'?'<p class="muted" style="color:var(--red)">'+esc(K.err)+'</p>':'')+(K.st==='ok'&&K.at?'<p class="muted">Ostatnio działał '+new Date(K.at).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</p>':'')+
-'<div class="row" style="gap:6px"><button class="btn sm" data-a="aitest" data-v="'+K.id+'">Testuj</button>'+(k?'<button class="btn sm" data-a="aiup" data-v="'+K.id+'" aria-label="Przesuń wyżej">↑ Wyżej</button>':'')+'<button class="btn sm danger" data-a="aidel" data-v="'+K.id+'">Usuń</button></div></div>'});
-if(A.keys.length>1)h+='<p class="muted">Aplikacja używa kluczy po kolei. Gdy klucz nie działa (np. brak środków albo limit), sama przełącza się na następny.</p><button class="btn" data-a="aitestall">Testuj wszystkie klucze</button>'}
-h+='<div class="field"><label class="l" for="f-key">'+(A.keys.length?'Dodaj kolejny klucz (zapasowy)':'Wklej swój klucz API')+'</label><div class="seg" style="margin-bottom:6px">'+['gemini','claude'].map(function(p){return'<button class="'+((V.aiProv||'gemini')===p?'on':'')+'" data-a="aiprov" data-v="'+p+'">'+PROV[p]+'</button>'}).join('')+'</div><input class="in mono" id="f-key" placeholder="'+((V.aiProv||'gemini')==='gemini'?'AIza…':'sk-ant-…')+'" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="in" id="f-keyname" placeholder="Nazwa (opcjonalnie), np. Moje konto" style="margin-top:6px" autocomplete="off"><button class="btn main" data-a="aiadd" style="margin-top:8px">Dodaj i przetestuj klucz</button></div>';
-h+='<div class="field"><span class="l">Model</span>'+Object.keys(AI_MODE).map(function(m){return'<label class="chk"><input type="radio" name="aimode" data-a="aimode" value="'+m+'"'+(A.mode===m?' checked':'')+'><span>'+AI_MODE[m]+'</span></label>'}).join('')+'</div>';
-h+='<details class="ex"><summary>Jak zdobyć darmowy klucz Gemini – krok po kroku</summary><ol class="steps" style="font-size:14px">'+
-'<li>Otwórz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i zaloguj się kontem Google.</li>'+
-'<li>Za pierwszym razem zaakceptuj warunki. Google sam utworzy projekt i często od razu klucz.</li>'+
-'<li>Jeśli klucza nie ma na liście, kliknij „Create API key” i wybierz projekt.</li>'+
-'<li>Skopiuj klucz i wklej go wyżej, z zaznaczonym „Gemini”. Kliknij „Dodaj i przetestuj klucz”.</li></ol>'+
-'<p class="muted" style="font-size:13px;font-style:normal">Darmowy plan nie wymaga karty, ale ma dzienne limity zapytań – na jeden odbiór zwykle wystarczą. Uwaga: w darmowym planie Google może wykorzystywać przesłane zdjęcia i teksty do ulepszania swoich usług. Jeśli Ci to przeszkadza, użyj Claude albo płatnego planu Gemini. Instrukcja Google: <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener">Using Gemini API keys</a>.</p></details>';
-h+='<details class="ex"><summary>Jak zdobyć klucz Claude – krok po kroku</summary><ol class="steps" style="font-size:14px">'+
-'<li>Wejdź na <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> i załóż konto.</li>'+
-'<li>Doładuj konto: w konsoli otwórz rozliczenia (Billing) i kup środki („Buy credits”) kartą. API działa na zasadzie przedpłaty. <a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" target="_blank" rel="noopener">Jak płacić za API</a>.</li>'+
-'<li>Otwórz <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com/keys/api-keys</a> i kliknij „Create key”. Jeśli pojawi się wybór sposobu połączenia, wybierz „Somewhere else”.</li>'+
-'<li>Nazwij klucz (np. BezUsterek), wybierz czas ważności, „Linked account” ustaw na siebie.</li>'+
-'<li>Skopiuj klucz od razu – zaczyna się od „sk-ant-” i konsola pokaże go tylko raz. Wklej go wyżej z zaznaczonym „Claude”.</li></ol>'+
-'<p class="muted">Instrukcja Anthropic: <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Get your Claude API key</a>.</p></details>';
-h+='<details class="ex"><summary>Kilka kluczy, koszty i co jest wysyłane</summary><p class="muted" style="font-size:13px;font-style:normal">Możesz dodać kilka kluczy, także różnych dostawców, np. darmowy Gemini jako pierwszy i Claude jako zapasowy. Gdy klucz nie działa albo skończy mu się limit, aplikacja sama użyje następnego. Gemini w darmowym planie nic nie kosztuje. Claude jest płatny z Twojego konta: opis jednej usterki szybkim modelem to zwykle ułamek grosza, odczyt rzutu lub pisma – kilka groszy. Do AI trafia tylko to, co wybierzesz: zdjęcia danej usterki, rzut albo pismo dewelopera, z nazwami pomieszczeń i opisami usterek. Klucze są zapisane tylko w tym telefonie i nie trafiają do kopii zapasowej.</p></details>';
+/* ---- karta w Ustawieniach (jak „📸 Rozpoznawanie zdjęć” w Talerzyku) ---- */
+function keyStatus(k){if(k.state==='invalid')return'<span class="kst invalid">✗ błędny</span>';if(k.until&&k.until>Date.now())return'<span class="kst limit">⏸ do '+hhmm(k.until)+'</span>';if(k.lastOk||k.state==='ok')return'<span class="kst ok">●</span>';return'<span class="kst">○</span>'}
+function keyList(prov){return aiS().keys[prov].map(function(k,i){return'<div class="keyitem"><div class="n">'+(i+1)+'</div><div class="k">'+esc(maskKey(k.key))+' '+keyStatus(k)+(k.usedDay===iso(today())&&k.used?' <span class="kst">· dziś '+k.used+'×</span>':'')+'</div><div class="acts">'+(i?'<button data-a="kup" data-v="'+prov+':'+k.id+'" title="Wyżej" aria-label="Przesuń wyżej">▲</button>':'')+'<button data-a="ktest" data-v="'+prov+':'+k.id+'" title="Sprawdź" aria-label="Sprawdź klucz">⟳</button><button data-a="kdel" data-v="'+prov+':'+k.id+'" title="Usuń" aria-label="Usuń klucz">🗑</button></div></div>'}).join('')}
+function vAiCard(){var a=aiS(),n=a.keys.gemini.length+a.keys.claude.length;
+var h='<div class="card" id="ai"><h3>🔑 Klucze AI</h3><p class="muted" style="font-size:13px">🆓 Gemini wystarczy. Dodaj kilka kluczy – gdy jeden ma limit, używam następnego.</p>';
+h+='<button class="btn kwbtn" data-a="kw">🧭 Przewodnik: darmowy klucz w 2 minuty</button>';
+h+='<div class="prov"><div class="provhead"><b>Gemini</b><span class="pill">darmowy</span><a class="keylink" href="'+GEM_KEY_URL+'" target="_blank" rel="noopener">🔑 Utwórz klucz ↗</a></div><div class="keylist" id="gKeys">'+keyList('gemini')+'</div><div class="ksteps">👤 Zaloguj → <b>Create API key</b> → 📋 Kopiuj → wklej tutaj</div><div class="keyrow"><input id="gKeyNew" class="in" type="password" autocomplete="off" spellcheck="false" placeholder="Wklej klucz AQ.… / AIza…"><button class="btn" data-a="kadd" data-v="gemini" aria-label="Dodaj klucz">＋</button></div></div>';
+h+='<div class="prov"><div class="provhead"><b>Claude</b><span class="pill low">płatny</span><a class="keylink" href="'+CLA_KEY_URL+'" target="_blank" rel="noopener">🔑 Utwórz klucz ↗</a></div><div class="keylist" id="cKeys">'+keyList('claude')+'</div><div class="ksteps">👤 Zaloguj → <b>Create Key</b> → 📋 Kopiuj → wklej tutaj</div><div class="keyrow"><input id="cKeyNew" class="in" type="password" autocomplete="off" spellcheck="false" placeholder="Wklej klucz sk-ant-…"><button class="btn" data-a="kadd" data-v="claude" aria-label="Dodaj klucz">＋</button></div></div>';
+h+='<div class="muted" style="font-size:13px">'+(n?(n>1?'🔁 '+n+' klucze: najpierw Gemini, potem Claude. Gdy jeden ma limit – używam następnego.':''):'📷 Dodaj klucz, aby AI opisywało usterki ze zdjęć.')+'</div>';
+h+='<button class="btn ghost" data-a="aidiag">🩺 Sprawdź AI</button><div id="aiDiagOut" style="font-size:13px"></div>';
+h+='<details class="ex"><summary>📋 Dziennik AI</summary><div style="font-size:12px;color:var(--muted)">'+(a.log.length?a.log.map(function(x){var d=new Date(x.at);return'<div style="padding:3px 0;border-top:1px solid var(--line)">'+p2(d.getHours())+':'+p2(d.getMinutes())+' '+(x.ok?'✓':'✗')+' '+esc(x.prov?PROV[x.prov]:'')+' '+esc(x.model||'')+(x.img?' 📷':'')+(x.ms?' · '+nf(x.ms/1000,1)+' s':'')+(x.msg?'<br><span style="color:var(--org-d)">'+esc(x.msg)+'</span>':'')+'</div>'}).join(''):'Brak wpisów.')+'</div></details>';
+h+='<p class="muted" style="font-size:12px">📱 Bez kont i serwera. 📷 Zdjęcie lub pismo idzie tylko do Twojego dostawcy AI (Gemini lub Claude), gdy sam uruchomisz AI. 🔑 Klucz zostaje w telefonie i nie trafia do kopii zapasowej. 🆓 Przy darmowym kluczu Google może używać przesłanych treści do ulepszania usług – fotografuj tylko usterki.</p>';
 return h+'</div>'}
+async function testKey(prov,id,quiet){var k=findKey(prov,id);if(!k)return false;var box=document.getElementById(prov==='gemini'?'gKeys':'cKeys');if(box)box.classList.add('busy');var ok=false;
+try{await pickModel(prov,k.key);var a=aiS();aiJSON(await callProvider(prov,k.key,prov==='gemini'?a.geminiModel:a.claudeModel,{prompt:'Odpowiedz wyłącznie JSON-em: {"ok":true}'},null));markKey(prov,id,{state:'ok',until:0,note:'',lastOk:Date.now()});ok=true;if(!quiet)toast('✓ Klucz działa')}
+catch(e){var kind=e.kind||'other';markKey(prov,id,kind==='limit'||kind==='credit'?{state:kind,until:Date.now()+e.retryMs}:kind==='invalid'?{state:'invalid',until:0}:{});if(!quiet)toast('⚠️ '+e.message)}
+if(V.view==='settings'){V.keepScroll=window.scrollY;render()}return ok}
+function addKey(prov,raw){var key=String(raw||'').trim().replace(/^["']|["']$/g,'').replace(/\s+/g,'');if(!key)return null;
+var g=/^sk-ant-/.test(key)?'claude':/^(AQ\.|AIza)/.test(key)?'gemini':null;if(g&&g!==prov){prov=g;toast('To klucz '+PROV[g]+' – dodano do '+PROV[g])}
+var a=aiS();if(a.keys[prov].some(function(k){return k.key===key})){toast('Ten klucz już jest');return null}var k={id:uid(),key:key,label:''};a.keys[prov].push(k);save();return{prov:prov,k:k}}
+async function aiDiag(){var out=document.getElementById('aiDiagOut'),a=aiS(),rows=[];if(!aiOn()){out.textContent='🔑 Najpierw dodaj klucz.';return}var draw=function(){out.innerHTML=rows.join('')};if(!navigator.onLine)rows.push('<div class="status-err">📵 Telefon jest offline.</div>');
+var provs=['gemini','claude'];for(var pi=0;pi<2;pi++){var prov=provs[pi],L=a.keys[prov].slice();for(var i=0;i<L.length;i++){var k=L[i],idx=rows.push('<div><span class="spin sm"></span> '+PROV[prov]+' '+keyName(k,i)+'…</div>')-1;draw();var t0=performance.now(),tw=withTimeout(null,45000);
+try{await pickModel(prov,k.key,true);var c=aiS(),model=prov==='gemini'?c.geminiModel:c.claudeModel;aiJSON(await callProvider(prov,k.key,model,{prompt:'Odpowiedz wyłącznie JSON-em: {"ok":true}'},tw.signal));var s=nf((performance.now()-t0)/1000,1);markKey(prov,k.id,{state:'ok',until:0,note:'',lastOk:Date.now()});rows[idx]='<div class="status-ok">✓ '+PROV[prov]+' '+keyName(k,i)+' · '+esc(model)+' · '+s+' s</div>';aiLog({prov:prov,model:model,ok:true,ms:performance.now()-t0,msg:'test'})}
+catch(e){var msg=tw.isTimeout()?'brak odpowiedzi po 45 s':(e&&e.message)||String(e);if(e&&e.kind==='invalid')markKey(prov,k.id,{state:'invalid',until:0});rows[idx]='<div class="status-err">✗ '+PROV[prov]+' '+keyName(k,i)+': '+esc(msg)+'</div>';aiLog({prov:prov,ok:false,ms:performance.now()-t0,msg:'test: '+msg})}finally{tw.done()}draw()}}
+var keep=out.innerHTML;V.keepScroll=window.scrollY;render();var o2=document.getElementById('aiDiagOut');if(o2)o2.innerHTML=keep}
 
+/* ---- przewodnik: darmowy klucz Gemini (arkusz jak w Talerzyku) ---- */
+function openKw(){closeKw();var d=document.createElement('div');d.className='sheet-bg open';d.id='kwBg';d.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kwTitle"><div class="row between"><h3 id="kwTitle">🔑 AI do usterek w 2 minuty</h3><button class="iconbtn" data-a="kwclose" aria-label="Zamknij">✕</button></div>'+
+'<p style="font-size:14px;margin:4px 0 10px">Usterki na zdjęciach, rzut i pisma dewelopera czyta sztuczna inteligencja Google (Gemini). Potrzebujesz do tego własnego <b>darmowego klucza</b> – to coś jak hasło dostępu. Bez karty i bez opłat.</p><ol class="kw">'+
+'<li><b>Otwórz Google AI Studio</b> i zaloguj się kontem Google (tym samym co do Gmaila lub YouTube).<a class="btn kwa" href="'+GEM_KEY_URL+'" target="_blank" rel="noopener">🌐 Otwórz Google AI Studio ↗</a></li>'+
+'<li><b>Kliknij „Create API key”</b> (Utwórz klucz API). Jeśli Google zapyta o regulamin albo projekt – zaakceptuj i zostaw domyślny.<div class="mock"><span class="mbtn">🔑 Create API key</span></div></li>'+
+'<li><b>Skopiuj klucz</b> – długi ciąg znaków zaczynający się od <code>AQ.</code> albo <code>AIza</code>. Obok jest przycisk kopiowania.<div class="mock"><span class="mkey">AQ.Ab8RN6K••••••••x3Fq</span><span class="mcopy">⧉</span></div></li>'+
+'<li><b>Wróć do BezUsterek</b> i dotknij:<button class="btn main kwa" data-a="kwpaste">📋 Wklej klucz i sprawdź</button><div class="keyrow" style="margin-top:8px"><input id="kwKey" class="in" type="password" autocomplete="off" spellcheck="false" placeholder="…albo wklej klucz tutaj"><button class="btn" data-a="kwadd" aria-label="Zapisz klucz">✓</button></div><div id="kwStatus" style="font-size:14px;margin-top:8px"></div></li></ol>'+
+'<p class="muted" style="font-size:12px">🔒 Klucz zostaje tylko w tym telefonie. Darmowy dzienny limit Google wystarcza na cały odbiór. Bez klucza też zrobisz odbiór – AI tylko pomaga w opisach.</p></div>';
+document.body.appendChild(d);d.addEventListener('click',function(e){if(e.target===d)closeKw()})}
+function closeKw(){var d=document.getElementById('kwBg');if(d)d.remove()}
+async function kwAddKey(raw){var st=document.getElementById('kwStatus'),key=String(raw||'').trim().replace(/^["']|["']$/g,'').replace(/\s+/g,'');
+if(key.length<20){st.innerHTML='<span class="status-err">To nie wygląda na klucz – wróć do Google AI Studio i skopiuj go jeszcze raz w całości.</span>';return}
+var prov=/^sk-ant-/.test(key)?'claude':'gemini';if(prov==='gemini'&&!/^(AQ\.|AIza)/.test(key)){st.innerHTML='<span class="status-err">Klucz Gemini zaczyna się od „AQ.” albo „AIza”. Skopiuj go jeszcze raz (przycisk kopiowania obok klucza).</span>';return}
+var a=aiS(),k=a.keys[prov].filter(function(x){return x.key===key})[0];if(!k){k={id:uid(),key:key,label:''};a.keys[prov].push(k);save()}
+st.innerHTML='<span class="spin sm"></span>&nbsp; Sprawdzam klucz…';
+try{await pickModel(prov,key);var c=aiS();aiJSON(await callProvider(prov,key,prov==='gemini'?c.geminiModel:c.claudeModel,{prompt:'Odpowiedz wyłącznie JSON-em: {"ok":true}'},null));markKey(prov,k.id,{state:'ok',until:0,note:'',lastOk:Date.now()});
+st.innerHTML='<span class="status-ok">✅ Gotowe! Zrób zdjęcie usterki i dotknij „✨ Opisz z AI”.</span>';toast('✅ Klucz działa');setTimeout(function(){closeKw();V.keepScroll=window.scrollY;render()},2500)}
+catch(e){var kind=e&&e.kind||'other';if(kind==='invalid'){a=aiS();a.keys[prov]=a.keys[prov].filter(function(x){return x.id!==k.id});save();st.innerHTML='<span class="status-err">'+PROV[prov]+' nie przyjął tego klucza. Skopiuj go jeszcze raz w całości albo utwórz nowy.</span>'}
+else{markKey(prov,k.id,kind==='limit'||kind==='credit'?{state:kind,until:Date.now()+(e.retryMs||0)}:{});st.innerHTML='<span class="status-ok">✓ Klucz zapisany.</span> <span class="muted">Teraz nie udało się go sprawdzić ('+esc(e&&e.message||'błąd')+'). Spróbuj za chwilę.</span>'}}}
+function kwLink(txt){return'<button class="link" data-a="kw">'+(txt||'🔑 darmowy klucz AI (2 min)')+'</button>'}
 
 /* ---------- dyktowanie głosowe (rozpoznawanie mowy przeglądarki, bez AI) ---------- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
@@ -623,23 +715,52 @@ var note=String(text||'').trim();if(room&&!fromCtx){var alts=fold(room.name).spl
 note=note.replace(/\s+/g,' ').trim();res.note=note?note.charAt(0).toUpperCase()+note.slice(1):'';delete res._wl;return res}
 
 /* ekran „Powiedz usterkę” */
-function vVoice(){var o=od(),v=V.voice,h=header('Powiedz usterkę',o.apt,true)+'<main>';
+function vVoice(){var o=od(),v=V.voice,h=header(v.photo?'📷 Usterka ze zdjęcia':'Powiedz usterkę',o.apt,true)+'<main>';
+if(v.photo){h+='<div class="photos"><div class="ph"><img data-ph="'+v.photo+'" alt="Zdjęcie usterki"></div></div><div class="aibox"><b>✨ Propozycja AI</b> – sprawdź pokój, punkt i opis.'+(v.warn?'<br>'+esc(v.warn):'')+'</div>'}else{
 h+='<p class="muted" style="font-size:14px">Powiedz jednym zdaniem, gdzie i co jest nie tak, np. „łazienka, pęknięta płytka przy wannie, 10 centymetrów”. Aplikacja skończy słuchać sama, gdy przestaniesz mówić.</p>';
 h+=micBtn('vlisten','Dotknij i mów','big2');
-h+='<div class="field"><label class="l" for="f-vtxt">Usłyszany tekst</label><textarea class="in" id="f-vtxt" data-v="txt" placeholder="Tu pojawi się to, co powiesz">'+esc(v.txt)+'</textarea></div>';
-if(v.txt){var p=v.p||{};h+='<div class="card" style="gap:8px"><div class="field"><label class="l" for="f-vroom">Pomieszczenie</label><select class="in" id="f-vroom" data-vs="roomId"><option value="">– wybierz –</option>'+o.rooms.map(function(r){return'<option value="'+r.id+'"'+(p.roomId===r.id?' selected':'')+'>'+esc(r.name)+'</option>'}).join('')+'</select></div>';
+h+='<div class="field"><label class="l" for="f-vtxt">Usłyszany tekst</label><textarea class="in" id="f-vtxt" data-v="txt" placeholder="Tu pojawi się to, co powiesz">'+esc(v.txt)+'</textarea></div>'}
+if(v.txt||v.photo){var p=v.p||{};h+='<div class="card" style="gap:8px"><div class="field"><label class="l" for="f-vroom">Pomieszczenie</label><select class="in" id="f-vroom" data-vs="roomId"><option value="">– wybierz –</option>'+o.rooms.map(function(r){return'<option value="'+r.id+'"'+(p.roomId===r.id?' selected':'')+'>'+esc(r.name)+'</option>'}).join('')+'</select></div>';
 var room=p.roomId?findRoom(o,p.roomId):null;if(room)h+='<div class="field"><label class="l" for="f-vitem">Punkt</label><select class="in" id="f-vitem" data-vs="itemId"><option value="">Inna usterka w tym pomieszczeniu</option>'+room.items.map(function(i){return'<option value="'+i.id+'"'+(p.itemId===i.id?' selected':'')+'>'+esc(i.label)+'</option>'}).join('')+'</select></div>';
 h+='<div class="field"><label class="l" for="f-vnote">Opis do protokołu</label><textarea class="in" id="f-vnote" data-v="note">'+esc(p.note||'')+'</textarea></div>'+((p.kind||p.places&&p.places.length||p.sizeVal)?'<p class="muted">Rozpoznano: '+esc([p.kind,(p.places||[]).join(', '),p.sizeVal?p.sizeVal+' '+p.unit:''].filter(Boolean).join(' · '))+'</p>':'')+'</div>';
-h+='<div class="row"><button class="btn flex" data-a="vphoto">'+ICON.cam+' Dodaj zdjęcie</button><button class="btn flex main org" data-a="vsave">Zapisz usterkę</button></div>'}
+h+='<div class="row"><button class="btn flex" data-a="vphoto">'+ICON.cam+(v.photo?' Więcej zdjęć':' Dodaj zdjęcie')+'</button><button class="btn flex main org" data-a="vsave">Zapisz usterkę</button></div>'}
 return h+'</main>'}
 function voiceCtx(){var o=od();if(V.view==='walk'&&!V.practice){var L=walkList(o),c=L[V.walk.idx];if(c)return{roomId:c.r.id,itemId:c.i.id}}if(V.view==='room')return{roomId:V.roomId};return null}
 function voiceStart(){var o=od();V.voiceFrom=V.view;V.voice={txt:'',p:null,ctx:voiceCtx()};go('voice');voiceListen()}
 function voiceListen(){var o=od();listen({onText:function(t){var ta=document.getElementById('f-vtxt');if(ta)ta.value=t},onEnd:function(fin,got){if(V.view!=='voice')return;var ta=document.getElementById('f-vtxt'),t=fin||(ta?ta.value.trim():'');if(!t)return;V.voice.txt=V.voice.txt&&V.voice.add?V.voice.txt+' '+t:t;V.voice.add=false;V.voice.p=parseVoice(o,V.voice.txt,V.voice.ctx);render();buzz()}})}
 function voiceDraft(){var o=od(),v=V.voice,p=v.p||{};if(!p.roomId){toast('Wybierz pomieszczenie');return null}var room=findRoom(o,p.roomId),item=null;if(p.itemId)room.items.forEach(function(i){if(i.id===p.itemId)item=i});
-var d=newDraft(o,room.id,item);if(!d.isNew){if(p.note)d.note=d.note?d.note+'. '+p.note:p.note}else{d.note=p.note||v.txt;d.kind=p.kind;d.places=p.places||[];d.sizeVal=p.sizeVal;d.unit=p.unit||'cm'}d.manual=true;return d}
+var d=newDraft(o,room.id,item);if(!d.isNew){if(p.note)d.note=d.note?d.note+'. '+p.note:p.note}else{d.note=p.note||v.txt;d.kind=p.kind;d.places=p.places||[];d.sizeVal=p.sizeVal;d.unit=p.unit||'cm'}d.manual=true;if(v.photo&&d.photos.indexOf(v.photo)<0)d.photos.push(v.photo);return d}
 function voiceSave(photo){var d=voiceDraft();if(!d)return;var from=V.voiceFrom;V.draft=d;
-if(photo){V.from=from==='walk'||from==='room'?from:'defects';go('defect');var inp=document.querySelector('input[data-a=photo]');if(inp)try{inp.click()}catch(x){}return}
-V.from=from;saveDefectQuiet();toast('Usterka zapisana');if(from==='walk'){var L=walkList(od()),c=L[V.walk.idx];if(c&&c.i.id===d.itemId)V.walk.idx++}go(from==='walk'||from==='room'||from==='defects'?from:'rooms')}
+if(photo){V.from=from==='walk'||from==='room'?from:'defects';go('defect');if(V.voice&&V.voice.photo)return;var inp=document.querySelector('input[data-a=photo]');if(inp)try{inp.click()}catch(x){}return}
+V.from=from;saveDefectQuiet();toast('Usterka zapisana');if(from==='walk'){var L=walkList(od()),c=L[V.walk.idx];if(c&&c.i.id===d.itemId)V.walk.idx++}go(from==='walk'||from==='room'||from==='defects'||from==='ai'?from:'rooms')}
+
+
+/* ---------- zakładka „✨ AI” ---------- */
+var ICON_AI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+function vAi(){var o=od(),a=aiS(),n=a.keys.gemini.length+a.keys.claude.length,okN=a.keys.gemini.concat(a.keys.claude).filter(function(k){return isUsable(k)}).length;
+var h=header('✨ Asystent AI',o?o.apt:'Twój pomocnik przy odbiorze',!o)+'<main>';
+if(!n)h+='<div class="card aihero"><h3>🔑 Włącz AI w 2 minuty</h3><p style="font-size:14px">AI opisze usterkę ze zdjęcia, odczyta metraż z rzutu i przeczyta pismo dewelopera. Potrzebny jest darmowy klucz Google – bez karty i bez opłat.</p><button class="btn main" data-a="kw">🧭 Przewodnik: darmowy klucz w 2 minuty</button></div>';
+else h+='<div class="aistat">'+(okN?'<span class="kst ok">●</span> AI gotowe':'<span class="kst limit">⏸</span> Klucze odpoczywają')+' · '+n+' '+pl(n,'klucz','klucze','kluczy')+'<button class="link" data-a="aikeys">🔑 Klucze ↓</button></div>';
+var dis=n?'':' disabled';
+if(o){var np=plans(o).length,nd=o.defects.length;
+h+='<div class="aigrid">';
+h+='<label class="aiact'+dis+'"><span class="ic">📷</span><b>Usterka ze zdjęcia</b><small>AI podpowie pokój, punkt i opis</small>'+(n?'<input type="file" accept="image/*" capture="environment" data-a="aiphotofile" style="display:none">':'')+'</label>';
+h+=(np?'<button class="aiact'+dis+'" data-a="'+(n?'aiplango':'kw')+'"><span class="ic">📐</span><b>Metraż z rzutu</b><small>Powierzchnie do pomiarów</small></button>':'<button class="aiact" data-a="go" data-v="plan"><span class="ic">📐</span><b>Metraż z rzutu</b><small>Najpierw wgraj rzut →</small></button>');
+h+=(nd?'<label class="aiact'+dis+'"><span class="ic">✉️</span><b>Pismo dewelopera</b><small>Statusy usterek z odpowiedzi</small>'+(n?'<input type="file" accept="image/*,application/pdf,.pdf" multiple data-a="airespfile" style="display:none">':'')+'</label>':'<div class="aiact disabled"><span class="ic">✉️</span><b>Pismo dewelopera</b><small>Gdy zgłosisz usterki</small></div>');
+h+='<button class="aiact'+dis+'" data-a="'+(n?'go':'kw')+'" data-v="defects"><span class="ic">✍️</span><b>Opis istniejącej</b><small>Otwórz usterkę → ✨ Opisz z AI</small></button>';
+h+='</div>';if(!n)h+='<p class="muted" style="font-size:13px">👆 Funkcje włączą się po dodaniu klucza.</p>'}
+else h+='<p class="muted">📋 Załóż odbiór, a tu pojawią się funkcje AI: usterka ze zdjęcia, metraż z rzutu i pismo dewelopera.</p>';
+h+=vAiCard();
+return h+'</main>'+(o?tabs('ai'):'')}
+/* nowa usterka ze zdjęcia: AI proponuje pokój, punkt i opis, Ty zatwierdzasz */
+async function aiPhotoNew(file){var o=od(),sig;try{var blob=await compress(file),id='p'+uid();await phSet(id,blob);sig=aiBusy('📷 AI ogląda zdjęcie…');
+var R=o.rooms.map(function(r){return{id:r.id,nazwa:r.name,punkty:r.items.map(function(i){return{id:i.id,nazwa:i.label}})}});
+var b64=await imgB64(blob,1280);
+var txt='Na zdjęciu jest usterka zauważona przy odbiorze mieszkania lub domu. Pomieszczenia i punkty kontroli w aplikacji: '+JSON.stringify(R)+'.\nDopasuj zdjęcie do najbardziej prawdopodobnego pomieszczenia i punktu (gdy nie da się ocenić pomieszczenia, daj null). Zwróć JSON: {"roomId":"id albo null","itemId":"id albo null","kind":"krótki rodzaj usterki, np. Rysa na szybie","places": wartości z listy '+JSON.stringify(PLACES)+', "size": {"val": liczba, "unit": "mm"|"cm"|"m"|"m²"} tylko gdy widać miarkę, inaczej null, "note": "opis do protokołu, maks. 25 słów, bez nazwy pomieszczenia", "warning": "uwaga dla użytkownika albo null"}';
+var j=aiJSON(await askAI({system:AI_SYS,prompt:txt,imgs:[b64],kind:'photo',maxTok:700,signal:sig,onSwitch:aiSub}));aiDone();
+var room=j.roomId&&findRoom(o,j.roomId),item=null;if(room&&j.itemId)room.items.forEach(function(i){if(i.id===j.itemId)item=i});
+var KK=item?howFor(item.label).kinds:[],p={roomId:room?room.id:null,itemId:item?item.id:null,note:String(j.note||'').trim(),kind:KK.indexOf(j.kind)>=0?j.kind:'',places:Array.isArray(j.places)?j.places.filter(function(x){return PLACES.indexOf(x)>=0}):[],sizeVal:j.size&&+j.size.val>0?String(j.size.val):'',unit:j.size&&UNITS.indexOf(j.size.unit)>=0?j.size.unit:'cm'};
+V.voiceFrom='ai';V.voice={txt:'',p:p,ctx:null,photo:id,warn:j.warning||''};go('voice');toast('✨ Propozycja AI – sprawdź')}catch(e){aiFail(e)}}
 
 /* ---------- stan ---------- */
 var S={profile:{name:'',address:'',city:'',phone:'',email:''},odbiory:[],activeId:null};
@@ -678,7 +799,7 @@ var lst=defList(after.length?after:o.defects.filter(function(d){return d.status!
 
 /* ---------- widoki ---------- */
 function header(title,sub,back){return'<header class="head">'+(back?'<button class="iconbtn" data-a="back" aria-label="Wstecz">'+ICON.back+'</button>':'')+'<div class="t"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'+(V.view==='guide'?'':'<button class="iconbtn" data-a="guide" aria-label="Poradnik: jak zrobić odbiór">'+ICON.book+'</button>')+(back?'':'<button class="iconbtn" data-a="go" data-v="settings" aria-label="Ustawienia i Twoje dane">'+ICON.gear+'</button>')+'</header>'}
-function tabs(active){var o=od(),n=o?o.defects.length:0;return'<nav class="tabs">'+[['rooms','Odbiór',ICON.check],['defects','Usterki'+(n?' ('+n+')':''),ICON.list],['deadlines','Terminy',ICON.clock],['letters','Pisma',ICON.doc]].map(function(t){return'<button class="'+(active===t[0]?'on':'')+'" data-a="go" data-v="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>'}
+function tabs(active){var o=od(),n=o?o.defects.length:0;return'<nav class="tabs">'+[['rooms','Odbiór',ICON.check],['defects','Usterki'+(n?' ('+n+')':''),ICON.list],['deadlines','Terminy',ICON.clock],['letters','Pisma',ICON.doc],['ai','AI',ICON_AI]].map(function(t){return'<button class="'+(active===t[0]?'on':'')+'" data-a="go" data-v="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</nav>'}
 
 function vHome(){var h=header('BezUsterek','Twoje odbiory');h+='<main>';
 if(!S.odbiory.length){h+='<h1>Odbierz mieszkanie sam, bez stresu</h1><p class="muted" style="font-size:15px">Aplikacja poprowadzi Cię pokój po pokoju, zbierze usterki ze zdjęciami, przygotuje listę do protokołu i przypilnuje terminów dewelopera.</p>'+
@@ -686,7 +807,7 @@ if(!S.odbiory.length){h+='<h1>Odbierz mieszkanie sam, bez stresu</h1><p class="m
 S.odbiory.forEach(function(o){var tot=0,done=0;o.rooms.forEach(function(r){r.items.forEach(function(i){tot++;if(isDone(i))done++})});var dl=deadlines(o);
 h+='<button class="card tap" data-a="open" data-v="'+o.id+'"><div class="row between" style="width:100%"><h3 class="grow">'+esc(o.apt||'Odbiór bez adresu')+(o.unit?' / '+esc(o.unit):'')+'</h3><span class="badge'+(o.defects.length?' def':'')+'">'+o.defects.length+' '+pl(o.defects.length,'usterka','usterki','usterek')+'</span></div><span class="muted">'+esc(TYPES[o.type]||'')+' · odbiór '+fmt(o.dateOdbior)+'</span><div class="bar" style="width:100%"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div>'+(dl&&(dl.respOver||dl.fixOver)?'<span class="badge def">Deweloper przekroczył termin</span>':'')+'</button>'});
 h+='<button class="btn main" data-a="newod">+ Nowy odbiór</button>';h+='<button class="card tap" data-a="practice"><div class="row" style="width:100%"><h3 class="grow">Przećwicz odbiór w domu</h3><span class="badge">Tryb próbny</span></div><span class="muted">Przejdź wszystkie punkty krok po kroku, z rysunkami i podpowiedziami. Nic się nie zapisuje.</span></button>';h+='<button class="card tap" data-a="guide"><div class="row" style="width:100%">'+ICON.book+'<h3 class="grow">Jak zrobić odbiór krok po kroku</h3><span class="badge ok">Poradnik</span></div><span class="muted">Przygotowanie, sam odbiór, protokół i co robić, gdy deweloper zwleka. Plus sprawdzone artykuły i tekst ustawy.</span></button>';
-h+='<p class="muted">Dane i zdjęcia są zapisywane tylko na tym urządzeniu. Nie wysyłamy ich na żaden serwer. Wyjątek: gdy sam użyjesz asystenta AI, wybrane zdjęcie lub dokument trafia do dostawcy AI przez Twój klucz. Zrób kopię zapasową w ustawieniach.</p>'+(aiOn()?'':'<button class="link" data-a="go" data-v="settings">✨ Asystent AI: dodaj darmowy klucz Gemini →</button>')+'</main>';return h}
+h+='<p class="muted">Dane i zdjęcia są zapisywane tylko na tym urządzeniu. Nie wysyłamy ich na żaden serwer. Wyjątek: gdy sam użyjesz asystenta AI, wybrane zdjęcie lub dokument trafia do dostawcy AI przez Twój klucz. Zrób kopię zapasową w ustawieniach.</p>'+(aiOn()?'':kwLink('✨ Asystent AI: 🔑 darmowy klucz (2 min) →'))+'</main>';return h}
 
 function vEditOd(){var o=V.editOd,isNew=!o.id;var h=header(isNew?'Nowy odbiór':'Dane odbioru','',true)+'<main>';
 h+='<div class="card"><div class="field"><label class="l" for="f-apt">Adres</label><input class="in" id="f-apt" data-e="apt" value="'+esc(o.apt)+'" placeholder="np. ul. Słoneczna 12, Radomsko" autocomplete="street-address"></div>'+
@@ -723,7 +844,7 @@ function vDefect(){var o=od(),d=V.draft,r=findRoom(o,d.roomId);if(d.manual===und
 h+='<div class="photos">'+d.photos.map(function(p){return'<div class="ph"><img data-ph="'+p+'" alt="Zdjęcie usterki"><button data-a="delphoto" data-v="'+p+'" aria-label="Usuń zdjęcie">×</button><button class="ed" style="top:auto;bottom:4px" data-a="annot" data-v="'+p+'">Zaznacz</button></div>'}).join('')+
 '<label class="addphoto">'+ICON.cam+'<span>Dodaj zdjęcie</span><input type="file" accept="image/*" capture="environment" data-a="photo" multiple></label></div>';
 var KK=d.label?howFor(d.label).kinds:[];if(!KK.length)KK=QUICK;d.places=d.places||[];
-if(aiOn())h+='<button class="btn aib" data-a="aidefect">✨ Opisz usterkę z AI'+(d.photos.length?'':' (najpierw zdjęcie)')+'</button>';
+h+=aiOn()?'<button class="btn aib" data-a="aidefect">✨ Opisz z AI'+(d.photos.length?'':' (najpierw 📷)')+'</button>':'<p class="muted" style="font-size:13px">✨ Opis ze zdjęcia przez AI: '+kwLink()+'</p>';
 if(d.ai)h+='<div class="aibox"><b>Propozycja AI</b>'+(d.ai.conf?' · pewność: '+esc(d.ai.conf):'')+'. Sprawdź opis i popraw, jeśli trzeba.'+(d.ai.warn?'<br>'+esc(d.ai.warn):'')+'</div>';
 var exd=findDefect(o,d.id);if(exd&&exd.devReason)h+='<div class="note">Odpowiedź dewelopera: '+esc(exd.devReason)+(exd.devDeadline?' · termin naprawy: '+fmt(exd.devDeadline):'')+'</div>';
 if(plans(o).length){var pp_=d.pin&&plans(o).filter(function(x){return x.id===d.pin.planId})[0];h+='<button class="btn'+(pp_?' ok':' ghost')+'" data-a="pinopen">'+(pp_?'✓ Zaznaczone na rzucie ('+esc(pp_.name)+') – zmień':'Zaznacz na rzucie')+'</button>'}
@@ -758,7 +879,7 @@ h+='<div class="card"><div class="row between"><h3>Odpowiedź na usterki</h3><b 
 h+='<div class="card"><div class="row between"><h3>Usunięcie usterek</h3><b style="font-size:13px" class="'+(dl.fixOver?'late-t':'ok-t')+'">'+(dl.open?leftTxt(dl.dl30):'wszystko załatwione')+'</b></div><p class="muted">30 dni od podpisania protokołu · do '+fmt(dl.r30)+' · otwarte: '+dl.open+'</p>'+bar(dl.passed,30,dl.fixOver)+'<button class="btn ghost" data-a="ics30">Dodaj termin do kalendarza</button></div>';
 if(dl.fixOver)h+='<div class="alert"><b>Minął termin na usunięcie usterek</b><p style="font-size:13px">Deweloper miał czas do '+fmt(dl.r30)+'. Przygotowaliśmy wezwanie do usunięcia wad.</p><button class="btn org" data-a="goletter" data-v="wezwanie">Przygotuj wezwanie</button></div>';
 else if(dl.respOver)h+='<div class="alert"><b>Deweloper nie odpowiedział w 14 dni</b><p style="font-size:13px">Brak oświadczenia w terminie oznacza, że wady uznaje się za uznane. Warto to oficjalnie zakomunikować.</p><button class="btn org" data-a="goletter" data-v="uznanie">Przygotuj zawiadomienie</button></div>';
-if(o.defects.length)h+=aiOn()?'<div class="card"><h3>Deweloper odpowiedział na piśmie?</h3><p class="muted">Zrób zdjęcia stron pisma albo wybierz PDF. AI dopasuje odpowiedź do Twoich usterek i zaproponuje statusy, a Ty je sprawdzisz.</p><label class="btn aib">✨ Wczytaj odpowiedź dewelopera (AI)<input type="file" accept="image/*,application/pdf,.pdf" multiple data-a="airespfile" style="display:none"></label></div>':'<p class="muted">Z asystentem AI aplikacja przeczyta pismo dewelopera i ustawi statusy usterek. <button class="link" data-a="go" data-v="settings">Włącz AI w ustawieniach →</button></p>';
+if(o.defects.length)h+=aiOn()?'<div class="card"><h3>✉️ Deweloper odpowiedział?</h3><p class="muted">📷 Zdjęcia stron albo PDF → AI proponuje statusy → Ty sprawdzasz.</p><label class="btn aib">✨ Wczytaj pismo (AI)<input type="file" accept="image/*,application/pdf,.pdf" multiple data-a="airespfile" style="display:none"></label></div>':'<p class="muted" style="font-size:13px">✉️ Pismo dewelopera przez AI: '+kwLink()+'</p>';
 h+='<p class="muted">Ustaw status każdej usterki (uznana, odrzucona, naprawiona) w zakładce Usterki. Aplikacja liczy terminy, gdy ją otworzysz. Żeby dostać przypomnienie w telefonie, dodaj terminy do kalendarza.</p>';
 h+='<button class="btn" data-a="changesign">Zmień datę podpisania protokołu</button>';
 return h+'</main>'+tabs('deadlines')}
@@ -824,7 +945,7 @@ return h+'</main>'}
 
 function vSettings(){var p=S.profile,h=header('Ustawienia','',true)+'<main>';
 h+='<div class="card"><h3>Twoje dane do pism</h3><div class="field"><label class="l" for="p-name">Imię i nazwisko</label><input class="in" id="p-name" data-p="name" value="'+esc(p.name)+'" autocomplete="name"></div><div class="field"><label class="l" for="p-addr">Adres do korespondencji</label><textarea class="in" id="p-addr" data-p="address" style="min-height:70px" autocomplete="street-address">'+esc(p.address)+'</textarea></div><div class="field"><label class="l" for="p-city">Miejscowość (do daty w piśmie)</label><input class="in" id="p-city" data-p="city" value="'+esc(p.city)+'" autocomplete="address-level2"></div><div class="field"><label class="l" for="p-tel">Telefon (opcjonalnie)</label><input class="in" id="p-tel" data-p="phone" value="'+esc(p.phone)+'" type="tel" autocomplete="tel"></div><div class="field"><label class="l" for="p-mail">E-mail (opcjonalnie)</label><input class="in" id="p-mail" data-p="email" value="'+esc(p.email)+'" type="email" autocomplete="email"></div><p class="muted">Zapisuje się automatycznie, tylko na tym urządzeniu.</p></div>';
-h+=vAiCard();
+h+='<button class="card tap" data-a="go" data-v="ai"><div class="row" style="width:100%"><h3 class="grow">✨ Asystent AI</h3><span class="badge'+(aiOn()?' ok">● włączony':'">wyłączony')+'</span></div><span class="muted">🔑 Klucze Gemini i Claude, 🩺 test, 📋 dziennik → zakładka AI</span></button>';
 h+='<div class="card"><h3>Kopia zapasowa</h3><p class="muted">Dane są tylko na tym telefonie. Przy zmianie telefonu, czyszczeniu przeglądarki albo przejściu z przeglądarki na zainstalowaną aplikację zrób kopię i wczytaj ją w nowym miejscu.</p><button class="btn" data-a="export">Zapisz kopię do pliku</button><label class="btn">Wczytaj kopię z pliku<input type="file" accept=".json,application/json" data-a="import" style="display:none"></label></div>';
 if(hasTTS)h+='<div class="card"><h3>Podpowiedzi głosowe</h3><label class="chk"><input type="checkbox" data-a="autovoice"'+(S.voice?' checked':'')+'><span>W trybie krok po kroku czytaj na głos każdy punkt. Głos jest wbudowany w telefon i działa bez internetu.</span></label></div>';
 h+='<div class="card"><h3>Zainstaluj na telefonie</h3><p class="muted">Android (Chrome): menu ⋮ → „Dodaj do ekranu głównego”. iPhone (Safari): przycisk Udostępnij → „Do ekranu początkowego”. Aplikacja działa też bez internetu.</p>'+(deferredPrompt?'<button class="btn ghost" data-a="install">Zainstaluj teraz</button>':'')+'</div>';
@@ -833,9 +954,9 @@ h+='<div class="card"><h3>O aplikacji</h3><p class="muted">BezUsterek – wersja
 h+='<button class="btn danger" data-a="wipe">Usuń wszystkie dane z tego urządzenia</button>';
 return h+'</main>'}
 
-function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&v!=='guide'&&v!=='prep'&&!(v==='walk'&&V.practice)&&!od())v=V.view='home';
+function render(){var v=V.view;if(v!=='home'&&v!=='settings'&&v!=='editod'&&v!=='guide'&&v!=='prep'&&v!=='ai'&&!(v==='walk'&&V.practice)&&!od())v=V.view='home';
 if(v!=='walk'&&v!=='defect'&&v!=='annot')hush();if(REC&&v!=='voice'&&v!=='defect')stopListen();
-var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings,guide:vGuide,walk:vWalk,presign:vPresign,prep:vPrep,annot:vAnnot,plan:vPlan,pinpick:vPinPick,planpdf:vPlanPdf,measure:vMeasure,airesp:vAiResp,voice:vVoice}[v]();
+var html={home:vHome,editod:vEditOd,rooms:vRooms,room:vRoom,defect:vDefect,defects:vDefects,deadlines:vDeadlines,letters:vLetters,settings:vSettings,guide:vGuide,walk:vWalk,presign:vPresign,prep:vPrep,annot:vAnnot,plan:vPlan,pinpick:vPinPick,planpdf:vPlanPdf,measure:vMeasure,airesp:vAiResp,voice:vVoice,ai:vAi}[v]();
 var app=document.getElementById('app');app.innerHTML=html;fillPhotos();window.scrollTo(0,V.keepScroll||0);V.keepScroll=0;
 keepAwake(v==='walk'||v==='room'||v==='defect');if(v==='annot')annInit();if(v==='planpdf')pdfThumbs();
 if(v==='walk'){var L=walkList(wOd()),cur=L[V.walk.idx];if(cur&&S.voice&&V.walk.spoken!==cur.i.id){V.walk.spoken=cur.i.id;speak(readText(cur.i))}}}
@@ -845,6 +966,7 @@ if(v==='walk'){hush();if(V.practice){V.practice=false;go(V.walkFrom==='prep'?'pr
 if(v==='annot'){if(AN&&AN.u)URL.revokeObjectURL(AN.u);AN=null;go('defect');return}
 if(v==='presign'){go('rooms');return}
 if(v==='pinpick'){go('defect');return}
+if(v==='ai'){go(od()?'rooms':'home');return}
 if(v==='voice'){stopListen();go(V.voiceFrom&&V.voiceFrom!=='voice'?V.voiceFrom:'rooms');return}
 if(v==='airesp'){V.aiResp=null;go('deadlines');return}
 if(v==='planpdf'){V.pdfDoc=null;go('plan');return}
@@ -880,12 +1002,17 @@ case'vlisten':if(REC){stopListen();break}V.voice.add=false;voiceListen();break;
 case'vsave':voiceSave(false);break;
 case'vphoto':voiceSave(true);break;
 case'dictate':if(REC){stopListen();break}var dta=document.getElementById('f-note'),base=(V.draft.note||'').replace(/\s+$/,'');listen({onText:function(t){if(dta)dta.value=(base?base+' ':'')+t},onEnd:function(fin){var t=fin||'';if(!t)return;V.draft.note=(base?base+(/[.,]$/.test(base)?' ':', '):'')+t;V.draft.manual=true;if(dta)dta.value=V.draft.note}});break;
-case'aiprov':V.aiProv=v;var kv=document.getElementById('f-key').value,kn=document.getElementById('f-keyname').value;V.keepScroll=window.scrollY;render();document.getElementById('f-key').value=kv;document.getElementById('f-keyname').value=kn;break;
-case'aiadd':var kk=document.getElementById('f-key').value.trim().replace(/\s/g,''),knm=document.getElementById('f-keyname').value.trim();if(kk.length<20){toast('Wklej cały klucz API');break}var A_=aiS();if(A_.keys.some(function(x){return x.key===kk})){toast('Ten klucz już jest na liście');break}var pv=V.aiProv||'gemini',gp=guessProv(kk);if(gp&&gp!==pv){pv=gp;toast('To klucz '+(gp==='gemini'?'Gemini':'Claude')+' – ustawiono dostawcę')}var NK={id:uid(),key:kk,name:knm,prov:pv,st:null};A_.keys.push(NK);save();V.keepScroll=window.scrollY;aiTest(NK).then(function(ok){toast(ok?'Klucz działa':'Klucz nie działa: '+NK.err)});break;
-case'aitest':var TK=aiS().keys.filter(function(x){return x.id===v})[0];if(TK){V.keepScroll=window.scrollY;aiTest(TK).then(function(ok){toast(ok?'Klucz działa':'Klucz nie działa: '+TK.err)})}break;
-case'aitestall':V.keepScroll=window.scrollY;aiS().keys.reduce(function(pr,K){return pr.then(function(){return aiTest(K)})},Promise.resolve()).then(function(){var n=aiS().keys.filter(function(x){return x.st==='ok'}).length;toast('Działa '+n+' z '+aiS().keys.length)});break;
-case'aiup':var AK=aiS().keys,ui_=AK.map(function(x){return x.id}).indexOf(v);if(ui_>0){var t_=AK[ui_-1];AK[ui_-1]=AK[ui_];AK[ui_]=t_;save();V.keepScroll=window.scrollY;render()}break;
-case'aidel':if(confirmBox('Usunąć ten klucz z aplikacji? (Nie usuwa go z konta u dostawcy.)')){aiS().keys=aiS().keys.filter(function(x){return x.id!==v});save();V.keepScroll=window.scrollY;render()}break;
+case'kw':openKw();break;
+case'aikeys':var ac_=document.getElementById('ai');if(ac_)ac_.scrollIntoView({behavior:'smooth',block:'start'});break;
+case'aiplango':go('measure');aiPlan();break;
+case'kwclose':closeKw();break;
+case'kwadd':kwAddKey(document.getElementById('kwKey').value);break;
+case'kwpaste':(async function(){try{var t=await navigator.clipboard.readText();if(!t||!t.trim())throw 0;document.getElementById('kwKey').value=t.trim();kwAddKey(t)}catch(x){document.getElementById('kwStatus').innerHTML='<span class="muted">Nie mam dostępu do schowka. Przytrzymaj pole wyżej, wybierz „Wklej” i dotknij ✓.</span>';document.getElementById('kwKey').focus()}})();break;
+case'kadd':var ki=document.getElementById(v==='gemini'?'gKeyNew':'cKeyNew'),ad=addKey(v,ki.value);if(ad){ki.value='';V.keepScroll=window.scrollY;render();testKey(ad.prov,ad.k.id)}break;
+case'ktest':var kt=v.split(':');testKey(kt[0],kt[1]);break;
+case'kup':var ku=v.split(':'),arr=aiS().keys[ku[0]],kj=arr.map(function(x){return x.id}).indexOf(ku[1]);if(kj>0){var tt=arr[kj-1];arr[kj-1]=arr[kj];arr[kj]=tt;save();V.keepScroll=window.scrollY;render()}break;
+case'kdel':if(!b.dataset.armed){b.dataset.armed=1;b.textContent='✓?';b.style.color='var(--org-d)';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='🗑';b.style.color=''}},2500);break}var kd=v.split(':');aiS().keys[kd[0]]=aiS().keys[kd[0]].filter(function(x){return x.id!==kd[1]});save();V.keepScroll=window.scrollY;render();break;
+case'aidiag':b.disabled=true;aiDiag().catch(function(){});break;
 case'aicancel':if(AIRUN)AIRUN.ac.abort();break;
 case'aidefect':aiDefect();break;
 case'aiplan':aiPlan();break;
@@ -951,11 +1078,12 @@ else if(t.hasAttribute('data-v')&&V.voice){var vk=t.getAttribute('data-v');if(vk
 else if(t.hasAttribute('data-r')){if(V.aiResp)V.aiResp.date=t.value}
 else if(t.hasAttribute('data-m')){var mo=od(),mk=t.getAttribute('data-m').split(':');mo.measure=mo.measure||{};var mm=mo.measure[mk[0]]||(mo.measure[mk[0]]={});mm[mk[1]]=t.value;save();var mr=document.getElementById('mr-'+mk[0]);if(mr)mr.innerHTML=mRes(mm);var ms=document.getElementById('msum');if(ms)ms.innerHTML=mSumHtml(mo)}});
 
+document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var t=e.target;if(t.id==='gKeyNew'||t.id==='cKeyNew'){e.preventDefault();var bb=t.parentNode.querySelector('[data-a=kadd]');if(bb)bb.click()}else if(t.id==='kwKey'){e.preventDefault();kwAddKey(t.value)}});
 document.addEventListener('change',function(e){var t=e.target;
 if(t.getAttribute('data-a')==='autovoice'){S.voice=t.checked;save();if(V.view!=='walk'){if(S.voice)speak('Podpowiedzi głosowe są włączone.');return}if(S.voice){var L0=walkList(wOd()),c0=L0[V.walk.idx];if(c0){V.walk.spoken=c0.i.id;speak(readText(c0.i))}}else hush();var sb=document.querySelector('[data-a=speak]');if(sb)sb.classList.toggle('on',S.voice);return}
 if(t.hasAttribute('data-vs')&&V.voice){var vp=V.voice.p||(V.voice.p={});vp[t.getAttribute('data-vs')]=t.value||null;if(t.getAttribute('data-vs')==='roomId')vp.itemId=null;V.keepScroll=window.scrollY;render();return}
 if(t.id==='f-vtxt'&&V.voice&&t.value.trim()){V.voice.txt=t.value.trim();V.voice.p=parseVoice(od(),V.voice.txt,V.voice.ctx);V.keepScroll=window.scrollY;render();return}
-if(t.getAttribute('data-a')==='aimode'){aiS().mode=t.value;save();return}
+if(t.getAttribute('data-a')==='aiphotofile'&&t.files&&t.files[0]){aiPhotoNew(t.files[0]);t.value='';return}
 if(t.getAttribute('data-a')==='airespfile'&&t.files&&t.files.length){aiRespFiles(Array.prototype.slice.call(t.files));t.value='';return}
 if(t.getAttribute('data-a')==='planfile'&&t.files&&t.files[0]){planFromFile(t.files[0]);t.value='';return}
 if(t.getAttribute('data-a')==='pack'){S.prep=S.prep||{};S.prep[t.getAttribute('data-v')]=t.checked;save();V.keepScroll=window.scrollY;render();return}
@@ -986,7 +1114,7 @@ withPins.forEach(function(P,k){if(urlsP[k])extra+='<div class="pg"><h2>Rzut z za
 printHtml('<h1>Wykaz wad i usterek – odbiór lokalu</h1><p>'+esc(o.apt)+(o.unit?', lokal '+esc(o.unit):'')+'<br>Deweloper: '+esc(o.dev||'—').replace(/\n/g,', ')+'<br>Data odbioru: '+fmt(o.dateOdbior)+'<br>Nabywca: '+esc(S.profile.name||'—')+'</p><table><thead><tr><th style="width:24pt">Lp.</th><th style="width:110pt">Pomieszczenie</th><th>Opis wady</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">Brak wad</td></tr>')+'</tbody></table>'+mx+'<p style="margin-top:24pt">Podpis nabywcy: ...............................&nbsp;&nbsp;&nbsp;&nbsp; Podpis przedstawiciela dewelopera: ...............................</p><p class="foot">Załącznik do protokołu odbioru. Przygotowano w aplikacji BezUsterek.</p>'+extra)})}
 function blobToData(b){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(b)})}
 function exportData(){var ids=[];S.odbiory.forEach(function(o){o.defects.forEach(function(d){ids=ids.concat(d.photos)});(o.plans||[]).forEach(function(P){ids.push(P.photo)})});toast('Przygotowuję kopię…');
-Promise.all(ids.map(function(id){return phGet(id).then(function(b){return b?blobToData(b).then(function(u){return[id,u]}):null})})).then(function(pairs){var photos={};pairs.forEach(function(p){if(p)photos[p[0]]=p[1]});var S2=JSON.parse(JSON.stringify(S));if(S2.ai)S2.ai.keys=[];download(new Blob([JSON.stringify({app:'bezusterek',v:1,date:new Date().toISOString(),state:S2,photos:photos})],{type:'application/json'}),'bezusterek-kopia-'+iso(new Date())+'.json')})}
+Promise.all(ids.map(function(id){return phGet(id).then(function(b){return b?blobToData(b).then(function(u){return[id,u]}):null})})).then(function(pairs){var photos={};pairs.forEach(function(p){if(p)photos[p[0]]=p[1]});var S2=JSON.parse(JSON.stringify(S));if(S2.ai)S2.ai.keys={gemini:[],claude:[]};download(new Blob([JSON.stringify({app:'bezusterek',v:1,date:new Date().toISOString(),state:S2,photos:photos})],{type:'application/json'}),'bezusterek-kopia-'+iso(new Date())+'.json')})}
 function importData(file){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.app!=='bezusterek'||!d.state)throw 0;if(!confirmBox('Wczytać kopię? Obecne dane na tym urządzeniu zostaną zastąpione.'))return;
 phClear().then(function(){var ps=Object.keys(d.photos||{}).map(function(id){return fetch(d.photos[id]).then(function(x){return x.blob()}).then(function(b){return phSet(id,b)})});return Promise.all(ps)}).then(function(){var keep=S.ai;S=d.state;if(keep){S.ai=S.ai||{};S.ai.keys=keep.keys;S.ai.consent=keep.consent}urls={};save();go('home');toast('Kopia wczytana')})}catch(x){toast('To nie jest plik kopii BezUsterek')}};r.readAsText(file)}
 var persistAsked=false;function askPersist(){if(persistAsked)return;persistAsked=true;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}
