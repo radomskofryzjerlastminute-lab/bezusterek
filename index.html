@@ -88,7 +88,7 @@ button.cta{border:0;cursor:pointer;font:inherit}
 <span class="pill">⛑️ Wersja beta · bezpłatnie</span>
 <h1>Odbierz mieszkanie od dewelopera <em>sam</em> i nie daj się zbyć</h1>
 <p class="lead">Aplikacja w telefonie prowadzi Cię przez odbiór pokój po pokoju, zbiera usterki ze zdjęciami, robi protokół PDF, pilnuje terminów dewelopera i przygotowuje gotowe pisma, gdy coś pójdzie nie tak.</p>
-<div class="ctas"><a class="cta" href="app.html">📋 Otwórz aplikację</a><span class="small">Działa w przeglądarce. Bez zakładania konta.</span></div>
+<div class="ctas"><a class="cta" href="app.html">📋 Otwórz aplikację</a><button class="btn" id="inst-btn" type="button" style="margin-top:0;display:none">📲 Zainstaluj</button><span class="small">Działa w przeglądarce. Bez zakładania konta.</span></div>
 </div>
 <div class="shots">
 <img class="shot" src="ekran-odbior.jpg" alt="Ekran aplikacji: lista pomieszczeń z postępem sprawdzania" width="585" height="1170">
@@ -198,7 +198,7 @@ button.cta{border:0;cursor:pointer;font:inherit}
 <script>
 (function(){var u='https://odbior.radomskolastminute.pl/',t='BezUsterek – bezpłatna aplikacja do odbioru mieszkania od dewelopera.',m=document.getElementById('share-msg');
 function cp(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='Link skopiowany.'},function(){m.textContent=u})}
-document.getElementById('copy-btn').onclick=cp;
+document.getElementById('copy-btn').onclick=cp;var dp=null,ib=document.getElementById('inst-btn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='inline-flex'});ib.onclick=function(){if(dp){dp.prompt();dp=null;ib.style.display='none'}};if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 document.getElementById('share-btn').onclick=function(){if(navigator.share)navigator.share({title:'BezUsterek',text:t,url:u}).catch(function(){});else cp()};})();
 </script>
 </body>
