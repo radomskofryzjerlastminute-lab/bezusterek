@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BezUsterek – aplikacja do odbioru mieszkania od dewelopera</title>
 <meta name="description" content="Bezpłatna aplikacja do samodzielnego odbioru mieszkania od dewelopera: listy kontrolne pokój po pokoju, usterki ze zdjęciami, protokół PDF, pilnowanie terminów 14 i 30 dni i gotowe pisma.">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#1F2328">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,82 +13,141 @@
 <meta property="og:description" content="Listy kontrolne, usterki ze zdjęciami, protokół PDF, terminy dewelopera i gotowe pisma. Bezpłatnie, w telefonie.">
 <meta property="og:image" content="ekran-usterki.jpg">
 <style>
-:root{--ink:#16201C;--muted:#5B6560;--line:#E3E8E5;--bg:#F6F7F5;--teal:#0F766E;--teal-d:#0B5A54;--teal-l:#E6F2F0;--org:#B45309}
+:root{--ink:#1F2328;--muted:#5E5A52;--line:#E2DDD2;--bg:#F4F2ED;--yel:#F5B400;--yel-d:#7A5600;--yel-l:#FFF1C2;--blue:#1B4F8C;--brick:#B4442A;--org:#D9480F;--stripe:repeating-linear-gradient(-45deg,#1F2328 0 12px,#F5B400 12px 24px)}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-a{color:var(--teal)}a:hover{color:var(--teal-d)}
+a{color:var(--yel-d)}a:hover{color:var(--ink)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{padding:16px 0}
+header.top{padding:14px 0;background:var(--ink);color:#fff;position:relative}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:var(--stripe)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;color:var(--ink);text-decoration:none}
-.logo img{width:36px;height:36px;border-radius:9px}
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:24px 0 64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;color:#fff;text-decoration:none}
+.logo:hover{color:#fff}
+.logo img{width:38px;height:38px;border-radius:9px}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--yel);letter-spacing:0}
+.herobg{background-color:#EEF3F9;background-image:linear-gradient(rgba(27,79,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,79,140,.07) 1px,transparent 1px);background-size:24px 24px;padding-top:8px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:40px 20px 24px}
 .hero-text{flex:1 1 440px;min-width:0}
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px}
-.lead{font-size:18px;color:#3E4843;margin:0 0 24px;max-width:560px}
-.pill{display:inline-block;font-size:13px;font-weight:600;background:var(--teal-l);color:var(--teal-d);padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
-.cta:hover{background:var(--teal-d)}
-.cta,.cta:hover,.cta:visited{color:#fff!important}
-.cta.small{min-height:44px;padding:0 16px;font-size:15px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yel) 62%)}
+.lead{font-size:18px;color:#45413A;margin:0 0 24px;max-width:560px}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;background:var(--ink);color:var(--yel);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:12px;background:var(--yel);color:var(--ink);font-weight:800;text-decoration:none;font-size:17px;box-shadow:0 3px 0 #C08C00}
+.cta:hover{background:#FFC21A}
+.cta,.cta:hover,.cta:visited{color:var(--ink)!important}
+.cta.small{min-height:42px;padding:0 16px;font-size:15px;box-shadow:none}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .small{font-size:13px;color:var(--muted)}
 .shots{flex:0 1 auto;margin:0 auto;display:flex;gap:16px;align-items:flex-start}
-.shot{width:min(260px,42vw);height:auto;border-radius:28px;border:8px solid #1D2522;box-shadow:0 20px 50px rgba(22,32,28,.18);display:block;background:#fff}
+.shot{width:min(260px,42vw);height:auto;border-radius:28px;border:8px solid #1F2328;box-shadow:0 20px 50px rgba(31,35,40,.22);display:block;background:#fff}
 .shot.second{margin-top:48px}
+.site{display:block;width:100%;height:auto;max-height:200px}
+.tape{height:10px;background:var(--stripe)}
 section{padding:56px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.5px;margin:0 0 24px;line-height:1.15}
+section h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.5px;margin:0 0 24px;line-height:1.15;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";flex:none;width:10px;height:30px;border-radius:2px;background:var(--stripe)}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
 .card h3{margin:0 0 6px;font-size:17px}
-.card p{margin:0;color:#3E4843;font-size:15px}
+.card p{margin:0;color:#45413A;font-size:15px}
+.ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;background:var(--yel-l)}
+.ic.b{background:#E1EBF7}.ic.r{background:#F7E4DD}.ic.o{background:#FFE9DC}.ic.g{background:#E5F3E5}.ic.v{background:#EDE7F6}.ic.c{background:#ECE9E3}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;margin:0;list-style:none}
-.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
-.steps li::before{content:counter(s);display:flex;width:32px;height:32px;border-radius:9px;background:var(--teal-l);color:var(--teal-d);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s;border-top:6px solid var(--yel)}
+.steps li::before{content:counter(s);display:flex;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--yel);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
 .steps b{display:block;margin-bottom:4px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.theme{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.theme img{width:min(220px,100%);height:auto;border-radius:22px;border:6px solid #1F2328;display:block}
+.theme b{font-size:17px}.theme span{font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:18px;height:18px;border-radius:5px;display:block;border:1px solid rgba(0,0,0,.08)}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .price{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:4px 0 8px}
 .coffee{background:#FFF8EE;border-color:#F3DDBF}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #D5DBD7;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #D3CDBF;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;margin-top:14px}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
-details p{margin:10px 0 0;color:#3E4843}
-footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-@media (max-width:560px){.shot.second{display:none}.shot{width:min(300px,80vw)}}
+details p{margin:10px 0 0;color:#45413A}
+footer{padding:40px 0 48px;font-size:13px;color:#B8B3A7;background:var(--ink);position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--stripe)}
+footer a{color:var(--yel)}
+.cta.small{white-space:nowrap}
+@media (max-width:560px){.shot.second{display:none}.shot{width:min(300px,80vw)}.logo small{display:none}.site{min-height:110px;object-fit:cover}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><img src="icon-192.png" alt="">BezUsterek</a><a class="cta small" href="app.html">Otwórz aplikację</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./"><img src="icon-192.png" alt=""><span>BezUsterek<small>odbiór mieszkania od dewelopera</small></span></a><a class="cta small" href="app.html">Otwórz aplikację</a></div></header>
 
 <main>
+<div class="herobg">
 <div class="wrap hero">
 <div class="hero-text">
-<span class="pill">Wersja beta · bezpłatnie</span>
-<h1>Odbierz mieszkanie od dewelopera sam i nie daj się zbyć</h1>
+<span class="pill">⛑️ Wersja beta · bezpłatnie</span>
+<h1>Odbierz mieszkanie od dewelopera <em>sam</em> i nie daj się zbyć</h1>
 <p class="lead">Aplikacja w telefonie prowadzi Cię przez odbiór pokój po pokoju, zbiera usterki ze zdjęciami, robi protokół PDF, pilnuje terminów dewelopera i przygotowuje gotowe pisma, gdy coś pójdzie nie tak.</p>
-<div class="ctas"><a class="cta" href="app.html">Otwórz aplikację</a><span class="small">Działa w przeglądarce. Bez zakładania konta.</span></div>
+<div class="ctas"><a class="cta" href="app.html">📋 Otwórz aplikację</a><span class="small">Działa w przeglądarce. Bez zakładania konta.</span></div>
 </div>
 <div class="shots">
 <img class="shot" src="ekran-odbior.jpg" alt="Ekran aplikacji: lista pomieszczeń z postępem sprawdzania" width="585" height="1170">
 <img class="shot second" src="ekran-usterki.jpg" alt="Ekran aplikacji: lista usterek ze zdjęciami i tekst do protokołu" width="585" height="1170">
 </div>
 </div>
+<svg class="site" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rysunek: budynek w budowie z dźwigiem i rusztowaniem">
+<g fill="none" stroke="#1F2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 198H1200" stroke-width="4"/>
+<path d="M150 198V40h12v158M156 40V24M120 40h240M120 40l36-16 204 16M150 52l12 12M150 76l12 12M150 100l12 12M150 124l12 12M150 148l12 12M150 172l12 12M162 52l-12 12M162 76l-12 12M162 100l-12 12M162 124l-12 12M162 148l-12 12M162 172l-12 12"/>
+<path d="M330 40v34" stroke-dasharray="4 4"/><rect x="316" y="74" width="28" height="18" fill="#B4442A"/>
+<rect x="120" y="40" width="24" height="14" fill="#1F2328"/>
+</g>
+<g stroke="#1F2328" stroke-width="3" stroke-linejoin="round">
+<rect x="250" y="92" width="190" height="106" fill="#fff"/>
+<rect x="470" y="60" width="230" height="138" fill="#fff"/>
+<rect x="730" y="110" width="160" height="88" fill="#fff"/>
+</g>
+<g fill="#E1EBF7" stroke="#1F2328" stroke-width="2">
+<rect x="270" y="108" width="30" height="26"/><rect x="330" y="108" width="30" height="26"/><rect x="390" y="108" width="30" height="26"/>
+<rect x="270" y="152" width="30" height="26"/><rect x="390" y="152" width="30" height="26"/>
+<rect x="492" y="76" width="34" height="28"/><rect x="568" y="76" width="34" height="28"/><rect x="644" y="76" width="34" height="28"/>
+<rect x="492" y="120" width="34" height="28"/><rect x="568" y="120" width="34" height="28"/><rect x="644" y="120" width="34" height="28"/>
+<rect x="750" y="126" width="30" height="24"/><rect x="840" y="126" width="30" height="24"/>
+</g>
+<rect x="330" y="152" width="30" height="46" fill="#F5B400" stroke="#1F2328" stroke-width="2"/>
+<rect x="566" y="160" width="38" height="38" fill="#B4442A" stroke="#1F2328" stroke-width="2"/>
+<g stroke="#1B4F8C" stroke-width="2.5" fill="none"><path d="M700 60v138M716 60v138M700 100h16M700 140h16M700 180h16M700 60h16M700 80l16 20M716 120l-16 20M700 160l16 20"/></g>
+<g fill="#B4442A" stroke="#F4F2ED" stroke-width="2"><rect x="930" y="166" width="40" height="16"/><rect x="970" y="166" width="40" height="16"/><rect x="950" y="150" width="40" height="16"/><rect x="910" y="182" width="40" height="16"/><rect x="950" y="182" width="40" height="16"/><rect x="990" y="182" width="40" height="16"/></g>
+<g stroke="#1F2328" stroke-width="3" stroke-linejoin="round"><path d="M1060 198l14-34h24l14 34z" fill="#F5B400"/><path d="M1068 180h36" stroke-width="6" stroke="#1F2328"/></g>
+<g stroke="#1F2328" stroke-width="2.5"><path d="M760 110c0-18 10-28 26-28s26 10 26 28z" fill="#F5B400"/><path d="M752 110h68" stroke-width="4"/></g>
+<g stroke="#1F2328" stroke-width="3" fill="none"><path d="M40 198v-40h60v40M40 158l30-24 30 24"/><path d="M64 198v-18h12v18"/></g>
+<path d="M1140 198v-70M1124 140h32M1124 160h32" stroke="#1F2328" stroke-width="3"/>
+</svg>
+<div class="tape" aria-hidden="true"></div>
+</div>
 
 <section><div class="wrap">
 <h2>Co robi aplikacja</h2>
 <div class="grid3">
-<div class="card"><h3>Sprawdzaj ze mną, krok po kroku</h3><p>Jeden punkt na ekranie: rysunek, co zrobić, kiedy to usterka i jakie narzędzie wziąć. Duże przyciski do obsługi jedną ręką, podpowiedzi czytane na głos i ekran, który nie gaśnie.</p></div>
-<div class="card"><h3>Przygotowanie i próba w domu</h3><p>Lista rzeczy do zabrania, szacowany czas odbioru i tryb próbny, w którym przejdziesz wszystkie punkty na spokojnie, zanim pojedziesz do dewelopera.</p></div>
-<div class="card"><h3>Lista kontrolna na każde pomieszczenie</h3><p>Co sprawdzić i jak: od pionu ścian po ciąg w wentylacji. Osobne listy dla mieszkania w stanie deweloperskim, pod klucz i domu. Możesz dodać własne pomieszczenia i punkty.</p></div>
-<div class="card"><h3>Usterki ze zdjęciami</h3><p>Robisz zdjęcie, zaznaczasz usterkę kółkiem lub strzałką, wybierasz, co jest nie tak i gdzie, a aplikacja układa opis do protokołu. Przed podpisem lista kontrolna „Zanim podpiszesz”.</p></div>
-<div class="card"><h3>Rzut i pomiary</h3><p>Wgraj rzut z umowy (zdjęcie lub PDF) i zaznaczaj na nim usterki pinezkami. Wpisz swoje pomiary, a aplikacja porówna powierzchnię i wysokość z rzutem.</p></div>
-<div class="card"><h3>Protokół PDF</h3><p>Wykaz usterek ze zdjęciami, pomiarami i rzutem z ponumerowanymi usterkami, do wydruku albo zapisania jako PDF.</p></div>
-<div class="card"><h3>Terminy 14 i 30 dni</h3><p>Po podpisaniu protokołu deweloper ma 14 dni na odpowiedź i 30 dni na naprawę. Aplikacja liczy terminy i dodaje je do kalendarza w telefonie.</p></div>
-<div class="card"><h3>Gotowe pisma</h3><p>Zawiadomienie o uznaniu wad, wezwanie do usunięcia wad i zgłoszenie usterek po odbiorze, z Twoimi danymi i listą usterek.</p></div>
-<div class="card"><h3>Poradnik krok po kroku</h3><p>Jak przygotować się do odbioru, co sprawdzić, jak wypełnić protokół i co zrobić, gdy deweloper zwleka. Oparty na ustawie deweloperskiej, z linkami do przepisów i sprawdzonych artykułów.</p></div>
-<div class="card"><h3>Powiedz usterkę głosem</h3><p>Dotykasz mikrofonu i mówisz, np. „łazienka, pęknięta płytka przy wannie, 10 centymetrów”. Aplikacja sama przypisze pomieszczenie i punkt, wpisze opis i rozmiar. Ręce zostają wolne.</p></div>
-<div class="card"><h3>Asystent AI na darmowym kluczu</h3><p>Opis usterki ze zdjęcia, metraż z rzutu i odczyt odpowiedzi dewelopera działają na <b>Twoim własnym, darmowym kluczu</b> do sztucznej inteligencji Google (Gemini). Aplikacja przeprowadzi Cię przez jego założenie krok po kroku – bez karty i bez opłat. Darmowy klucz ma dzienne limity – możesz dodać kilka kluczy, a gdy jeden się wyczerpie, aplikacja użyje następnego.</p></div>
-<div class="card"><h3>Twoje dane zostają u Ciebie</h3><p>Wszystko zapisuje się tylko na Twoim telefonie, nic nie wysyłamy na nasz serwer. Wyjątek: gdy sam użyjesz asystenta AI, wybrane zdjęcie lub dokument trafia do dostawcy AI przez Twój klucz. Kopię zapasową zrobisz jednym przyciskiem.</p></div>
+<div class="card"><div class="ic" aria-hidden="true">⛑️</div><h3>Sprawdzaj ze mną, krok po kroku</h3><p>Jeden punkt na ekranie: rysunek, co zrobić, kiedy to usterka i jakie narzędzie wziąć. Duże przyciski do obsługi jedną ręką, podpowiedzi czytane na głos i ekran, który nie gaśnie.</p></div>
+<div class="card"><div class="ic c" aria-hidden="true">🧰</div><h3>Przygotowanie i próba w domu</h3><p>Lista rzeczy do zabrania, szacowany czas odbioru i tryb próbny, w którym przejdziesz wszystkie punkty na spokojnie, zanim pojedziesz do dewelopera.</p></div>
+<div class="card"><div class="ic b" aria-hidden="true">📋</div><h3>Lista kontrolna na każde pomieszczenie</h3><p>Co sprawdzić i jak: od pionu ścian po ciąg w wentylacji. Osobne listy dla mieszkania w stanie deweloperskim, pod klucz i domu. Możesz dodać własne pomieszczenia i punkty.</p></div>
+<div class="card"><div class="ic o" aria-hidden="true">📷</div><h3>Usterki ze zdjęciami</h3><p>Robisz zdjęcie, zaznaczasz usterkę kółkiem lub strzałką, wybierasz, co jest nie tak i gdzie, a aplikacja układa opis do protokołu. Przed podpisem lista kontrolna „Zanim podpiszesz”.</p></div>
+<div class="card"><div class="ic b" aria-hidden="true">📐</div><h3>Rzut i pomiary</h3><p>Wgraj rzut z umowy (zdjęcie lub PDF) i zaznaczaj na nim usterki pinezkami. Wpisz swoje pomiary, a aplikacja porówna powierzchnię i wysokość z rzutem.</p></div>
+<div class="card"><div class="ic c" aria-hidden="true">🖨️</div><h3>Protokół PDF</h3><p>Wykaz usterek ze zdjęciami, pomiarami i rzutem z ponumerowanymi usterkami, do wydruku albo zapisania jako PDF.</p></div>
+<div class="card"><div class="ic r" aria-hidden="true">⏱️</div><h3>Terminy 14 i 30 dni</h3><p>Po podpisaniu protokołu deweloper ma 14 dni na odpowiedź i 30 dni na naprawę. Aplikacja liczy terminy i dodaje je do kalendarza w telefonie.</p></div>
+<div class="card"><div class="ic g" aria-hidden="true">✉️</div><h3>Gotowe pisma</h3><p>Zawiadomienie o uznaniu wad, wezwanie do usunięcia wad i zgłoszenie usterek po odbiorze, z Twoimi danymi i listą usterek.</p></div>
+<div class="card"><div class="ic v" aria-hidden="true">📖</div><h3>Poradnik krok po kroku</h3><p>Jak przygotować się do odbioru, co sprawdzić, jak wypełnić protokół i co zrobić, gdy deweloper zwleka. Oparty na ustawie deweloperskiej, z linkami do przepisów i sprawdzonych artykułów.</p></div>
+<div class="card"><div class="ic o" aria-hidden="true">🎙️</div><h3>Powiedz usterkę głosem</h3><p>Dotykasz mikrofonu i mówisz, np. „łazienka, pęknięta płytka przy wannie, 10 centymetrów”. Aplikacja sama przypisze pomieszczenie i punkt, wpisze opis i rozmiar. Ręce zostają wolne.</p></div>
+<div class="card"><div class="ic v" aria-hidden="true">✨</div><h3>Asystent AI na darmowym kluczu</h3><p>Opis usterki ze zdjęcia, metraż z rzutu i odczyt odpowiedzi dewelopera działają na <b>Twoim własnym, darmowym kluczu</b> do sztucznej inteligencji Google (Gemini). Aplikacja przeprowadzi Cię przez jego założenie krok po kroku – bez karty i bez opłat. Darmowy klucz ma dzienne limity – możesz dodać kilka kluczy, a gdy jeden się wyczerpie, aplikacja użyje następnego.</p></div>
+<div class="card"><div class="ic g" aria-hidden="true">🔒</div><h3>Twoje dane zostają u Ciebie</h3><p>Wszystko zapisuje się tylko na Twoim telefonie, nic nie wysyłamy na nasz serwer. Wyjątek: gdy sam użyjesz asystenta AI, wybrane zdjęcie lub dokument trafia do dostawcy AI przez Twój klucz. Kopię zapasową zrobisz jednym przyciskiem.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Trzy wyglądy – wybierz swój</h2>
+<p style="margin:-8px 0 24px;color:#45413A;max-width:680px">Wygląd zmienisz jednym dotknięciem na ekranie startowym albo w ⚙️ Ustawieniach. Dane zostają bez zmian.</p>
+<div class="themes">
+<div class="theme"><img src="ekran-odbior.jpg" alt="Wygląd Plac budowy: grafitowy nagłówek, żółte akcenty i taśma ostrzegawcza" width="585" height="1170" loading="lazy"><div class="dots"><i style="background:#F5B400"></i><i style="background:#1F2328"></i><i style="background:#D9480F"></i></div><b>⛑️ Plac budowy</b><span>Żółty kask, grafit i taśma ostrzegawcza</span></div>
+<div class="theme"><img src="ekran-plan.jpg" alt="Wygląd Plan techniczny: granatowy nagłówek z siatką jak na rysunku technicznym" width="585" height="1170" loading="lazy"><div class="dots"><i style="background:#1B4F8C"></i><i style="background:#FFC83D"></i><i style="background:#EEF3F9"></i></div><b>📐 Plan techniczny</b><span>Granat i siatka jak na rysunku budowlanym</span></div>
+<div class="theme"><img src="ekran-cegla.jpg" alt="Wygląd Cegła i beton: szary nagłówek, ceglaste akcenty" width="585" height="1170" loading="lazy"><div class="dots"><i style="background:#B4442A"></i><i style="background:#5C6166"></i><i style="background:#ECE9E3"></i></div><b>🧱 Cegła i beton</b><span>Ceglasta czerwień i szary beton</span></div>
 </div>
 </div></section>
 
@@ -100,14 +159,14 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:13px;color
 <li><b>Przy podpisaniu</b>Skopiuj listę usterek do protokołu albo wydrukuj wykaz ze zdjęciami.</li>
 <li><b>Po odbiorze</b>Wpisz datę podpisania protokołu. Aplikacja przypomni o terminach i przygotuje pismo, jeśli deweloper się spóźni.</li>
 </ol>
-<p style="margin-top:24px"><a class="cta" href="app.html">Zaczynam odbiór</a></p>
+<p style="margin-top:24px"><a class="cta" href="app.html">🏗️ Zaczynam odbiór</a></p>
 </div></section>
 
 <section><div class="wrap">
 <h2>Inspektor czy aplikacja?</h2>
 <div class="cmp">
-<div class="card"><h3>Odbiór z inspektorem</h3><div class="price">300–600 zł</div><p>Fachowiec ze sprzętem przez 1,5–3 godziny. Dobry wybór przy dużych i drogich mieszkaniach.</p></div>
-<div class="card" style="border-color:var(--teal)"><h3>BezUsterek</h3><div class="price">0 zł</div><p>Bezpłatnie w wersji beta. Dla osób, które chcą odebrać mieszkanie same, a potem dopilnować terminów dewelopera.</p></div>
+<div class="card"><h3>👷 Odbiór z inspektorem</h3><div class="price">300–600 zł</div><p>Fachowiec ze sprzętem przez 1,5–3 godziny. Dobry wybór przy dużych i drogich mieszkaniach.</p></div>
+<div class="card" style="border:2px solid var(--yel)"><h3>⛑️ BezUsterek</h3><div class="price">0 zł</div><p>Bezpłatnie w wersji beta. Dla osób, które chcą odebrać mieszkanie same, a potem dopilnować terminów dewelopera.</p></div>
 <div class="card coffee"><h3>Aplikacja pomogła?</h3><p>Jeśli BezUsterek oszczędził Ci czasu albo pieniędzy, możesz wesprzeć jego rozwój dowolną kwotą.</p><a class="btn" href="https://buycoffee.to/radomskolastminute" target="_blank" rel="noopener">Wesprzyj na buycoffee.to</a></div>
 </div>
 <p class="small" style="margin-top:12px">Ceny odbioru z inspektorem to orientacyjne stawki rynkowe w 2026 r. Aplikacja nie zastępuje specjalistycznego sprzętu, np. kamery termowizyjnej.</p>
