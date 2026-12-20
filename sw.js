@@ -1,6 +1,6 @@
 // Praca offline: najpierw sieć, a bez internetu kopia z pamięci.
 // Podbij CACHE przy każdej zmianie plików.
-var CACHE = 'bezusterek-v13';
+var CACHE = 'bezusterek-v14';
 var FILES = ['./', 'index.html', 'app.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'ekran-odbior.jpg', 'ekran-usterki.jpg', 'ekran-plan.jpg', 'ekran-cegla.jpg'];
 
 self.addEventListener('install', function (e) {
