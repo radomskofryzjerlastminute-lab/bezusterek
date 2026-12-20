@@ -6,8 +6,9 @@
 <title>BezUsterek – aplikacja do odbioru mieszkania od dewelopera</title>
 <meta name="description" content="Bezpłatna aplikacja do samodzielnego odbioru mieszkania od dewelopera: listy kontrolne pokój po pokoju, usterki ze zdjęciami, protokół PDF, pilnowanie terminów 14 i 30 dni i gotowe pisma.">
 <meta name="theme-color" content="#1F2328">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="kask-32.png" sizes="32x32">
+<link rel="icon" href="kask-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="kask-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="BezUsterek – odbierz mieszkanie od dewelopera sam">
 <meta property="og:description" content="Listy kontrolne, usterki ze zdjęciami, protokół PDF, terminy dewelopera i gotowe pisma. Bezpłatnie, w telefonie.">
@@ -72,11 +73,13 @@ footer{padding:40px 0 48px;font-size:13px;color:#B8B3A7;background:var(--ink);po
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--stripe)}
 footer a{color:var(--yel)}
 .cta.small{white-space:nowrap}
+.share{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.share img{width:200px;height:200px;image-rendering:pixelated;border:1px solid var(--line);border-radius:12px}.share>div{flex:1 1 260px}
+button.cta{border:0;cursor:pointer;font:inherit}
 @media (max-width:560px){.shot.second{display:none}.shot{width:min(300px,80vw)}.logo small{display:none}.site{min-height:110px;object-fit:cover}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><img src="icon-192.png" alt=""><span>BezUsterek<small>odbiór mieszkania od dewelopera</small></span></a><a class="cta small" href="app.html">Otwórz aplikację</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./"><img src="kask-192.png" alt=""><span>BezUsterek<small>odbiór mieszkania od dewelopera</small></span></a><a class="cta small" href="app.html">Otwórz aplikację</a></div></header>
 
 <main>
 <div class="herobg">
@@ -174,6 +177,11 @@ footer a{color:var(--yel)}
 </div></section>
 
 <section><div class="wrap">
+<h2>Poleć znajomemu</h2>
+<div class="share"><img src="qr-bezusterek.svg" alt="Kod QR z linkiem do strony BezUsterek" width="200" height="200"><div><p style="margin:0 0 8px;font-size:17px">Ktoś z rodziny albo znajomych odbiera mieszkanie? Pokaż mu ten kod do zeskanowania aparatem telefonu albo wyślij link.</p><p class="small" style="margin:0 0 14px">odbior.radomskolastminute.pl</p><div class="ctas"><button class="cta small" id="share-btn" type="button">📤 Wyślij link</button><button class="btn" id="copy-btn" type="button" style="margin-top:0">📋 Kopiuj link</button></div><p class="small" id="share-msg" aria-live="polite" style="min-height:20px"></p></div></div>
+</div></section>
+
+<section><div class="wrap">
 <h2>Pytania</h2>
 <details><summary>Czy muszę coś instalować?</summary><p>Nie. Aplikacja działa w przeglądarce telefonu. Możesz ją dodać do ekranu głównego jak zwykłą aplikację: na Androidzie w Chrome menu ⋮ → „Dodaj do ekranu głównego”, na iPhonie w Safari przycisk Udostępnij → „Do ekranu początkowego”.</p></details>
 <details><summary>Gdzie są moje zdjęcia i dane?</summary><p>Tylko na Twoim telefonie, w pamięci przeglądarki. Nie wysyłamy ich nigdzie i nie zakładasz konta. Dlatego warto zrobić kopię zapasową w ustawieniach aplikacji, zanim zmienisz telefon albo wyczyścisz przeglądarkę.</p></details>
@@ -187,5 +195,11 @@ footer a{color:var(--yel)}
 <p style="margin:0 0 6px">BezUsterek · wersja beta. Wzory pism mają charakter poglądowy i nie są poradą prawną. Strona nie używa ciasteczek ani narzędzi analitycznych.</p>
 <p style="margin:0">Kontakt: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></p>
 </div></footer>
+<script>
+(function(){var u='https://odbior.radomskolastminute.pl/',t='BezUsterek – bezpłatna aplikacja do odbioru mieszkania od dewelopera.',m=document.getElementById('share-msg');
+function cp(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='Link skopiowany.'},function(){m.textContent=u})}
+document.getElementById('copy-btn').onclick=cp;
+document.getElementById('share-btn').onclick=function(){if(navigator.share)navigator.share({title:'BezUsterek',text:t,url:u}).catch(function(){});else cp()};})();
+</script>
 </body>
 </html>
