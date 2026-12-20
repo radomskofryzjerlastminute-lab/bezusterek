@@ -119,6 +119,11 @@ textarea.in{min-height:90px;padding:10px 12px;resize:vertical}
 ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .badbox{background:var(--org-l);color:var(--org-d);border-radius:10px;padding:10px 12px;font-size:14px}
 .badbox b{color:var(--org-d)}
+.norm{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:0;padding:4px 12px 10px}
+.norm summary{color:var(--ink)!important}
+.ntab{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}.ntab th{text-align:left;font-weight:700;vertical-align:top;padding:7px 8px 7px 0;width:38%;border-top:1px solid var(--line)}.ntab td{vertical-align:top;padding:7px 0;border-top:1px solid var(--line)}
+.nsrc{font-size:12px;color:var(--muted)}
+.nhint{font-size:13px;border-radius:8px;padding:8px 10px;margin-top:8px;background:var(--ok-l);color:var(--ok-d)}.nhint.over{background:var(--org-l);color:var(--org-d);font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tool{font-size:12px;font-weight:600;border:1px solid var(--n2);border-radius:999px;padding:3px 10px;background:#fff}
 details.ex summary,details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--teal-d);min-height:32px;display:flex;align-items:center}
@@ -280,12 +285,94 @@ var QUICK=['Rysa','Pęknięcie','Odprysk','Nierówność powyżej normy','Nie dz
 var STATUS={nowa:['Zgłoszona',''],uznana:['Uznana','ok'],odrzucona:['Odrzucona','red'],naprawiona:['Naprawiona','ok']};
 
 
+/* ---------- wymagania norm: wartości odniesienia do każdego punktu ---------- */
+var NORM_TYNK={src:'PN-B-10110 (tynk gipsowy maszynowy) · PN-70/B-10100 (tynk cementowo-wapienny kat. III)',rows:[
+['Płaszczyzna, łata 2 m','gips: prześwit do 5 mm, najwyżej 3 na długości łaty · cem.-wap.: do 3 mm'],
+['Pion','gips: do 3 mm na 1 m, razem do 6 mm (pokój do 3,5 m) · cem.-wap.: 2 mm na 1 m, razem 4 mm'],
+['Poziom','gips: do 4 mm na 1 m, razem do 8 mm na całej ścianie · cem.-wap.: 3 mm na 1 m, razem 6 mm'],
+['Kąt prosty, kątownik 1 m','gips: do 4 mm · cem.-wap.: do 3 mm'],
+['Pęknięcia, odspojenia','niedopuszczalne: rysy skurczowe, głuchy dźwięk przy opukiwaniu, wykwity, zacieki'],
+['Kable pod tynkiem','min. 5 mm tynku nad przewodem, zarys kabla nie może prześwitywać']],
+note:'Rodzaj tynku znajdziesz w standardzie wykończenia z umowy. Sufit oceniasz tak samo jak ściany.'};
+var NORM_SZYBA={src:'PN-EN 1279-1 (szyby zespolone) · PN-EN 14351-1, PN-88/B-10085 (okna)',rows:[
+['Jak oglądać szybę','z min. 3 m od środka, prostopadle, w świetle dziennym rozproszonym, bez latarki'],
+['Rysa na środku szyby','pojedyncza do 15 mm, razem do 45 mm; rysy włosowate dopuszczalne, jeśli nie w skupiskach'],
+['Rysa przy brzegu (pas 5 cm)','pojedyncza do 30 mm, razem do 90 mm'],
+['Kropki, pęcherze (środek)','do 1 mm nieliczne; powyżej 2 mm niedopuszczalne; wżery i otwarte pęcherze nigdzie'],
+['Rama od pionu','do 1 mm na 1 m, do 3 mm na całej wysokości'],
+['Skrzydło i uszczelki','nie ociera, nie opada, kartka między ramą a skrzydłem stawia opór']],
+note:'Wady mniejsze niż 0,5 mm się nie liczą. Przy szybie trzyszybowej dopuszczalna liczba wad jest o 25% większa. Rysę widoczną z 3 m wpisz zawsze.'};
+var NORM={
+sciany:NORM_TYNK,malowanie:NORM_TYNK,
+posadzka:{src:'Warunki techniczne ITB (cz. B, zeszyt 5) · PN-B-10145 (wycofana, stosowana jako odniesienie) · PN-EN 13813',rows:[
+['Prześwit pod łatą 2 m','do 5 mm (przyjęty standard odbiorów); wg ITB pod posadzki klejone: 3 mm na 2 m i 2 mm na 1 m'],
+['Poziom','do 2 mm na 1 m, do 5 mm w całym pomieszczeniu'],
+['Dylatacje','przy wszystkich ścianach (taśma 8–10 mm), w progach, w dużych pokojach pola do 25 m² lub bok do 5 m'],
+['Grubość wylewki','min. 2,5 cm na stropie, 3,5 cm na folii, 5 cm na izolacji akustycznej'],
+['Pęknięcia, głuchy dźwięk, klawiszowanie','niedopuszczalne']],
+note:'Pod panele producenci wymagają zwykle do 2 mm na 1 m, pod deskę do 3 mm na 2 m. Wylewka w normie (do 5 mm) może wymagać wyrównania na Twój koszt.'},
+podlogi:{src:'Warunki techniczne ITB · instrukcje producentów podłóg',rows:[
+['Płytki, łata 2 m','płytki I gatunku: do 3 mm; płytki II gatunku i kamień: do 5 mm'],
+['Panele i deska','wg producenta, zwykle do 2–3 mm na 2 m, szczelina przy ścianach zakryta listwą'],
+['Skrzypienie, uginanie, szczeliny','niedopuszczalne']]},
+okno:NORM_SZYBA,drzwi_bal:NORM_SZYBA,
+drzwi_wej:{src:'Rozporządzenie w sprawie warunków technicznych budynków · praktyka odbiorów',rows:[
+['Wymiary w świetle','min. 90 cm szerokości i 200 cm wysokości'],
+['Próg','do 2 cm wysokości'],
+['Krzywizna skrzydła','do ok. 2 mm na 1 m wysokości'],
+['Działanie','zamki, klamka, wizjer i uszczelki sprawne, bez rys i wgnieceń']]},
+drzwi_wew:{src:'Rozporządzenie w sprawie warunków technicznych budynków · praktyka odbiorów',rows:[
+['Wymiary','zgodne z projektem, zwykle otwór min. 80 × 200 cm'],
+['Krzywizna skrzydła','do ok. 2 mm na 1 m wysokości'],
+['Działanie','domyka się, nie ociera, okleina bez uszkodzeń']]},
+parapet:{src:'Praktyka odbiorów · zasady montażu stolarki',rows:[
+['Wewnętrzny','poziomo, stabilnie, min. 10 cm odstępu od grzejnika'],
+['Zewnętrzny','wyraźny spadek na zewnątrz, szczelne połączenie z murem i ramą okna']]},
+balkon:{src:'Zasady wiedzy technicznej · warunki techniczne ITB',rows:[
+['Spadek posadzki','1–2% od budynku, czyli 1–2 cm na 1 m'],
+['Płytki','bez pęknięć, bez głuchego dźwięku, pełne fugi'],
+['Odpływ, rzygacz','drożny, woda nie stoi przy progu drzwi']]},
+balustrada:{src:'Rozporządzenie w sprawie warunków technicznych budynków',rows:[
+['Wysokość','min. 1,1 m w budynku wielorodzinnym'],
+['Prześwity','do 12 cm między prętami'],
+['Mocowanie','stabilna, bez korozji, bez ostrych krawędzi']]},
+odplyw:{src:'PN-B-10700-01 · PN-EN 806-4',rows:[
+['Odpływ','woda z wiadra schodzi szybko, nie cofa się i nie bulgocze'],
+['Spadek rur kanalizacyjnych','1,5–3%'],
+['Próba szczelności','poproś dewelopera o protokół próby ciśnieniowej']]},
+woda:{src:'PN-B-10700-01 · PN-EN 806-4',rows:[
+['Podejścia','zgodne z projektem, stabilnie zamocowane, bez przecieków'],
+['Rury ciepłej wody','w otulinie izolacyjnej'],
+['Próba szczelności','poproś dewelopera o protokół próby ciśnieniowej']]},
+wentylacja:{src:'PN-83/B-03430/Az3',rows:[
+['Kratki wywiewne','kuchnia, łazienka, WC, garderoba, pomieszczenia bez okien'],
+['Minimalny wywiew','łazienka 50 m³/h · WC 30 m³/h · kuchnia elektryczna 30–50 m³/h · kuchnia gazowa 70 m³/h'],
+['Test','kartka przy uchylonym oknie ma się przyssać; wydajność mierzy fachowiec anemometrem']]},
+elektryka:{src:'PN-HD 60364',rows:[
+['Gniazdka i łączniki','liczba i miejsca zgodne z projektem, puszki stabilne, napięcie w każdym gniazdku'],
+['Pomiary','rezystancja izolacji powyżej 0,5 MΩ, ciągłość przewodu ochronnego – mierzy elektryk, poproś o protokół']]},
+tablica:{src:'PN-HD 60364',rows:[
+['Opis','każdy obwód opisany czytelnie'],
+['Wyłącznik różnicowoprądowy','jest i działa: przycisk TEST wyłącza prąd'],
+['Pomiary','poproś dewelopera o protokół pomiarów elektrycznych']]},
+metraz:{src:'PN-ISO 9836 (edycja wg daty pozwolenia na budowę) · rozporządzenie o warunkach technicznych',rows:[
+['Jak mierzyć','po tynkach, przy podłodze, bez listew'],
+['Co się nie wlicza','ściany działowe, otwory drzwi i okien, balkon, taras (inwestycje od 19.09.2020)'],
+['Wysokość pokoju','min. 2,5 m'],
+['Różnica metrażu','umowa zwykle dopuszcza 2–3% i mówi, jak rozliczyć różnicę; więcej to wada']]}
+};
+var NORMNOTE='Normy PN są dobrowolne, ale wyznaczają zasady wiedzy technicznej, według których buduje się zgodnie z art. 5 Prawa budowlanego. Jeśli standard wykończenia w umowie podaje inne wartości, wiążą zapisy umowy.';
+function normBox(k,open){var N=NORM[k];if(!N)return'';return'<details class="how norm"'+(open?' open':'')+'><summary>📏 Co mówi norma</summary><table class="ntab">'+N.rows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table>'+(N.note?'<p class="muted" style="font-size:13px">💡 '+esc(N.note)+'</p>':'')+'<p class="nsrc">Źródło: '+esc(N.src)+'. Umowa może podawać inne wartości – wtedy wiąże umowa.</p></details>'}
+/* czy zmierzona usterka przekracza normę */
+var NLIM={'Nierówność ściany':[5,'PN-B-10110 dopuszcza do 5 mm pod łatą 2 m (tynk gipsowy)'],'Krzywy narożnik':[4,'PN-B-10110 dopuszcza do 4 mm na kątowniku 1 m (tynk gipsowy)'],'Nierówność posadzki':[5,'dopuszczalne jest do 5 mm pod łatą 2 m (warunki ITB, PN-B-10145)'],'Rysa na szybie':[15,'PN-EN 1279-1 dopuszcza na środku szyby rysy do 15 mm']};
+function normCheck(d){var L=NLIM[d.kind];if(!L||!d.sizeVal)return null;var v=parseFloat(String(d.sizeVal).replace(',','.'));if(!(v>0))return null;var u=d.unit||'cm';if(u==='m²')return null;var mm=u==='mm'?v:u==='cm'?v*10:u==='m'?v*1000:NaN;if(isNaN(mm))return null;return{over:mm>L[0],mm:mm,lim:L[0],txt:L[1]}}
+function normHint(d){var c=normCheck(d);if(!c)return'';var n=String(Math.round(c.mm*10)/10).replace('.',',');return c.over?'<div class="nhint over">⚠️ '+n+' mm to za dużo: '+esc(c.txt)+'. Aplikacja dopisała to do opisu.</div>':'<div class="nhint">ℹ️ '+n+' mm mieści się w tolerancji normy (do '+c.lim+' mm). Wpisz usterkę, jeśli umowa wymaga więcej. Deweloper może jej nie uznać.</div>'}
 /* ---------- jak sprawdzić: wiedza do każdego punktu ---------- */
 var TOOLS={lata:'łata 2 m',latarka:'latarka',miarka:'miarka',ladowarka:'ładowarka',kartka:'kartka papieru',wiadro:'wiadro wody',poziomica:'poziomica',rzut:'rzut z umowy',klucze:'klucze'};
 var HOW={
 drzwi_wej:{ill:'drzwi',min:4,tools:['latarka','klucze'],steps:['Otwórz i zamknij drzwi kilka razy. Mają domykać się lekko, bez ocierania.','Sprawdź każdy zamek każdym kluczem i klamkę z obu stron.','Obejrzyj skrzydło i ościeżnicę z latarką: rysy, wgniecenia, odpryski.','Sprawdź wizjer i uszczelki dookoła drzwi.'],bad:'Drzwi ocierają, zamek się zacina, klucz nie pasuje, są rysy lub wgniecenia, uszczelka odstaje.',kinds:['Rysa na skrzydle','Wgniecenie','Ociera przy zamykaniu','Zamek się zacina','Uszczelka odstaje','Brak elementu'],ex:'Przedpokój, drzwi wejściowe: rysa na skrzydle od strony mieszkania, ok. 10 cm, przy klamce.'},
-sciany:{ill:'lata',min:4,tools:['lata','latarka','miarka'],steps:['Przyłóż łatę do ściany poziomo, pionowo i ukośnie, w kilku miejscach.','Poświeć latarką z boku, wzdłuż ściany. Światło pod kątem pokazuje nierówności i rysy.','Gdy pod łatą widać szczelinę, zmierz ją i zrób zdjęcie z miarką w kadrze.','Obejrzyj narożniki i sufit, zwłaszcza przy oknach i nad drzwiami, bo tam najczęściej pęka.'],bad:'Szczelina pod łatą większa niż dopuszcza standard z umowy lub norma, pęknięcia, odspojony tynk, zacieki, zabrudzenia.',kinds:['Nierówność ściany','Pęknięcie tynku','Rysa','Odspojony tynk','Zaciek / zawilgocenie','Zabrudzenie','Krzywy narożnik'],ex:'Salon, ściany: nierówność ściany przy oknie, szczelina pod łatą 2 m ok. 6 mm.'},
-posadzka:{ill:'posadzka',min:3,tools:['lata','latarka','miarka'],steps:['Połóż łatę na posadzce w kilku kierunkach i sprawdź, czy pod nią jest szczelina.','Opukaj posadzkę trzonkiem śrubokręta. Głuchy dźwięk oznacza odspojenie wylewki.','Obejrzyj z latarką przy ścianach i w progach: pęknięcia, ubytki, różnice poziomów.'],bad:'Szczelina pod łatą większa niż dopuszczalna, głuchy dźwięk, pęknięcia, różnica poziomu w progu.',kinds:['Nierówność posadzki','Pęknięcie wylewki','Głuchy dźwięk (odspojenie)','Ubytek','Różnica poziomów w progu'],ex:'Sypialnia, posadzka: głuchy dźwięk przy opukiwaniu na pow. ok. 0,5 m², przy oknie.'},
+sciany:{ill:'lata',min:4,tools:['lata','latarka','miarka'],steps:['Przyłóż łatę do ściany poziomo, pionowo i ukośnie, w kilku miejscach.','Poświeć latarką z boku, wzdłuż ściany. Światło pod kątem pokazuje nierówności i rysy.','Gdy pod łatą widać szczelinę, zmierz ją i zrób zdjęcie z miarką w kadrze.','Obejrzyj narożniki i sufit, zwłaszcza przy oknach i nad drzwiami, bo tam najczęściej pęka.'],bad:'Szczelina pod łatą 2 m większa niż 5 mm (tynk gipsowy) albo 3 mm (cementowo-wapienny), albo większa niż podaje umowa. Pęknięcia, odspojony tynk, zacieki, zabrudzenia.',kinds:['Nierówność ściany','Pęknięcie tynku','Rysa','Odspojony tynk','Zaciek / zawilgocenie','Zabrudzenie','Krzywy narożnik'],ex:'Salon, ściany: nierówność ściany przy oknie, szczelina pod łatą 2 m ok. 6 mm.'},
+posadzka:{ill:'posadzka',min:3,tools:['lata','latarka','miarka'],steps:['Połóż łatę na posadzce w kilku kierunkach i sprawdź, czy pod nią jest szczelina.','Opukaj posadzkę trzonkiem śrubokręta. Głuchy dźwięk oznacza odspojenie wylewki.','Obejrzyj z latarką przy ścianach i w progach: pęknięcia, ubytki, różnice poziomów.'],bad:'Szczelina pod łatą 2 m większa niż 5 mm albo niż podaje umowa, głuchy dźwięk, pęknięcia, różnica poziomu w progu.',kinds:['Nierówność posadzki','Pęknięcie wylewki','Głuchy dźwięk (odspojenie)','Ubytek','Różnica poziomów w progu'],ex:'Sypialnia, posadzka: głuchy dźwięk przy opukiwaniu na pow. ok. 0,5 m², przy oknie.'},
 podlogi:{ill:'posadzka',min:3,tools:['latarka'],steps:['Przejdź po całej podłodze. Nie może skrzypieć ani się uginać.','Obejrzyj z latarką pod kątem: szczeliny między panelami, uniesione krawędzie, rysy.','Sprawdź listwy przy ścianach i progi.'],bad:'Skrzypienie, uginanie, szczeliny, uniesione krawędzie, rysy, odstające listwy.',kinds:['Skrzypi','Ugina się','Szczelina między panelami','Uniesiona krawędź','Rysa','Odstająca listwa'],ex:'Salon, podłoga: szczelina między panelami ok. 2 mm, przy drzwiach balkonowych.'},
 okno:{ill:'okno',min:3,tools:['latarka'],steps:['Otwórz, uchyl i zamknij każde skrzydło. Ma chodzić lekko, a klamka obracać się bez oporu.','Obejrzyj szyby i ramy pod światło: rysy, odpryski, zabrudzenia zaprawą.','Sprawdź uszczelki i nawiewnik. Przy zamkniętym oknie nie może być czuć przeciągu.','Znajdź nadruk z parametrami szyby i zrób mu zdjęcie.'],bad:'Skrzydło ociera albo opada, klamka chodzi ciężko, rysa lub pęknięcie szyby, uszkodzona uszczelka, przeciąg.',kinds:['Rysa na szybie','Rysa na ramie','Skrzydło ociera / opada','Klamka chodzi ciężko','Uszkodzona uszczelka','Przeciąg','Zabrudzenie zaprawą'],ex:'Salon, okno: rysa na szybie ok. 5 cm, prawe skrzydło, przy klamce.'},
 drzwi_bal:{ill:'okno',min:2,tools:['latarka'],steps:['Sprawdź próg: nie może być pęknięty ani poluzowany.','Obejrzyj od zewnątrz ramę, szybę i uszczelki.','Zamknij drzwi i sprawdź, czy nie ma przeciągu.'],bad:'Pęknięty lub luźny próg, rysy na ramie lub szybie, uszkodzona uszczelka, przeciąg.',kinds:['Uszkodzony próg','Rysa na ramie','Rysa na szybie','Uszkodzona uszczelka','Przeciąg'],ex:'Balkon, drzwi balkonowe: pęknięty próg, lewa strona.'},
@@ -396,7 +483,7 @@ function readText(i){var H=howFor(i.label);return i.label+'. '+H.steps.join(' ')
 function howBlock(i,big){var H=howFor(i.label),k=howKey(i.label);var h=ILL[H.ill]||'';
 if(k==='inne'&&i.hint&&i.hint!=='Własny punkt')h+='<p class="muted" style="font-size:14px">'+esc(i.hint)+'</p>';
 h+='<ol class="steps">'+H.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>';
-h+='<div class="badbox"><b>Kiedy to usterka?</b> '+esc(H.bad)+'</div>';
+h+='<div class="badbox"><b>Kiedy to usterka?</b> '+esc(H.bad)+'</div>';h+=normBox(k);
 if(H.tools.length)h+='<div class="tools"><span class="muted">Potrzebne:</span>'+H.tools.map(function(t){return'<span class="tool">'+esc(TOOLS[t])+'</span>'}).join('')+'</div>';
 h+='<details class="ex"><summary>Przykład wpisu do protokołu</summary><p>„'+esc(H.ex)+'”</p></details>';
 return h}
@@ -464,8 +551,8 @@ function annDraw(){if(!AN)return;var c=AN.c,x=c.getContext('2d'),w=Math.max(4,c.
 function annSave(){if(!AN||!AN.strokes.length){toast('Najpierw zaznacz coś na zdjęciu');return}AN.c.toBlob(function(b){var nid='p'+uid(),old=AN.id;phSet(nid,b).then(function(){var d=V.draft,k=d.photos.indexOf(old);if(k>=0)d.photos[k]=nid;if(d.origPhotos.indexOf(old)<0)phDel(old);URL.revokeObjectURL(AN.u);AN=null;toast('Zaznaczono');go('defect')})},'image/jpeg',0.85)}
 
 /* ---------- opis usterki z podpowiedzi ---------- */
-function compose(d){var parts=[];if(d.kind)parts.push(d.kind);(d.places||[]).forEach(function(p){parts.push(p)});if(d.sizeVal)parts.push('ok. '+String(d.sizeVal).replace('.',',')+' '+(d.unit||'cm'));var s=parts.join(', ');return s?s.charAt(0).toUpperCase()+s.slice(1):''}
-function recompose(){var d=V.draft;if(d.manual)return;d.note=compose(d);var ta=document.getElementById('f-note');if(ta)ta.value=d.note}
+function compose(d){var parts=[];if(d.kind)parts.push(d.kind);(d.places||[]).forEach(function(p){parts.push(p)});if(d.sizeVal)parts.push('ok. '+String(d.sizeVal).replace('.',',')+' '+(d.unit||'cm'));var s=parts.join(', ');var nc=normCheck(d);if(nc&&nc.over)s+=' – '+nc.txt;return s?s.charAt(0).toUpperCase()+s.slice(1):''}
+function recompose(){var d=V.draft,nh=document.getElementById('f-norm');if(nh)nh.innerHTML=normHint(d);if(d.manual)return;d.note=compose(d);var ta=document.getElementById('f-note');if(ta)ta.value=d.note}
 
 
 /* ---------- rzut mieszkania ---------- */
@@ -891,7 +978,7 @@ if(plans(o).length){var pp_=d.pin&&plans(o).filter(function(x){return x.id===d.p
 h+='<p class="muted">Najpierw zdjęcie. Potem wybierz, co jest nie tak i gdzie, a aplikacja ułoży opis do protokołu.</p>';
 h+='<div class="field"><span class="l">Co jest nie tak?</span><div class="chips">'+KK.map(function(q){return'<button class="'+(d.kind===q?'on':'')+'" data-a="kind" data-v="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div></div>';
 h+='<div class="field"><span class="l">Gdzie dokładnie?</span><div class="chips">'+PLACES.map(function(q){return'<button class="'+(d.places.indexOf(q)>=0?'on':'')+'" data-a="place" data-v="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div></div>';
-h+='<div class="field"><span class="l">Rozmiar (jeśli się da zmierzyć)</span><div class="row"><input class="in" id="f-size" data-d="sizeVal" inputmode="decimal" value="'+esc(d.sizeVal||'')+'" placeholder="np. 5" style="width:96px"><div class="seg">'+UNITS.map(function(u){return'<button class="'+((d.unit||'cm')===u?'on':'')+'" data-a="unit" data-v="'+u+'">'+u+'</button>'}).join('')+'</div></div></div>';
+h+='<div class="field"><span class="l">Rozmiar (jeśli się da zmierzyć)</span><div class="row"><input class="in" id="f-size" data-d="sizeVal" inputmode="decimal" value="'+esc(d.sizeVal||'')+'" placeholder="np. 5" style="width:96px"><div class="seg">'+UNITS.map(function(u){return'<button class="'+((d.unit||'cm')===u?'on':'')+'" data-a="unit" data-v="'+u+'">'+u+'</button>'}).join('')+'</div></div><div id="f-norm">'+normHint(d)+'</div></div>';
 h+='<div class="field"><label class="l" for="f-note">Opis do protokołu</label><textarea class="in" id="f-note" data-d="note" placeholder="np. rysa na szybie ok. 5 cm, prawe skrzydło, na wysokości klamki">'+esc(d.note)+'</textarea><span class="muted" style="margin-top:4px">Możesz dopisać własne słowa.</span></div>'+(SR?micBtn('dictate','Dyktuj opis'):'<p class="muted">Wolisz mówić? Dotknij mikrofonu na klawiaturze telefonu.</p>');
 if(o.signDate)h+='<div class="field"><span class="l">Status</span><div class="seg">'+Object.keys(STATUS).map(function(k){return'<button class="'+(d.status===k?'on':'')+'" data-a="dstatus" data-v="'+k+'">'+STATUS[k][0]+'</button>'}).join('')+'</div></div>';
 h+='<button class="btn main org" data-a="savedef">Zapisz usterkę</button>';
@@ -978,6 +1065,7 @@ function vGuide(){var h=header('Jak zrobić odbiór','Poradnik krok po kroku',tr
 h+='<h1 style="font-size:22px">Odbiór mieszkania krok po kroku</h1><p class="muted" style="font-size:14px">Opracowano na podstawie art. 41 ustawy deweloperskiej (tekst jednolity Dz.U. 2026 poz. 880). To poradnik, nie porada prawna.</p>';
 var n=0;GUIDE.forEach(function(sec,si){h+='<details class="card"'+(si===0?' open':'')+'><summary style="font-weight:700;font-size:16px;cursor:pointer;min-height:28px">'+esc(sec[0])+' <span class="muted">('+sec[1].length+')</span></summary>';
 sec[1].forEach(function(st){n++;h+='<div class="row" style="align-items:flex-start;gap:10px;margin-top:6px"><span class="num" style="background:var(--teal-l);color:var(--teal-d)">'+n+'</span><div class="grow"><h3>'+esc(st[0])+'</h3><p class="muted" style="font-size:14px;color:var(--tx2)">'+esc(st[1])+'</p></div></div>'});h+='</details>'});
+h+='<details class="card"><summary style="font-weight:700;font-size:16px;cursor:pointer;min-height:28px">📏 Tolerancje z norm budowlanych</summary><p class="muted" style="font-size:14px;color:var(--tx2)">'+esc(NORMNOTE)+' Do protokołu wpisuj wynik pomiaru, długość łaty i normę, np. „sypialnia, ściana z oknem: prześwit 7 mm pod łatą 2 m, PN-B-10110 dopuszcza 5 mm”. Deweloper nie może odmówić wpisania uwagi do protokołu.</p>'+[['🧱 Ściany i sufity','sciany'],['🟫 Wylewki','posadzka'],['🪵 Podłogi i płytki','podlogi'],['🪟 Okna i szyby','okno'],['🚪 Drzwi wejściowe','drzwi_wej'],['🪴 Balkon','balkon'],['🛡️ Balustrada','balustrada'],['💨 Wentylacja','wentylacja'],['🔌 Elektryka','tablica'],['📐 Metraż i wysokość','metraz']].map(function(x){return'<h3 style="margin-top:12px">'+x[0]+'</h3>'+normBox(x[1],true)}).join('')+'</details>';
 h+='<h2 style="margin-top:8px">Artykuły i przepisy</h2><p class="muted">Otwierają się w nowej karcie. Wymagają internetu.</p>';
 LINKS.forEach(function(l){h+='<a class="card tap" href="'+l[2]+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3 style="color:var(--teal-d)">'+esc(l[0])+' ↗</h3><span class="muted">'+esc(l[1])+'</span></a>'});
 if(od())h+='<button class="btn main" data-a="back">Wróć do odbioru</button>';else h+='<button class="btn main" data-a="newod">+ Zacznij nowy odbiór</button>';
